@@ -1,0 +1,37 @@
+---
+import ContactBand from '../../components/ContactBand.astro';
+import ServiceBlocks from '../../components/ServiceBlocks.astro';
+import { localeStaticPaths, type Locale } from '../../i18n/routes';
+import { t } from '../../i18n/ui';
+import Base from '../../layouts/Base.astro';
+
+export const getStaticPaths = () => localeStaticPaths();
+const { locale } = Astro.props as { locale: Locale };
+---
+
+<Base
+  locale={locale}
+  title={`${t(locale, 'nav.services')} | Ansaf Studio`}
+  description={t(locale, 'services.description')}
+>
+  <div class="wrap page">
+    <h1>{t(locale, 'services.title')}</h1>
+    <ServiceBlocks locale={locale} detailed />
+  </div>
+  <ContactBand locale={locale} />
+</Base>
+
+<style>
+  .page {
+    display: grid;
+    gap: clamp(2rem, 4vw, 3.5rem);
+    padding-block: clamp(2rem, 5vw, 4rem) var(--section);
+  }
+
+  h1 {
+    max-width: 16ch;
+    font-size: var(--text-hero);
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+  }
+</style>

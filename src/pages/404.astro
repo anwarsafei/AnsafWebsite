@@ -1,0 +1,69 @@
+---
+import { t } from '../i18n/ui';
+import { LOCALES, localePath } from '../i18n/routes';
+import Base from '../layouts/Base.astro';
+---
+
+<Base locale="en" title="Page not found | Ansaf Studio" description={t('en', 'missing.text')} missing>
+  <div class="wrap page">
+    <svg viewBox="146 40 608 850" aria-hidden="true">
+      <polygon points="467,300 742,747 162,888" fill="#A9DDD8"></polygon>
+      <polygon points="464,42 751,532 742,747 467,300 162,888 148,652" fill="#0B0B0B"></polygon>
+      <g transform="rotate(158 500 690)">
+        <polygon points="500,610 566,755 434,755" fill="#FF6A45"></polygon>
+        <polygon points="500,610 566,755 500,730" fill="#D94A28"></polygon>
+      </g>
+    </svg>
+    <div class="words">
+      {
+        LOCALES.map((locale, i) => {
+          const Title = i === 0 ? 'h1' : 'h2';
+          return (
+            <section lang={locale}>
+              <Title>{t(locale, 'missing.title')}</Title>
+              <p class="lead">{t(locale, 'missing.text')}</p>
+              <a class="text-link" href={localePath(locale, '/')}>
+                {t(locale, 'missing.home')}
+              </a>
+            </section>
+          );
+        })
+      }
+    </div>
+  </div>
+</Base>
+
+<style>
+  .page {
+    display: grid;
+    gap: 2.5rem clamp(2rem, 7vw, 7rem);
+    align-items: center;
+    padding-block: clamp(2rem, 5vw, 4rem) var(--section);
+  }
+
+  svg {
+    width: min(55%, 13rem);
+    height: auto;
+  }
+
+  .words {
+    display: grid;
+    gap: 3rem;
+  }
+
+  section {
+    display: grid;
+    justify-items: start;
+    gap: 0.75rem;
+  }
+
+  @media (min-width: 768px) {
+    .page {
+      grid-template-columns: auto 1fr;
+    }
+
+    svg {
+      width: clamp(14rem, 28vw, 22rem);
+    }
+  }
+</style>

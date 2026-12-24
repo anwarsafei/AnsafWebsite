@@ -79,6 +79,17 @@ const en = {
   'contact.title': 'Have a project in mind?',
   'contact.text': 'Tell us about it on WhatsApp. A few sentences are enough to start.',
   'contact.button': 'Chat on WhatsApp',
+  'services.title': 'VR and AR first. Apps, web and AI to go with them.',
+  'services.description': 'Virtual reality and augmented reality by Ansaf Studio, plus mobile apps, websites, AI integration, 3D modelling and animation.',
+  'about.title': 'A VR and AR studio in Yogyakarta',
+  'about.description': 'Ansaf Studio is a VR and AR studio in Yogyakarta, Indonesia. We make hands-on learning and training apps with one in-house team.',
+  'about.alt': 'A person in a VR headset in front of Mount Merapi and the Tugu monument',
+  'about.what': 'Ansaf Studio makes virtual and augmented reality that people use with their own hands: a brain on a desk, a molecule in the air, a workshop to practise in.',
+  'about.range': 'Learning comes first for us. We also work on safety and equipment training, heritage, property and campaigns, and we build mobile apps, websites and AI integrations.',
+  'about.where': 'We are based in Yogyakarta, Indonesia. The quickest way to reach us is WhatsApp.',
+  'missing.title': 'This page does not exist',
+  'missing.text': 'The address may be wrong, or the page may have moved.',
+  'missing.home': 'Go to the homepage',
 };
 
 export type UiKey = keyof typeof en;
@@ -162,6 +173,17 @@ const id: Record<UiKey, string> = {
   'contact.title': 'Punya ide proyek?',
   'contact.text': 'Ceritakan lewat WhatsApp. Beberapa kalimat saja sudah cukup untuk memulai.',
   'contact.button': 'Chat di WhatsApp',
+  'services.title': 'VR dan AR yang utama. Aplikasi, web, dan AI melengkapinya.',
+  'services.description': 'Virtual reality dan augmented reality dari Ansaf Studio, juga aplikasi seluler, website, integrasi AI, pemodelan 3D, dan animasi.',
+  'about.title': 'Studio VR dan AR di Yogyakarta',
+  'about.description': 'Ansaf Studio adalah studio VR dan AR di Yogyakarta, Indonesia. Kami membuat aplikasi belajar dan pelatihan interaktif dengan tim sendiri.',
+  'about.alt': 'Seseorang memakai headset VR di depan Gunung Merapi dan Tugu Yogyakarta',
+  'about.what': 'Ansaf Studio membuat virtual reality dan augmented reality yang dipakai langsung dengan tangan: otak di atas meja, molekul di udara, bengkel untuk berlatih.',
+  'about.range': 'Pembelajaran adalah fokus utama kami. Kami juga mengerjakan pelatihan keselamatan dan peralatan, warisan budaya, properti, dan kampanye, serta membuat aplikasi seluler, website, dan integrasi AI.',
+  'about.where': 'Kami berada di Yogyakarta, Indonesia. Cara tercepat untuk menghubungi kami adalah lewat WhatsApp.',
+  'missing.title': 'Halaman ini tidak ada',
+  'missing.text': 'Alamatnya mungkin salah, atau halamannya sudah dipindahkan.',
+  'missing.home': 'Ke halaman utama',
 };
 
 export const ui: Record<Locale, Record<UiKey, string>> = { en, id };

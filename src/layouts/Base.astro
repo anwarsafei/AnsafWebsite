@@ -14,9 +14,11 @@ interface Props {
   description: string;
   /** Mentioned in every WhatsApp message opened from this page. */
   projectTitle?: string;
+  /** For the page-not-found page, which has no address of its own in either language. */
+  missing?: boolean;
 }
-const { locale, title, description, projectTitle } = Astro.props;
-const { pathname } = Astro.url;
+const { locale, title, description, projectTitle, missing = false } = Astro.props;
+const pathname = missing ? '/' : Astro.url.pathname;
 const absolute = (path: string) => new URL(path, Astro.site).href;
 ---
 
@@ -29,9 +31,19 @@ const absolute = (path: string) => new URL(path, Astro.site).href;
     <meta name="description" content={description} />
     <meta name="theme-color" content="#EDF3F4" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="canonical" href={absolute(pathname)} />
-    {LOCALES.map((l) => <link rel="alternate" hreflang={l} href={absolute(switchLocalePath(pathname, l))} />)}
-    <link rel="alternate" hreflang="x-default" href={absolute(switchLocalePath(pathname, 'en'))} />
+    {
+      missing ? (
+        <meta name="robots" content="noindex" />
+      ) : (
+        <>
+          <link rel="canonical" href={absolute(pathname)} />
+          {LOCALES.map((l) => (
+            <link rel="alternate" hreflang={l} href={absolute(switchLocalePath(pathname, l))} />
+          ))}
+          <link rel="alternate" hreflang="x-default" href={absolute(switchLocalePath(pathname, 'en'))} />
+        </>
+      )
+    }
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Ansaf Studio" />
     <meta property="og:title" content={title} />
@@ -42,7 +54,7 @@ const absolute = (path: string) => new URL(path, Astro.site).href;
   </head>
   <body>
     <a class="skip" href="#main">{t(locale, 'nav.skip')}</a>
-    <Header locale={locale} projectTitle={projectTitle} />
+    <Header locale={locale} pathname={pathname} projectTitle={projectTitle} />
     <main id="main" tabindex="-1"><slot /></main>
     <Footer locale={locale} projectTitle={projectTitle} />
     <div class="whatsapp-bar" data-testid="whatsapp-bar">

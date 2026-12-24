@@ -6,10 +6,11 @@ import Logo from './Logo.astro';
 
 interface Props {
   locale: Locale;
+  /** Address of the page, used to mark the current link and to switch language. */
+  pathname: string;
   projectTitle?: string | undefined;
 }
-const { locale, projectTitle } = Astro.props;
-const { pathname } = Astro.url;
+const { locale, pathname, projectTitle } = Astro.props;
 const links = [
   { key: 'nav.work', path: '/work/' },
   { key: 'nav.services', path: '/services/' },
