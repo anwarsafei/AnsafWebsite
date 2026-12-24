@@ -20,7 +20,19 @@ Each project is one file in `src/content/projects/`. The file name becomes the w
 - Write `title`, `summary`, `body` and `posterAlt` in both `en` and `id`. The build stops if one is missing.
 - `category` is `education`, `training`, `heritage`, `property-retail` or `campaigns`.
 - `order` sets its place on the Work page. Only the homepage projects have `featuredOrder`.
-- `placeholder` is the drawing shown until there is a clip. The choices are in `src/lib/projects.ts`.
+- `placeholder` is the 3D object shown until there is a clip or picture of the project itself. The choices are in `src/lib/projects.ts`.
+- `year` is optional, for example `year: 2025`. It appears on the project page.
+- `media.stills` is optional: up to four extra pictures under the text. Put the files in `public/` and give each one a description in both languages:
+
+  ```yaml
+  media:
+    stills:
+      - src: /work/vr-diving-2.jpg
+        alt:
+          en: A diver checks the pressure gauge
+          id: Penyelam memeriksa pengukur tekanan
+  ```
+
 - `client` appears on the page only with `clientApproved: true`.
 - Set `needsReview: false` once the text has been checked.
 
@@ -35,6 +47,45 @@ npm run make-clip -- --in media-source/diving.mp4 --slug vr-diving --start 12 --
 ```
 
 It makes a silent clip under 2 MB and a still, and prints the lines to add to the project file.
+
+## The 3D stage
+
+The homepage opens with a stage of 3D objects. Its code is in `src/stage/`, and the objects are listed in `src/stage/exhibits.ts`. Visitors without 3D, or in data-saving mode, see a still picture and plain links instead.
+
+### Use a studio model
+
+Save the model as `media-source/models/<id>.glb`, then run:
+
+```
+npm run models -- <id>
+npm run stills
+```
+
+The studio model then replaces the one made with code. Each model needs nodes with these names, because the website moves them:
+
+| Model | Named parts |
+|---|---|
+| `headset` | `plate`, `cameras`, `body`, `lenses`, `pad`, `strap` |
+| `loto` | `machine`, `fan`, `panel`, `lever`, `padlock`, `tag`, `start`, `lamp` |
+| `controller` | `controller` |
+| `brain` | `frontal`, `parietal`, `temporal`, `occipital`, `cerebellum`, `stem` |
+| `tugu` | `base`, `body`, `spire` |
+| `excavator` | `body`, `boom`, `stick`, `bucket`, and a `ram` and `rod` for each cylinder: `boom1`, `boom2`, `stick`, `bucket` (for example `boom1ram`, `boom1rod`) |
+| `diving` | `tank`, `regulator`, `mask` |
+| `phone` | `phone` (only for still pictures) |
+
+- Give the materials the names in `src/stage/materials.ts`. The website replaces a material with one of those names by its own; it leaves any other material as it is in the file.
+- Keep all models together under 5 MB. `tests/unit/models.test.ts` checks the parts and the size.
+
+`npm run stills` makes the pictures in `public/stills/` and `public/og.png`, the picture for shared links. Name one to make only that one: `npm run stills -- brain`.
+
+### Look at it closely
+
+Add these to the address of the homepage:
+
+- `?3d=always` starts the 3D at once, even on a slow device.
+- `?fps` shows the time per picture and the quality level (0 is the best, 4 the lightest). 17 ms is 60 pictures a second.
+- `?level=0` to `?level=4` keeps one quality level.
 
 ## Clients
 

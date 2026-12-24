@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
+import { EXHIBITS } from '../../src/stage/exhibits';
 
 const slugs = readdirSync('src/content/projects').map((file) => file.replace('.yaml', ''));
 const englishPages = ['/', '/work/', '/services/', '/about/', ...slugs.map((slug) => `/work/${slug}/`)];
@@ -65,10 +66,15 @@ test.describe('the built files', () => {
   });
 
   test('every internal link leads somewhere', () => {
+    const objects = EXHIBITS.map(({ id }) => id as string);
+    const leads = (href: string) => {
+      const [path, hash] = href.split('#') as [string, string?];
+      return existsSync(`dist${path.endsWith('/') ? `${path}index.html` : path}`) && (hash === undefined || objects.includes(hash));
+    };
     const broken = pages.flatMap((page) =>
       links(read(page))
         .filter((href) => href.startsWith('/'))
-        .filter((href) => !existsSync(`dist${href.endsWith('/') ? `${href}index.html` : href}`))
+        .filter((href) => !leads(href))
         .map((href) => `${page} -> ${href}`),
     );
     expect(broken).toEqual([]);

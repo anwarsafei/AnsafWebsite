@@ -301,6 +301,13 @@ const exhibits = EXHIBITS.map(({ id, slug, name, slider, parts }) => {
     }
   }
 
+  /* Keeps the six choices on one row on tablets. */
+  @media (max-width: 899.98px) {
+    ul .button {
+      padding-inline: 0.8rem;
+    }
+  }
+
   @media (max-width: 767.98px) {
     .stage {
       min-height: max(34rem, 100svh - 12.5rem);
@@ -308,7 +315,8 @@ const exhibits = EXHIBITS.map(({ id, slug, name, slider, parts }) => {
 
     ul {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      /* Three in a row, or two when the visitor has set larger text. */
+      grid-template-columns: repeat(auto-fit, minmax(max(5.2rem, 30%), 1fr));
       width: 100%;
       gap: 0.375rem;
     }

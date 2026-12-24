@@ -3,7 +3,7 @@ import { chromium } from '@playwright/test';
 import { preview } from 'astro';
 import lighthouse from 'lighthouse';
 
-const PAGES = ['/', '/work/', '/work/ar-brain/'];
+const PAGES = ['/', '/work/', '/work/ar-brain/', '/services/'];
 const MINIMUM = 90;
 const CHROME_PORT = 9223;
 
