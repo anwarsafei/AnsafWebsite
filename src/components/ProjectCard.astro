@@ -7,8 +7,10 @@ import ProjectPlaceholder from './ProjectPlaceholder.astro';
 interface Props {
   project: CollectionEntry<'projects'>;
   locale: Locale;
+  /** Heading level that fits the page around the card. */
+  heading?: 'h2' | 'h3';
 }
-const { project, locale } = Astro.props;
+const { project, locale, heading: Heading = 'h2' } = Astro.props;
 const { title, tech, media, placeholder, posterAlt, order } = project.data;
 ---
 
@@ -22,7 +24,7 @@ const { title, tech, media, placeholder, posterAlt, order } = project.data;
       )
     }
   </div>
-  <h2><a href={localePath(locale, `/work/${project.id}/`)}>{title[locale]}</a></h2>
+  <Heading class="title"><a href={localePath(locale, `/work/${project.id}/`)}>{title[locale]}</a></Heading>
   <p>{techLabel(locale, tech)}</p>
 </article>
 
@@ -63,7 +65,7 @@ const { title, tech, media, placeholder, posterAlt, order } = project.data;
     inset: 0;
   }
 
-  h2 {
+  .title {
     font-size: var(--text-l);
     line-height: 1.3;
     letter-spacing: -0.01em;

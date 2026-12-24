@@ -1,0 +1,183 @@
+---
+import { getEntry } from 'astro:content';
+import { localePath, type Locale } from '../i18n/routes';
+import { t } from '../i18n/ui';
+import Figure from './art/Figure.astro';
+import Monument from './art/Monument.astro';
+
+interface Props {
+  locale: Locale;
+  /** The Services page adds related projects and the short list of extras. */
+  detailed?: boolean;
+}
+const { locale, detailed = false } = Astro.props;
+
+const related = {
+  vr: ['virtual-engineering-lab', 'vr-loto-training', 'vr-diving', 'vr-excavator'],
+  ar: ['ar-brain', 'ar-molecule-geometry', 'ar-generator-guide', 'ar-property'],
+};
+const main = await Promise.all(
+  (['vr', 'ar'] as const).map(async (id) => ({
+    id,
+    projects: detailed
+      ? await Promise.all(
+          related[id].map(async (slug) => {
+            const project = await getEntry('projects', slug);
+            if (!project) throw new Error(`Services links to a missing project: ${slug}`);
+            return { href: localePath(locale, `/work/${slug}/`), title: project.data.title[locale] };
+          }),
+        )
+      : [],
+  })),
+);
+const Main = detailed ? 'h2' : 'h3';
+---
+
+<div class="services" data-services>
+  <div class="main">
+    {
+      main.map(({ id, projects }) => (
+        <div class="service">
+          <div class="picture">
+            {id === 'vr' ? (
+              <svg viewBox="0 0 480 320" preserveAspectRatio="xMidYMid slice" role="img" aria-label={t(locale, 'services.vr.alt')}>
+                <rect width="480" height="320" fill="#3C8F93" />
+                <path d="M0 262H480V320H0Z" fill="#2B7377" />
+                <path d="M286 38 338 152H234Z" fill="#FF6A45" />
+                <path d="M286 38 338 152 286 132Z" fill="#D94A28" />
+                <path d="M372 132 408 150 372 168 336 150Z" fill="#FFD061" />
+                <path d="M336 150 372 168V206L336 188Z" fill="#FFC23D" />
+                <path d="M408 150 372 168V206L408 188Z" fill="#E5A41F" />
+                <circle cx="104" cy="104" r="22" fill="#A9DDD8" />
+                <path d="M104 82A22 22 0 0 1 104 126 32 32 0 0 0 104 82Z" fill="#8FCDC8" />
+                <circle cx="388" cy="78" r="12" fill="#A9DDD8" />
+                <Figure x={182} y={296} scale={1.08} />
+              </svg>
+            ) : (
+              <svg viewBox="0 0 480 320" preserveAspectRatio="xMidYMid slice" role="img" aria-label={t(locale, 'services.ar.alt')}>
+                <rect width="480" height="320" fill="#FFE3A8" />
+                <path d="M0 236H480V320H0Z" fill="#F7D07A" />
+                <path d="M118 236H362L402 296H78Z" fill="#0B0B0B" />
+                <path d="M138 242H342L372 288H108Z" fill="#A9DDD8" />
+                <path d="M176 252H304L318 276H162Z" fill="#8FCDC8" />
+                <g transform="translate(-374 -536)"><Monument /></g>
+                <path d="M130 166 156 180 130 194 104 180Z" fill="#6FB3B3" />
+                <path d="M104 180 130 194V222L104 208Z" fill="#3C8F93" />
+                <path d="M156 180 130 194V222L156 208Z" fill="#2B7377" />
+                <circle cx="352" cy="128" r="17" fill="#FF6A45" />
+                <path d="M352 111A17 17 0 0 1 352 145 24 24 0 0 0 352 111Z" fill="#D94A28" />
+              </svg>
+            )}
+          </div>
+          <Main class="name">{t(locale, `services.${id}`)}</Main>
+          <p class="text">{t(locale, `services.${id}.text`)}</p>
+          {projects.length > 0 && (
+            <ul class="related" aria-label={t(locale, `services.${id}.related`)}>
+              {projects.map(({ href, title }) => (
+                <li>
+                  <a href={href}>{title}</a>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      ))
+    }
+  </div>
+  <div class="other">
+    {
+      (['apps', 'web', 'ai'] as const).map((id) => (
+        <div>
+          <Main class="small-name">{t(locale, `services.${id}`)}</Main>
+          <p>{t(locale, `services.${id}.text`)}</p>
+        </div>
+      ))
+    }
+  </div>
+  {detailed && <p class="extras">{t(locale, 'services.extras')}</p>}
+</div>
+
+<style>
+  .services {
+    display: grid;
+    gap: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .main {
+    display: grid;
+    gap: 2.5rem clamp(1.25rem, 2.5vw, 2.25rem);
+  }
+
+  .picture {
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    border-radius: 4px;
+  }
+
+  .picture svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .name {
+    margin-top: 1.5rem;
+    font-size: var(--text-2xl);
+    letter-spacing: -0.03em;
+  }
+
+  .text {
+    margin-top: 0.75rem;
+    font-size: var(--text-l);
+    max-width: 44ch;
+  }
+
+  .related {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.5rem;
+    margin-top: 1rem;
+  }
+
+  .related a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-weight: 600;
+  }
+
+  .related a:hover {
+    color: var(--deep);
+    text-decoration-thickness: 0.16em;
+  }
+
+  .other {
+    display: grid;
+    gap: 1.75rem clamp(1.25rem, 2.5vw, 2.25rem);
+    padding-top: clamp(2rem, 4vw, 3rem);
+    border-top: 1px solid var(--line);
+  }
+
+  .small-name {
+    font-size: var(--text-l);
+    letter-spacing: -0.01em;
+  }
+
+  .other p {
+    margin-top: 0.5rem;
+    color: var(--slate);
+  }
+
+  .extras {
+    font-weight: 600;
+  }
+
+  @media (min-width: 768px) {
+    .main {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .other {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

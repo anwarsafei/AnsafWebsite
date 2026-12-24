@@ -1,12 +1,21 @@
 ---
+import { getCollection } from 'astro:content';
+import ClientList from '../../components/ClientList.astro';
+import ContactBand from '../../components/ContactBand.astro';
+import Process from '../../components/Process.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import ServiceBlocks from '../../components/ServiceBlocks.astro';
+import WhyUs from '../../components/WhyUs.astro';
 import Doorway from '../../components/doorway/Doorway.astro';
 import { localePath, localeStaticPaths, type Locale } from '../../i18n/routes';
 import { t } from '../../i18n/ui';
 import Base from '../../layouts/Base.astro';
+import { featured } from '../../lib/projects';
 import { whatsappUrl } from '../../lib/whatsapp';
 
 export const getStaticPaths = () => localeStaticPaths();
 const { locale } = Astro.props as { locale: Locale };
+const projects = featured(await getCollection('projects'));
 ---
 
 <Base locale={locale} title={t(locale, 'home.title')} description={t(locale, 'home.description')}>
@@ -21,7 +30,44 @@ const { locale } = Astro.props as { locale: Locale };
     </div>
     <Doorway locale={locale} />
   </section>
+
+  <section class="clients" aria-labelledby="clients-title">
+    <div class="wrap">
+      <h2 id="clients-title">{t(locale, 'clients.title')}</h2>
+      <ClientList />
+    </div>
+  </section>
+
+  <section class="work wrap" aria-labelledby="work-title">
+    <div class="work-head">
+      <h2 id="work-title">{t(locale, 'home.work')}</h2>
+      <a class="text-link" href={localePath(locale, '/work/')}>{t(locale, 'project.all')}</a>
+    </div>
+    <ul>
+      {
+        projects.map((project) => (
+          <li>
+            <ProjectCard project={project} locale={locale} heading="h3" />
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <WhyUs locale={locale} />
+
+  <section class="services wrap" aria-labelledby="services-title">
+    <h2 id="services-title">{t(locale, 'home.services')}</h2>
+    <ServiceBlocks locale={locale} />
+  </section>
+
+  <Process locale={locale} />
+  <ContactBand locale={locale} />
 </Base>
+
+<script>
+  import '../../scripts/card-clips';
+</script>
 
 <style>
   .hero {
@@ -53,6 +99,88 @@ const { locale } = Astro.props as { locale: Locale };
     align-items: center;
     gap: 0.75rem 1.75rem;
     margin-top: 0.75rem;
+  }
+
+  .clients {
+    background: var(--white);
+    padding-block: 2rem;
+  }
+
+  .clients .wrap {
+    display: grid;
+    gap: 1rem clamp(2rem, 5vw, 4rem);
+  }
+
+  .clients h2 {
+    font-size: var(--text-m);
+    letter-spacing: 0;
+    line-height: 1.65;
+  }
+
+  .work,
+  .services {
+    padding-block: var(--section);
+  }
+
+  .work-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  .work ul {
+    display: grid;
+    gap: clamp(2rem, 3.5vw, 3rem) clamp(1.25rem, 2.5vw, 2.25rem);
+  }
+
+  .services h2 {
+    margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  @media (min-width: 640px) {
+    .work ul {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .work li:first-child {
+      grid-column: 1 / -1;
+    }
+
+    .work li:last-child:nth-child(even) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  /* The first project gets four times the room of the others. */
+  @media (min-width: 1000px) {
+    .clients .wrap {
+      grid-template-columns: auto 1fr;
+    }
+
+    .work ul {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .work li:first-child {
+      grid-column: 1 / 3;
+      grid-row: 1 / 3;
+    }
+
+    .work li:first-child :global(article) {
+      height: 100%;
+      grid-template-rows: 1fr auto auto;
+    }
+
+    .work li:first-child :global([data-picture]) {
+      aspect-ratio: auto;
+    }
+
+    .work li:last-child:nth-child(even) {
+      grid-column: auto;
+    }
   }
 
   /* Phones already have the WhatsApp bar on screen. */
