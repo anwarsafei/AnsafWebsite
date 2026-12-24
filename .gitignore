@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.astro/
+media-source/
+test-results/
+playwright-report/
+.impeccable/config.local.json
+.impeccable/hook.cache.json

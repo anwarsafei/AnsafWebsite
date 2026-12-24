@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="Sora, Arial, sans-serif" viewBox="0 0 680 410" role="img"><title>Direction A</title><desc>The logo's large A is a doorway. Through it, a person in a headset reaches for a floating triangle in front of a volcano.</desc>
+<defs><clipPath id="door"><polygon points="467,300 742,747 162,888"/></clipPath></defs>
+<rect width="680" height="410" fill="#EDF3F4"/>
+<g transform="translate(355,-5) scale(.42)">
+<g clip-path="url(#door)">
+<rect x="140" y="290" width="620" height="610" fill="#A9DDD8"/>
+<circle cx="585" cy="640" r="46" fill="#FFF3D6"/>
+<polygon points="250,790 420,590 455,590 660,800" fill="#3C8F93"/>
+<polygon points="395,620 420,590 455,590 482,618 455,632 436,616 415,634" fill="#F4FAFA"/>
+<polygon points="140,760 330,715 520,745 760,700 760,900 140,900" fill="#14505C"/>
+<polygon points="140,815 400,765 760,745 760,900 140,900" fill="#0D3B45"/>
+</g>
+<polygon points="464,42 751,532 742,747 467,300 162,888 148,652" fill="#0B0B0B"/>
+<g class="bob"><polygon points="500,440 566,585 434,585" fill="#FF6A45"/><polygon points="500,440 566,585 500,560" fill="#D94A28"/></g>
+<g>
+<path d="M398 735 L390 812 M418 735 L428 806" stroke="#1D2433" stroke-width="17" stroke-linecap="round" fill="none"/>
+<rect x="384" y="662" width="48" height="82" rx="20" fill="#FFC23D"/>
+<path d="M422 680 L456 660 L474 626" stroke="#FFC23D" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="476" cy="620" r="9" fill="#B9754A"/>
+<path d="M392 682 L374 712 L392 734" stroke="#E5A41F" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="410" cy="636" r="25" fill="#B9754A"/>
+<path d="M385 640 A25 25 0 0 1 428 618 L412 628 L398 648 Z" fill="#1D2433"/>
+<rect x="409" y="622" width="36" height="24" rx="8" fill="#FFFFFF"/><rect x="438" y="625" width="7" height="18" rx="3" fill="#1D2433"/>
+</g></g>
+<text x="32" y="36" font-size="15" font-weight="700" fill="#0B0B0B">Ansaf Studio</text>
+<text x="170" y="36" font-size="12" fill="#3B474B">Work</text><text x="222" y="36" font-size="12" fill="#3B474B">Services</text><text x="292" y="36" font-size="12" fill="#3B474B">About</text>
+<text x="648" y="36" font-size="12" text-anchor="end" fill="#3B474B">EN / ID</text>
+<text x="32" y="140" font-size="36" font-weight="700" fill="#0B0B0B" letter-spacing="-1">Step inside</text>
+<text x="32" y="182" font-size="36" font-weight="700" fill="#0B0B0B" letter-spacing="-1">what we build.</text>
+<text x="32" y="216" font-size="13" fill="#3B474B">VR and AR for training, heritage</text>
+<text x="32" y="236" font-size="13" fill="#3B474B">and education, made in Yogyakarta.</text>
+<rect x="32" y="262" width="118" height="38" rx="4" fill="#0B0B0B"/><text x="91" y="286" font-size="13" font-weight="600" text-anchor="middle" fill="#FFFFFF">See our work</text>
+<text x="170" y="286" font-size="13" font-weight="600" fill="#0B0B0B">WhatsApp us</text>
+<rect y="372" width="680" height="38" fill="#FFFFFF"/>
+<g font-size="12" font-weight="600" fill="#5C686C"><text x="32" y="396">PT SGM</text><text x="112" y="396">POLRI</text><text x="184" y="396">Polda Metro Jaya</text><text x="322" y="396">KOMINFO</text><text x="418" y="396">Grand Indonesia</text><text x="556" y="396">Nasmoco</text></g>
+</svg>
