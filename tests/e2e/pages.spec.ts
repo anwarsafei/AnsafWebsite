@@ -15,6 +15,13 @@ test('Services proves VR and AR with projects, and claims none for the rest', as
   await expect(main.getByText('3D modelling, 3D animation and Instagram filters')).toBeVisible();
 });
 
+test('services lists the six VR projects', async ({ page }) => {
+  await page.goto('/services/');
+  const links = page.getByRole('main').getByRole('list', { name: 'VR projects' }).getByRole('link');
+  const slugs = await links.evaluateAll((all) => all.map((link) => link.getAttribute('href')!.split('/')[2]));
+  expect(slugs).toEqual(['vr-loto-training', 'vr-excavator', 'virtual-engineering-lab', 'vr-workshop', 'vr-diving', 'vr-architecture']);
+});
+
 test('About says where the studio is and claims nothing unconfirmed', async ({ page }) => {
   for (const path of ['/about/', '/id/about/']) {
     await page.goto(path);

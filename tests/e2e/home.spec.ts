@@ -12,15 +12,15 @@ test('the homepage tells its story in the agreed order', async ({ page }) => {
   ]);
 });
 
-test('selected work shows the six chosen projects, learning first', async ({ page }) => {
+test('selected work shows the six chosen projects', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('main [data-project]').getByRole('heading', { level: 3 })).toHaveText([
     'AR Brain',
-    'AR Molecule Geometry',
-    'Virtual Engineering Lab',
+    'VR LOTO Training',
     'Jogja World Heritage',
     'VR Diving',
-    'VR LOTO Training',
+    'VR Excavator',
+    'Virtual Engineering Lab',
   ]);
 });
 

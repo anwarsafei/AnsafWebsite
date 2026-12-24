@@ -12,18 +12,18 @@ test('all 18 projects are there', () => {
   expect(files).toHaveLength(18);
 });
 
-test('the homepage leads with the learning projects', () => {
+test('the homepage shows learning, industry and tourism, in the agreed order', () => {
   const slugs = projects
     .filter((p) => p.featuredOrder)
     .sort((a, b) => a.featuredOrder - b.featuredOrder)
     .map((p) => p.slug);
   expect(slugs).toEqual([
     'ar-brain',
-    'ar-molecule-geometry',
-    'virtual-engineering-lab',
+    'vr-loto-training',
     'jogja-world-heritage',
     'vr-diving',
-    'vr-loto-training',
+    'vr-excavator',
+    'virtual-engineering-lab',
   ]);
 });
 

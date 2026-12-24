@@ -11,6 +11,7 @@ tech:
   - VR
 category: training
 order: 10
+featuredOrder: 5
 placeholder: excavator
 posterAlt:
   en: Illustration of an excavator
