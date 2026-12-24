@@ -39,6 +39,8 @@ const clients = defineCollection({
     order: z.number().int(),
     logo: z.string().optional(),
     show: z.boolean(),
+    /** The client has agreed to be shown. Checked by `npm run launch-check`. */
+    confirmed: z.boolean().default(false),
   }),
 });
 
