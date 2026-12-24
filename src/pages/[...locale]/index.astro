@@ -1,15 +1,71 @@
 ---
-import { localeStaticPaths, type Locale } from '../../i18n/routes';
+import Doorway from '../../components/doorway/Doorway.astro';
+import { localePath, localeStaticPaths, type Locale } from '../../i18n/routes';
 import { t } from '../../i18n/ui';
 import Base from '../../layouts/Base.astro';
+import { whatsappUrl } from '../../lib/whatsapp';
 
 export const getStaticPaths = () => localeStaticPaths();
 const { locale } = Astro.props as { locale: Locale };
 ---
 
 <Base locale={locale} title={t(locale, 'home.title')} description={t(locale, 'home.description')}>
-  <section class="wrap">
-    <h1>{t(locale, 'hero.title')}</h1>
-    <p class="lead">{t(locale, 'hero.lead')}</p>
+  <section class="hero wrap">
+    <div class="words">
+      <h1>{t(locale, 'hero.title')}</h1>
+      <p class="lead">{t(locale, 'hero.lead')}</p>
+      <div class="actions">
+        <a class="button" href={localePath(locale, '/work/')}>{t(locale, 'cta.work')}</a>
+        <a class="text-link chat" href={whatsappUrl(locale)}>{t(locale, 'cta.whatsapp')}</a>
+      </div>
+    </div>
+    <Doorway locale={locale} />
   </section>
 </Base>
+
+<style>
+  .hero {
+    display: grid;
+    gap: 2.5rem;
+    padding-block: clamp(1.5rem, 4vw, 3rem) clamp(3rem, 6vw, 5rem);
+  }
+
+  .words {
+    display: grid;
+    align-content: center;
+    justify-items: start;
+    gap: 1.25rem;
+  }
+
+  h1 {
+    font-size: var(--text-hero);
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+  }
+
+  .lead {
+    max-width: 30ch;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.75rem;
+    margin-top: 0.75rem;
+  }
+
+  /* Phones already have the WhatsApp bar on screen. */
+  @media (max-width: 767.98px) {
+    .chat {
+      display: none;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .hero {
+      grid-template-columns: 1.1fr 1fr;
+      align-items: center;
+    }
+  }
+</style>

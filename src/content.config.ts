@@ -36,6 +36,7 @@ const clients = defineCollection({
   schema: z.object({
     id: z.string(),
     name: z.string(),
+    order: z.number().int(),
     logo: z.string().optional(),
     show: z.boolean(),
   }),

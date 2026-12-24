@@ -16,6 +16,15 @@ const en = {
   'home.title': 'Ansaf Studio | VR and AR studio in Yogyakarta',
   'home.description':
     'Ansaf Studio in Yogyakarta makes hands-on VR and AR for schools and universities, along with mobile apps, websites and AI integration.',
+  'doorway.alt': 'The large A of the Ansaf logo as a doorway. Inside, a person in a VR headset reaches for a floating triangle.',
+  'doorway.choose': 'Choose a world',
+  'doorway.learning': 'Learning',
+  'doorway.heritage': 'Heritage',
+  'doorway.training': 'Training',
+  'doorway.underwater': 'Underwater',
+  'doorway.open': 'See',
+  'doorway.pause': 'Pause',
+  'doorway.play': 'Play',
 };
 
 export type UiKey = keyof typeof en;
@@ -36,6 +45,15 @@ const id: Record<UiKey, string> = {
   'home.title': 'Ansaf Studio | Studio VR dan AR di Yogyakarta',
   'home.description':
     'Ansaf Studio di Yogyakarta membuat VR dan AR interaktif untuk sekolah dan universitas, juga aplikasi seluler, website, dan integrasi AI.',
+  'doorway.alt': 'Huruf A besar dari logo Ansaf sebagai pintu masuk. Di dalamnya, seseorang memakai headset VR meraih segitiga yang melayang.',
+  'doorway.choose': 'Pilih dunia',
+  'doorway.learning': 'Belajar',
+  'doorway.heritage': 'Warisan',
+  'doorway.training': 'Pelatihan',
+  'doorway.underwater': 'Bawah laut',
+  'doorway.open': 'Lihat',
+  'doorway.pause': 'Jeda',
+  'doorway.play': 'Putar',
 };
 
 export const ui: Record<Locale, Record<UiKey, string>> = { en, id };

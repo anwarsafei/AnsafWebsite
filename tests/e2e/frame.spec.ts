@@ -61,3 +61,16 @@ test('the skip link is the first stop for the Tab key', async ({ page, browserNa
   await page.keyboard.press('Tab');
   await expect(page.getByRole('link', { name: 'Skip to content' })).toBeFocused();
 });
+
+test('clients keep their chosen order, with the university first', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('contentinfo').getByRole('list').first().getByRole('listitem')).toHaveText([
+    'UST Jogja',
+    'PT SGM',
+    'POLRI',
+    'Polda Metro Jaya',
+    'KOMINFO',
+    'Grand Indonesia',
+    'Nasmoco',
+  ]);
+});

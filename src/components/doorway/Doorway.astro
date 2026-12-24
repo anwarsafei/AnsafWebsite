@@ -1,0 +1,146 @@
+---
+import { getEntry } from 'astro:content';
+import { localePath, type Locale } from '../../i18n/routes';
+import { t } from '../../i18n/ui';
+import { SCENES } from './scenes';
+import Heritage from './scenes/Heritage.astro';
+import Learning from './scenes/Learning.astro';
+import Training from './scenes/Training.astro';
+import Underwater from './scenes/Underwater.astro';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+
+const drawings = { learning: Learning, heritage: Heritage, training: Training, underwater: Underwater };
+const scenes = await Promise.all(
+  SCENES.map(async ({ id, projectSlug }) => {
+    const project = await getEntry('projects', projectSlug);
+    if (!project) throw new Error(`Doorway scene "${id}" points to a missing project: ${projectSlug}`);
+    return {
+      id,
+      Drawing: drawings[id],
+      label: t(locale, `doorway.${id}`),
+      title: project.data.title[locale],
+      href: localePath(locale, `/work/${projectSlug}/`),
+    };
+  }),
+);
+const first = scenes[0]!;
+---
+
+<div class="doorway" data-doorway>
+  <svg viewBox="146 40 608 850" role="img" aria-label={t(locale, 'doorway.alt')}>
+    <defs>
+      <clipPath id="doorway-opening"><polygon points="467,300 742,747 162,888"></polygon></clipPath>
+    </defs>
+    <g clip-path="url(#doorway-opening)">
+      {
+        scenes.map(({ id, Drawing }, i) => (
+          <g data-scene={id} data-active={i === 0 ? '' : undefined}>
+            <Drawing />
+          </g>
+        ))
+      }
+      <g data-portal>
+        <polygon points="500,440 566,585 434,585" fill="#FF6A45"></polygon>
+        <polygon points="500,440 566,585 500,560" fill="#D94A28"></polygon>
+      </g>
+    </g>
+    <polygon points="464,42 751,532 742,747 467,300 162,888 148,652" fill="#0B0B0B"></polygon>
+  </svg>
+
+  <div class="panel">
+    <a class="text-link" data-scene-caption href={first.href}>
+      <span>{t(locale, 'doorway.open')}{' '}<span data-scene-title>{first.title}</span></span>
+    </a>
+    <div class="controls" role="group" aria-label={t(locale, 'doorway.choose')}>
+      {
+        scenes.map(({ id, label, title, href }, i) => (
+          <button
+            type="button"
+            hidden
+            data-scene-button={id}
+            data-title={title}
+            data-href={href}
+            aria-pressed={i === 0 ? 'true' : 'false'}
+          >
+            {label}
+          </button>
+        ))
+      }
+      <button
+        type="button"
+        class="toggle"
+        hidden
+        data-doorway-toggle
+        data-pause={t(locale, 'doorway.pause')}
+        data-play={t(locale, 'doorway.play')}>{t(locale, 'doorway.pause')}</button
+      >
+    </div>
+  </div>
+</div>
+
+<style>
+  .doorway {
+    display: grid;
+    justify-items: center;
+    gap: 1rem;
+  }
+
+  svg {
+    width: 100%;
+    height: auto;
+    max-height: min(40rem, 68svh);
+  }
+
+  [data-scene]:not([data-active]) {
+    display: none;
+  }
+
+  .panel {
+    display: grid;
+    justify-items: center;
+    gap: 0.25rem;
+  }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem;
+  }
+
+  button {
+    min-height: 2.75rem;
+    padding: 0.4rem 0.8rem;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--slate);
+    font-size: var(--text-s);
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  button[hidden] {
+    display: none;
+  }
+
+  button:hover {
+    background: var(--white);
+    color: var(--ink);
+  }
+
+  button[aria-pressed='true'] {
+    background: var(--ink);
+    color: var(--white);
+    font-weight: 600;
+  }
+
+  .toggle {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+</style>

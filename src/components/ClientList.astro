@@ -1,7 +1,9 @@
 ---
 import { getCollection } from 'astro:content';
 
-const clients = (await getCollection('clients')).filter((client) => client.data.show);
+const clients = (await getCollection('clients'))
+  .filter((client) => client.data.show)
+  .sort((a, b) => a.data.order - b.data.order);
 ---
 
 <ul>
