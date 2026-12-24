@@ -47,7 +47,7 @@ const { locale } = Astro.props as { locale: Locale };
   .picture {
     aspect-ratio: 5 / 4;
     overflow: hidden;
-    border-radius: 4px;
+    border-radius: var(--radius);
   }
 
   .picture svg {

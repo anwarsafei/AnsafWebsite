@@ -63,7 +63,7 @@ const languageNames = { en: 'English', id: 'Bahasa Indonesia' };
 
 <style>
   header {
-    background: var(--mist);
+    background: var(--bg);
   }
 
   .bar {
@@ -84,7 +84,7 @@ const languageNames = { en: 'English', id: 'Bahasa Indonesia' };
     gap: 0.75rem;
     min-height: 2.75rem;
     margin-right: auto;
-    font-weight: 700;
+    font-weight: 600;
     font-size: 1.0625rem;
     letter-spacing: -0.01em;
   }
@@ -100,20 +100,21 @@ const languageNames = { en: 'English', id: 'Bahasa Indonesia' };
     align-items: center;
     min-height: 2.75rem;
     padding-inline: 0.5rem;
-    color: var(--slate);
+    color: var(--muted);
     font-weight: 500;
   }
 
   li a:hover,
   .languages a:hover {
-    color: var(--ink);
+    color: var(--text);
     text-decoration: underline;
   }
 
   [aria-current] {
-    color: var(--ink) !important;
-    font-weight: 700 !important;
+    color: var(--text) !important;
+    font-weight: 600 !important;
     text-decoration: underline;
+    text-decoration-color: var(--accent);
     text-decoration-thickness: 0.16em;
   }
 
@@ -133,16 +134,18 @@ const languageNames = { en: 'English', id: 'Bahasa Indonesia' };
     min-height: 2.75rem;
     padding: 0.5rem clamp(0.75rem, 1.4vw, 1.15rem);
     white-space: nowrap;
-    border-radius: 4px;
-    background: var(--ink);
-    color: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--text);
     font-size: var(--text-s);
     font-weight: 600;
     transition: background-color 0.2s var(--ease);
   }
 
   .chat:hover {
-    background: var(--deep);
+    border-color: var(--muted);
+    background: var(--surface-hover);
   }
 
   /* Phones: logo and language on the first row, the three pages on the second. */

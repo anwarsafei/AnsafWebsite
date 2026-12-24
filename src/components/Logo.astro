@@ -18,4 +18,20 @@ const Drawing = variant === 'mark' ? Mark : Full;
   viewBox={`${box.x} ${box.y} ${box.w} ${box.h}`}
   width={Math.round((height * box.w) / box.h)}
   height={height}
+  class="logo"
 />
+
+<style>
+  /* The files keep the original black and grey. On the dark site the logo is white with an accent triangle. */
+  .logo {
+    color: var(--text);
+  }
+
+  .logo :global(*) {
+    fill: currentColor;
+  }
+
+  .logo > :global(polygon:nth-of-type(2)) {
+    fill: var(--accent);
+  }
+</style>

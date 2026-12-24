@@ -4,7 +4,6 @@ import ClientList from '../../components/ClientList.astro';
 import ContactBand from '../../components/ContactBand.astro';
 import Process from '../../components/Process.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
-import VrDevelopment from '../../components/VrDevelopment.astro';
 import ServiceBlocks from '../../components/ServiceBlocks.astro';
 import WhyUs from '../../components/WhyUs.astro';
 import Stage from '../../components/stage/Stage.astro';
@@ -27,8 +26,6 @@ const projects = featured(await getCollection('projects'));
       <ClientList />
     </div>
   </section>
-
-  <VrDevelopment locale={locale} />
 
   <section class="work wrap" aria-labelledby="work-title">
     <div class="work-head">
@@ -63,7 +60,7 @@ const projects = featured(await getCollection('projects'));
 
 <style>
   .clients {
-    background: var(--white);
+    border-block: 1px solid var(--hairline);
     padding-block: 2rem;
   }
 

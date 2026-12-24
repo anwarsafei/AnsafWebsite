@@ -66,8 +66,7 @@ const { locale } = Astro.props;
     display: grid;
     min-height: max(34rem, min(100svh - 4.75rem, 62rem));
     overflow: hidden;
-    background: #05080a;
-    color: #eef3f3;
+    background: var(--bg);
   }
 
   .picture {
@@ -119,10 +118,6 @@ const { locale } = Astro.props;
     letter-spacing: -0.035em;
   }
 
-  .lead {
-    color: #b7c6c9;
-  }
-
   .actions {
     align-self: end;
   }
@@ -132,8 +127,7 @@ const { locale } = Astro.props;
     top: 0.5rem;
     left: 0.5rem;
     padding: 0.25rem 0.5rem;
-    background: #000;
-    color: #fff;
+    background: var(--bg);
     font-variant-numeric: tabular-nums;
   }
 

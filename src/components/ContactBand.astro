@@ -2,7 +2,6 @@
 import type { Locale } from '../i18n/routes';
 import { t } from '../i18n/ui';
 import { whatsappUrl } from '../lib/whatsapp';
-import Figure from './art/Figure.astro';
 
 interface Props {
   locale: Locale;
@@ -17,28 +16,18 @@ const { locale } = Astro.props;
       <p class="lead">{t(locale, 'contact.text')}</p>
       <a class="button" href={whatsappUrl(locale)}>{t(locale, 'contact.button')}</a>
     </div>
-    <svg viewBox="-60 -330 230 330" aria-hidden="true">
-      <polygon points="92,-322 158,-177 26,-177" fill="#FF6A45"></polygon>
-      <polygon points="92,-322 158,-177 92,-202" fill="#D94A28"></polygon>
-      <Figure x={0} y={0} scale={0.8} />
-    </svg>
   </div>
 </section>
 
 <style>
   section {
-    overflow: hidden;
-    background: var(--sky);
-  }
-
-  .wrap {
-    display: grid;
-    gap: 2rem;
-    padding-top: clamp(3.5rem, 7vw, 6rem);
+    border-top: 1px solid var(--hairline);
+    background: var(--surface);
   }
 
   .words {
     display: grid;
+    padding-block: var(--section);
     justify-items: start;
     gap: 1.25rem;
   }
@@ -49,32 +38,7 @@ const { locale } = Astro.props;
     letter-spacing: -0.035em;
   }
 
-  .lead {
-    color: var(--ink);
-  }
-
   .button {
     margin-top: 0.5rem;
-  }
-
-  svg {
-    justify-self: end;
-    width: min(60%, 15rem);
-    height: auto;
-  }
-
-  @media (min-width: 768px) {
-    .wrap {
-      grid-template-columns: 1fr auto;
-      align-items: end;
-    }
-
-    .words {
-      padding-bottom: clamp(3.5rem, 7vw, 6rem);
-    }
-
-    svg {
-      width: clamp(14rem, 24vw, 19rem);
-    }
   }
 </style>

@@ -1,14 +1,19 @@
 :root {
-  --ink: #0b0b0b;
-  --mist: #edf3f4;
-  --white: #ffffff;
-  --slate: #3b474b;
-  --sky: #a9ddd8;
-  --teal: #3c8f93;
-  --deep: #14505c;
-  --coral: #ff6a45;
-  --amber: #ffc23d;
-  --line: #c9d6d8;
+  color-scheme: dark;
+  --bg: #05080a;
+  --surface: #0b1215;
+  --surface-hover: #131d21;
+  /* Outlines of buttons and other controls. */
+  --line: #5e747c;
+  /* Thin lines that only separate. */
+  --hairline: #1f2b30;
+  --text: #eef3f3;
+  --muted: #b7c6c9;
+  --accent: #ff7a4d;
+  --accent-hover: #ff9068;
+  --accent-ink: #140702;
+  --focus: #ffc27a;
+  --radius: 0.5rem;
 
   --text-s: 0.875rem;
   --text-m: 1rem;
@@ -41,13 +46,13 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-padding-top: 6rem;
-  scrollbar-color: var(--teal) var(--mist);
+  scrollbar-color: var(--line) var(--bg);
 }
 
 body {
   margin: 0;
-  background: var(--mist);
-  color: var(--ink);
+  background: var(--bg);
+  color: var(--text);
   font-family: 'Sora Variable', 'Sora Fallback', Arial, sans-serif;
   font-size: var(--text-m);
   line-height: 1.65;
@@ -55,15 +60,15 @@ body {
 }
 
 ::selection {
-  background: var(--deep);
-  color: var(--white);
+  background: var(--accent);
+  color: var(--accent-ink);
 }
 
 h1,
 h2,
 h3 {
   margin: 0;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.12;
   letter-spacing: -0.025em;
   text-wrap: balance;
@@ -106,7 +111,7 @@ a {
 }
 
 :focus-visible {
-  outline: 3px solid var(--deep);
+  outline: 3px solid var(--focus);
   outline-offset: 3px;
 }
 
@@ -128,7 +133,7 @@ button {
 
 .lead {
   font-size: var(--text-l);
-  color: var(--slate);
+  color: var(--muted);
 }
 
 .button {
@@ -137,16 +142,31 @@ button {
   justify-content: center;
   min-height: 3.25rem;
   padding: 0.75rem 1.6rem;
-  border-radius: 4px;
-  background: var(--ink);
-  color: var(--white);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: var(--accent-ink);
   font-weight: 600;
   text-decoration: none;
-  transition: background-color 0.2s var(--ease);
+  cursor: pointer;
+  transition:
+    background-color 0.2s var(--ease),
+    border-color 0.2s var(--ease);
 }
 
 .button:hover {
-  background: var(--deep);
+  background: var(--accent-hover);
+}
+
+.button.quiet {
+  border-color: var(--line);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.button.quiet:hover {
+  border-color: var(--muted);
+  background: var(--surface-hover);
 }
 
 .text-link {
@@ -157,7 +177,7 @@ button {
 }
 
 .text-link:hover {
-  color: var(--deep);
+  color: var(--accent-hover);
   text-decoration-thickness: 0.16em;
 }
 

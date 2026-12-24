@@ -27,8 +27,8 @@ const reasons = ['inhouse', 'handson', 'flexible'] as const;
 
 <style>
   section {
-    background: var(--deep);
-    color: var(--white);
+    border-block: 1px solid var(--hairline);
+    background: var(--surface);
     padding-block: var(--section);
   }
 
@@ -38,7 +38,6 @@ const reasons = ['inhouse', 'handson', 'flexible'] as const;
   }
 
   h2 {
-    color: var(--sky);
     font-size: var(--text-hero);
     line-height: 1.04;
     letter-spacing: -0.035em;
@@ -52,7 +51,7 @@ const reasons = ['inhouse', 'handson', 'flexible'] as const;
 
   dt {
     font-size: var(--text-xl);
-    font-weight: 700;
+    font-weight: 600;
     line-height: 1.2;
     letter-spacing: -0.015em;
     text-wrap: balance;
@@ -62,6 +61,7 @@ const reasons = ['inhouse', 'handson', 'flexible'] as const;
     margin: 0.5rem 0 0;
     max-width: 46ch;
     font-size: var(--text-l);
+    color: var(--muted);
   }
 
   @media (min-width: 900px) {
