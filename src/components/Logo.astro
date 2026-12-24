@@ -1,0 +1,21 @@
+---
+import Full from '../assets/logo/logo-full.svg';
+import Mark from '../assets/logo/mark.svg';
+
+interface Props {
+  variant: 'mark' | 'full';
+  height: number;
+}
+const { variant, height } = Astro.props;
+// The files keep the original picture's coordinates; these boxes crop away its empty margin.
+const box = variant === 'mark' ? { x: 148, y: 42, w: 603, h: 846 } : { x: 148, y: 42, w: 624, h: 848 };
+const Drawing = variant === 'mark' ? Mark : Full;
+---
+
+<Drawing
+  role="img"
+  aria-label="Ansaf Studio"
+  viewBox={`${box.x} ${box.y} ${box.w} ${box.h}`}
+  width={Math.round((height * box.w) / box.h)}
+  height={height}
+/>
