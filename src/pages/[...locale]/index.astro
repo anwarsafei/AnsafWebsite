@@ -7,14 +7,11 @@ import ProjectCard from '../../components/ProjectCard.astro';
 import VrDevelopment from '../../components/VrDevelopment.astro';
 import ServiceBlocks from '../../components/ServiceBlocks.astro';
 import WhyUs from '../../components/WhyUs.astro';
-import Quest3 from '../../components/art/Quest3.astro';
-import QuestController from '../../components/art/QuestController.astro';
-import Doorway from '../../components/doorway/Doorway.astro';
+import Stage from '../../components/stage/Stage.astro';
 import { localePath, localeStaticPaths, type Locale } from '../../i18n/routes';
 import { t } from '../../i18n/ui';
 import Base from '../../layouts/Base.astro';
 import { featured } from '../../lib/projects';
-import { whatsappUrl } from '../../lib/whatsapp';
 
 export const getStaticPaths = () => localeStaticPaths();
 const { locale } = Astro.props as { locale: Locale };
@@ -22,22 +19,7 @@ const projects = featured(await getCollection('projects'));
 ---
 
 <Base locale={locale} title={t(locale, 'home.title')} description={t(locale, 'home.description')}>
-  <section class="hero wrap">
-    <div class="words">
-      <h1>{t(locale, 'hero.title')}</h1>
-      <svg class="headset" viewBox="0 0 640 290" aria-hidden="true">
-        <Quest3 x={196} y={168} scale={0.98} rotate={-6} strap />
-        <QuestController x={440} y={118} scale={1.25} rotate={-20} />
-        <QuestController x={574} y={112} scale={1.25} rotate={16} mirror />
-      </svg>
-      <p class="lead">{t(locale, 'hero.lead')}</p>
-      <div class="actions">
-        <a class="button" href={localePath(locale, '/work/')}>{t(locale, 'cta.work')}</a>
-        <a class="text-link chat" href={whatsappUrl(locale)}>{t(locale, 'cta.whatsapp')}</a>
-      </div>
-    </div>
-    <Doorway locale={locale} />
-  </section>
+  <Stage locale={locale} />
 
   <section class="clients" aria-labelledby="clients-title">
     <div class="wrap">
@@ -80,43 +62,6 @@ const projects = featured(await getCollection('projects'));
 </script>
 
 <style>
-  .hero {
-    display: grid;
-    gap: 2.5rem;
-    padding-block: clamp(1.5rem, 4vw, 3rem) clamp(3rem, 6vw, 5rem);
-  }
-
-  .words {
-    display: grid;
-    align-content: center;
-    justify-items: start;
-    gap: 1.25rem;
-  }
-
-  h1 {
-    font-size: var(--text-hero);
-    line-height: 1.04;
-    letter-spacing: -0.035em;
-  }
-
-  .lead {
-    max-width: 30ch;
-  }
-
-  /* On phones the doorway starts below the first screen, so the headset moves up under the headline. */
-  .headset {
-    width: min(100%, 24rem);
-    height: auto;
-  }
-
-  .actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.75rem 1.75rem;
-    margin-top: 0.75rem;
-  }
-
   .clients {
     background: var(--white);
     padding-block: 2rem;
@@ -199,25 +144,4 @@ const projects = featured(await getCollection('projects'));
     }
   }
 
-  /* Phones already have the WhatsApp bar on screen. */
-  @media (max-width: 767.98px) {
-    .chat {
-      display: none;
-    }
-  }
-
-  @media (min-width: 768px) {
-    .headset {
-      display: none;
-    }
-
-    h1 {
-      font-size: clamp(2.6rem, 5.3vw, 4.75rem);
-    }
-
-    .hero {
-      grid-template-columns: 1.1fr 1fr;
-      align-items: center;
-    }
-  }
 </style>

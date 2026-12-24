@@ -42,18 +42,6 @@ test('the page ends with a way to start a chat', async ({ page }) => {
   await expect(contact.getByRole('link')).toHaveAttribute('href', /wa\.me\/6285728657822\?text=Halo/);
 });
 
-test('the headline takes two lines on tablets and desktops', async ({ page, viewport }) => {
-  test.skip(viewport!.width < 768, 'phones are narrower');
-  await page.goto('/');
-  await page.evaluate(() => document.fonts.ready);
-  const lines = await page.getByRole('heading', { level: 1 }).evaluate((el) => {
-    const range = document.createRange();
-    range.selectNodeContents(el);
-    return new Set([...range.getClientRects()].map((rect) => Math.round(rect.top))).size;
-  });
-  expect(lines).toBe(2);
-});
-
 for (const { path, vr } of [
   { path: '/', vr: 'VR development' },
   { path: '/id/', vr: 'Pengembangan VR' },
@@ -62,13 +50,10 @@ for (const { path, vr } of [
     await page.goto(path);
     await page.evaluate(() => document.fonts.ready);
     await expect(page.getByRole('heading', { level: 1 })).toContainText('VR');
-    // The headset is on the very first screen, before any scrolling.
-    const headset = page.getByRole('main').locator('[data-quest]').filter({ visible: true }).first();
-    const box = (await headset.boundingBox())!;
-    const bar = await page.getByTestId('whatsapp-bar').boundingBox();
-    expect(box.width).toBeGreaterThan(100);
-    expect(box.y).toBeGreaterThan(0);
-    expect(box.y + box.height).toBeLessThan(bar?.y ?? viewport!.height);
+    // The stage is on the very first screen, before any scrolling.
+    const picture = (await page.locator('[data-stage] img').boundingBox())!;
+    expect(picture.y).toBeLessThan(viewport!.height / 3);
+    expect(picture.width).toBeGreaterThanOrEqual(viewport!.width - 20);
 
     const section = page.getByRole('region', { name: vr });
     await expect(section.getByRole('img', { name: /Meta Quest 3/ })).toBeVisible();

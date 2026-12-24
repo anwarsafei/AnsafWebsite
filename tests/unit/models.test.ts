@@ -41,3 +41,9 @@ test('the lever, padlock, button and fan turn around their own hinge', async () 
   expect(new Set(hinges).size).toBe(4);
   expect(hinges).not.toContain('0.00,0.00,0.00');
 });
+
+test('the website has a material for every name the models use', async () => {
+  const { MATERIAL_NAMES: known, material } = await import('../../src/stage/materials');
+  expect([...known].sort()).toEqual([...MATERIAL_NAMES].sort());
+  expect(material('not-a-material')).toBeUndefined();
+});
