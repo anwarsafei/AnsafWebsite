@@ -21,7 +21,6 @@ function start(root: HTMLElement) {
   let shown = 0;
   let changing = false;
   let onScreen = true;
-  let captionInUse = false;
   let timer: number | undefined;
 
   function dispatch(event: DoorwayEvent) {
@@ -80,6 +79,7 @@ function start(root: HTMLElement) {
 
   /** The six seconds only run while someone can see the doorway and is not about to use its link. */
   function syncTimer() {
+    const captionInUse = caption.matches(':hover, :focus');
     const run = state.playing && onScreen && !captionInUse && !document.hidden;
     if (!run) stopTimer();
     else if (timer === undefined) {
@@ -94,10 +94,7 @@ function start(root: HTMLElement) {
   toggle.addEventListener('click', () => dispatch({ type: 'toggle' }));
   document.addEventListener('visibilitychange', syncTimer);
   for (const type of ['focus', 'blur', 'pointerenter', 'pointerleave']) {
-    caption.addEventListener(type, () => {
-      captionInUse = type === 'focus' || type === 'pointerenter';
-      syncTimer();
-    });
+    caption.addEventListener(type, syncTimer);
   }
   new IntersectionObserver((entries) => {
     onScreen = entries.at(-1)!.isIntersecting;

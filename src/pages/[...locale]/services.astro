@@ -24,6 +24,8 @@ const { locale } = Astro.props as { locale: Locale };
 <style>
   .page {
     display: grid;
+    /* A long word may not push the page wider than the screen. */
+    grid-template-columns: minmax(0, 1fr);
     gap: clamp(2rem, 4vw, 3.5rem);
     padding-block: clamp(2rem, 5vw, 4rem) var(--section);
   }

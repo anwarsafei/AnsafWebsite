@@ -124,6 +124,9 @@ const client = visibleClient(project);
   .media img {
     width: 100%;
     height: auto;
+    /* Upright phone recordings stay whole, with their controls on screen. */
+    max-height: 80svh;
+    object-fit: contain;
     border-radius: 4px;
     background: var(--ink);
   }

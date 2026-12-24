@@ -128,7 +128,10 @@ const first = scenes[0]!;
     /* Scrolling down feels like walking in. */
     @supports (animation-timeline: view()) {
       svg {
-        animation: approach linear both;
+        /* Written out in full: the build joins a shorthand and its timeline into one line that browsers reject. */
+        animation-name: approach;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
         animation-timeline: view();
         animation-range: exit 0% exit 100%;
       }

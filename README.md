@@ -24,7 +24,7 @@ Each project is one file in `src/content/projects/`. The file name becomes the w
 - `client` appears on the page only with `clientApproved: true`.
 - Set `needsReview: false` once the text has been checked.
 
-The tests in `tests/unit/content.test.ts` list the agreed projects and clients. Update them when you add one.
+The tests in `tests/unit/content.test.ts` list the agreed homepage projects and the full client list. Update them when you change either one.
 
 ## Add a clip
 

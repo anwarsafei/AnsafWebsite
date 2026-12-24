@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 
 test('the language switch keeps you on the page and changes its language', async ({ page }) => {
@@ -17,10 +18,9 @@ test('search engines are told about both languages', async ({ page }) => {
   await expect(page.locator('link[rel=alternate][hreflang=x-default]')).toHaveAttribute('href', /:4321\/$/);
 });
 
-test('the footer lists the clients and links to Instagram', async ({ page }) => {
+test('the footer links to Instagram', async ({ page }) => {
   await page.goto('/');
   const footer = page.getByRole('contentinfo');
-  await expect(footer.getByText('UST Jogja')).toBeVisible();
   await expect(footer.getByRole('link', { name: /Instagram/ })).toHaveAttribute(
     'href',
     'https://www.instagram.com/ansaf.studio/',
@@ -62,17 +62,14 @@ test('the skip link is the first stop for the Tab key', async ({ page, browserNa
   await expect(page.getByRole('link', { name: 'Skip to content' })).toBeFocused();
 });
 
-test('clients keep their chosen order, with the university first', async ({ page }) => {
+test('the footer lists every client that may be shown, in the chosen order', async ({ page }) => {
+  const clients: { name: string; order: number; show: boolean }[] = JSON.parse(readFileSync('src/content/clients.json', 'utf8'));
+  const shown = clients.filter((client) => client.show).sort((a, b) => a.order - b.order);
+  expect(shown.length).toBeGreaterThan(0);
   await page.goto('/');
-  await expect(page.getByRole('contentinfo').getByRole('list').first().getByRole('listitem')).toHaveText([
-    'UST Jogja',
-    'PT SGM',
-    'POLRI',
-    'Polda Metro Jaya',
-    'KOMINFO',
-    'Grand Indonesia',
-    'Nasmoco',
-  ]);
+  const list = page.getByRole('contentinfo').getByRole('list').first();
+  const names = await list.getByRole('listitem').evaluateAll((items) => items.map((li) => li.querySelector('img')?.alt ?? li.textContent!.trim()));
+  expect(names).toEqual(shown.map((client) => client.name));
 });
 
 test('the header stays on one row on tablets and desktops, in both languages', async ({ page, viewport }) => {

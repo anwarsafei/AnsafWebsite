@@ -1,27 +1,39 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 
 const slugs = readdirSync('src/content/projects').map((file) => file.replace('.yaml', ''));
 const englishPages = ['/', '/work/', '/services/', '/about/', ...slugs.map((slug) => `/work/${slug}/`)];
 const pages = [...englishPages, ...englishPages.map((path) => `/id${path}`)];
 
+async function expectToFit(page: Page) {
+  const [content, screen] = await page.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]);
+  expect(content, 'no sideways scrolling').toBeLessThanOrEqual(screen!);
+  const cutOff = await page.evaluate(() =>
+    [...document.querySelectorAll('h1, h2, h3, p, a, button, dt, dd')]
+      .filter((el) => el.checkVisibility() && !el.classList.contains('skip'))
+      .filter((el) => getComputedStyle(el).display !== 'inline')
+      .filter((el) => el.getBoundingClientRect().right > window.innerWidth + 1 || el.scrollWidth > el.clientWidth + 1)
+      .map((el) => el.textContent!.trim()),
+  );
+  expect(cutOff, 'no text is cut off').toEqual([]);
+}
+
 for (const path of [...pages, '/404.html']) {
-  test(`${path} fits the screen and is accessible`, async ({ page }) => {
+  test(`${path} fits the screen and is accessible`, async ({ page, viewport }) => {
     await page.goto(path);
     await page.evaluate(() => document.fonts.ready);
 
-    const widths = await page.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]);
-    expect(widths[0], 'no sideways scrolling').toBeLessThanOrEqual(widths[1]!);
-
-    const cutOff = await page.evaluate(() =>
-      [...document.querySelectorAll('h1, h2, h3, p, a, button, dt, dd')]
-        .filter((el) => el.checkVisibility() && !el.classList.contains('skip'))
-        .filter((el) => el.getBoundingClientRect().right > window.innerWidth + 1 || el.scrollWidth > el.clientWidth + 1)
-        .filter((el) => getComputedStyle(el).display !== 'inline')
-        .map((el) => el.textContent!.trim()),
-    );
-    expect(cutOff, 'no text is cut off').toEqual([]);
+    await expectToFit(page);
+    if (viewport!.width === 360) {
+      // Small phones, and phones set to larger text.
+      await page.setViewportSize({ width: 320, height: 640 });
+      await expectToFit(page);
+      await page.setViewportSize(viewport!);
+      const larger = await page.addStyleTag({ content: 'html { font-size: 130% }' });
+      await expectToFit(page);
+      await larger.evaluate((el) => el.parentNode!.removeChild(el));
+    }
 
     const nameless = await page.evaluate(() =>
       [...document.querySelectorAll('img, svg')]

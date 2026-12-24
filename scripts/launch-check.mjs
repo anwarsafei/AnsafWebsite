@@ -1,16 +1,24 @@
 // Lists what is still missing before the site can go public. Run with `npm run launch-check`.
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { parse } from 'yaml';
 
-/** @param {{ projects: any[], clients: any[], siteUrl?: string | undefined }} input */
-export function launchIssues({ projects, clients, siteUrl }) {
+/** @param {{ projects: any[], clients: any[], siteUrl?: string | undefined, fileExists: (path: string) => boolean }} input */
+export function launchIssues({ projects, clients, siteUrl, fileExists }) {
   const issues = [];
+  const checkFiles = (owner, paths) => {
+    for (const path of paths) {
+      if (path && !fileExists(path)) issues.push(`${owner}: the file public${path} does not exist`);
+    }
+  };
   for (const { slug, media, needsReview } of projects) {
     if (!media?.poster) issues.push(`${slug}: still shows a drawing, add a clip or picture`);
     if (needsReview !== false) issues.push(`${slug}: text has not been checked by Ansaf Studio`);
+    checkFiles(slug, [media?.poster, media?.clip, ...(media?.stills ?? []).map(({ src }) => src)]);
   }
-  for (const { name, show, confirmed } of clients) {
-    if (show && confirmed !== true) issues.push(`${name}: shown as a client without confirmed permission`);
+  for (const { name, show, confirmed, logo } of clients) {
+    if (!show) continue;
+    checkFiles(name, [logo]);
+    if (confirmed !== true) issues.push(`${name}: shown as a client without confirmed permission`);
   }
   if (!siteUrl || /\/\/(localhost|127\.)/.test(siteUrl)) {
     issues.push('SITE_URL: set it to the public web address before building');
@@ -25,7 +33,12 @@ if (import.meta.main) {
     ...parse(readFileSync(`${dir}/${file}`, 'utf8')),
   }));
   const clients = JSON.parse(readFileSync('src/content/clients.json', 'utf8'));
-  const issues = launchIssues({ projects, clients, siteUrl: process.env.SITE_URL });
+  const issues = launchIssues({
+    projects,
+    clients,
+    siteUrl: process.env.SITE_URL,
+    fileExists: (path) => existsSync(`public${path}`),
+  });
   console.log(issues.length ? `Not ready to launch, ${issues.length} things left:\n- ${issues.join('\n- ')}` : 'Ready to launch.');
   process.exit(issues.length ? 1 : 0);
 }

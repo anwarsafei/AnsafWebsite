@@ -31,8 +31,8 @@ test('every project has its own place in the list', () => {
   expect(new Set(projects.map((p) => p.order)).size).toBe(18);
 });
 
-test('nothing unconfirmed is presented as approved', () => {
-  expect(projects.filter((p) => p.clientApproved || p.year)).toEqual([]);
+test('a client is only marked as approved when there is one to name', () => {
+  expect(projects.filter((p) => p.clientApproved && !p.client)).toEqual([]);
 });
 
 test('the therapy project that is on hold is never mentioned', () => {

@@ -103,10 +103,43 @@ test.describe('automatic change', () => {
     await settled(page);
     await expect(page.locator('[data-scene-caption]')).toHaveAttribute('href', '/work/ar-brain/');
   });
+
+  test('moving the mouse away does not free the link while the keyboard is still on it', async ({ page }) => {
+    const caption = page.locator('[data-scene-caption]');
+    await caption.focus();
+    await caption.hover();
+    await page.mouse.move(0, 0);
+    await page.clock.runFor(20_000);
+    await settled(page);
+    await expect(caption).toHaveAttribute('href', '/work/ar-brain/');
+  });
+});
+
+/** Scrolls until half of the doorway has left the screen, and says how much larger it is drawn. */
+async function scaleWhenHalfPast(page: Page) {
+  const svg = page.locator('[data-doorway] svg');
+  await svg.evaluate((el) => {
+    const box = el.getBoundingClientRect();
+    window.scrollTo({ top: box.top + window.scrollY + box.height / 2, behavior: 'instant' });
+  });
+  await page.waitForTimeout(200);
+  return svg.evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).a);
+}
+
+test('the doorway grows as the visitor scrolls past it', async ({ page }) => {
+  await page.goto('/');
+  test.skip(!(await page.evaluate(() => CSS.supports('animation-timeline: view()'))), 'this browser cannot tie motion to scrolling');
+  expect(await scaleWhenHalfPast(page)).toBeGreaterThan(1.02);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
 
 test.describe('for visitors who prefer less motion', () => {
   test.use({ contextOptions: { reducedMotion: 'reduce' } });
+
+  test('the doorway keeps its size while scrolling', async ({ page }) => {
+    await page.goto('/');
+    expect(await scaleWhenHalfPast(page)).toBe(1);
+  });
 
   test('worlds stay still until picked, then swap at once', async ({ page }) => {
     await page.clock.install();
