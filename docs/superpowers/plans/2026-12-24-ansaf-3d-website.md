@@ -58,7 +58,7 @@ Dihapus pada akhirnya: `src/components/doorway/`, `src/components/art/`, `VrDeve
 
 ---
 
-### Tugas 1: Pembuat model, headset, dan mesin LOTO
+### Task 1: Pembuat model, headset, dan mesin LOTO
 
 **File:**
 - Buat: `scripts/models/kit.mjs`, `headset.mjs`, `loto.mjs`, `build.mjs`, `public/models/headset.glb`, `public/models/loto.glb`
@@ -126,7 +126,7 @@ Expected: setiap model mencetak jumlah segitiga dan ukuran, lalu PASS.
 
 ---
 
-### Tugas 2: Penampil 3D dengan gambar diam sebagai dasar
+### Task 2: Penampil 3D dengan gambar diam sebagai dasar
 
 **File:**
 - Buat: `src/stage/quality.ts`, `materials.ts`, `models.ts`, `renderer.ts`, `stage.ts`, `src/components/stage/Stage.astro`
@@ -212,7 +212,7 @@ Jalankan `npm run dev -- --host`, lalu minta Ansaf Studio membuka `http://<alama
 
 ---
 
-### Tugas 3: Tema gelap di seluruh situs
+### Task 3: Tema gelap di seluruh situs
 
 **File:**
 - Ubah: `src/styles/global.css`, `src/layouts/Base.astro`, semua komponen dan halaman yang memakai warna, `public/favicon.svg`
@@ -250,7 +250,7 @@ Expected: PASS, termasuk kontras axe di setiap halaman.
 
 ---
 
-### Tugas 4: Memilih, membuka dan memutar benda
+### Task 4: Memilih, membuka dan memutar benda
 
 **File:**
 - Buat: `src/stage/exhibits.ts`, `src/stage/stage-state.ts`, `src/components/stage/ExhibitPanel.astro`
@@ -334,7 +334,7 @@ Pemilih adalah daftar tautan. Dari server, `href` menuju halaman proyek. Saat 3D
 
 ---
 
-### Tugas 5: Latihan LOTO
+### Task 5: Latihan LOTO
 
 **File:**
 - Buat: `src/stage/loto-state.ts`, `src/stage/loto.ts`, `src/components/stage/LotoPanel.astro`
@@ -422,7 +422,7 @@ Pada langkah `lock`, tombol "Press start" juga tersedia, sehingga pengguna keybo
 
 ---
 
-### Tugas 6: Empat benda lain dan cara membukanya
+### Task 6: Empat benda lain dan cara membukanya
 
 **File:**
 - Buat: `scripts/models/brain.mjs`, `tugu.mjs`, `excavator.mjs`, `diving.mjs`, dan GLB-nya
@@ -487,7 +487,7 @@ Penggeser bernilai 0 sampai 100. Bagian bergerak sejauh `move × nilai`. Label H
 
 ---
 
-### Tugas 7: Gambar diam, gambar proyek, dan pembersihan
+### Task 7: Gambar diam, gambar proyek, dan pembersihan
 
 **File:**
 - Buat: `scripts/models/phone.mjs`, `scripts/stills/index.html`, `scripts/stills/make.mjs`, `public/stills/*.jpg`, `src/components/ProjectStill.astro`
@@ -537,7 +537,7 @@ Services memakai `headset-1` dan `phone-1`; About memakai `tugu`. `posterAlt` te
 
 ---
 
-### Tugas 8: Isi halaman untuk target baru
+### Task 8: Isi halaman untuk target baru
 
 **File:**
 - Ubah: `src/pages/[...locale]/index.astro`, `ServiceBlocks.astro`, `work/[slug].astro`, `src/i18n/ui.ts`, enam YAML dengan `featuredOrder`
@@ -573,7 +573,7 @@ Run: `npx vitest run tests/unit/content.test.ts`. Expected: FAIL.
 
 ---
 
-### Tugas 9: Pemeriksaan akhir
+### Task 9: Pemeriksaan akhir
 
 **File:**
 - Ubah: `tests/e2e/weight.spec.ts`, `scripts/lighthouse.mjs`, `README.md`
