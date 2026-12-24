@@ -1,5 +1,6 @@
 ---
-import Figure from '../Figure.astro';
+import Padlock from '../../art/Padlock.astro';
+import Figure from '../../art/Figure.astro';
 ---
 
 {/* A workshop: tools on the wall, and a power panel locked with a large padlock. */}
@@ -21,12 +22,7 @@ import Figure from '../Figure.astro';
 <path d="M566 594H760V606H566ZM566 594H576V770H566Z" fill="#C9D6D8"></path>
 <path d="M612 616 594 648H606L598 672 624 638H611L620 616Z" fill="#FF6A45"></path>
 <path d="M640 622H720V632H640ZM640 640H720V650H640Z" fill="#C9D6D8"></path>
-<g transform="translate(-6 -18)">
-  <path d="M616 712V694Q616 666 643 666 670 666 670 694V712H657V694Q657 679 643 679 629 679 629 694V712Z" fill="#3B474B"></path>
-  <path d="M600 708H686V764Q686 772 678 772H608Q600 772 600 764Z" fill="#FF6A45"></path>
-  <path d="M643 708H686V764Q686 772 678 772H643Z" fill="#D94A28"></path>
-  <path d="M643 724Q652 724 652 733 652 738 648 741L651 756H635L638 741Q634 738 634 733 634 724 643 724Z" fill="#0B0B0B"></path>
-</g>
+<Padlock />
 
 <path d="M140 850 760 850 760 866 140 866Z" fill="#0D3B45"></path>
 <Figure x={396} y={818} scale={1.07} helmet />

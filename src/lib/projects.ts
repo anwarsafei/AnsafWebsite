@@ -10,8 +10,11 @@ export const PLACEHOLDERS = [
   'lock',
   'book',
   'machine',
+  'generator',
+  'pump',
   'shop',
   'house',
+  'office',
   'phone',
 ] as const;
 export type PlaceholderKind = (typeof PLACEHOLDERS)[number];

@@ -25,6 +25,18 @@ const en = {
   'doorway.open': 'See',
   'doorway.pause': 'Pause',
   'doorway.play': 'Play',
+  'work.title': 'Work',
+  'work.lead': 'VR and AR you can pick up, walk through and practise with.',
+  'work.description': 'VR and AR projects by Ansaf Studio: learning apps, training simulations, heritage, property and campaigns.',
+  'work.filter': 'Filter projects',
+  'work.one': 'project',
+  'work.many': 'projects',
+  'category.all': 'All',
+  'category.education': 'Education',
+  'category.training': 'Training',
+  'category.heritage': 'Heritage',
+  'category.property-retail': 'Property and retail',
+  'category.campaigns': 'Campaigns',
 };
 
 export type UiKey = keyof typeof en;
@@ -54,10 +66,27 @@ const id: Record<UiKey, string> = {
   'doorway.open': 'Lihat',
   'doorway.pause': 'Jeda',
   'doorway.play': 'Putar',
+  'work.title': 'Karya',
+  'work.lead': 'VR dan AR yang bisa dipegang, dijelajahi, dan dipakai berlatih.',
+  'work.description': 'Proyek VR dan AR dari Ansaf Studio: aplikasi belajar, simulasi pelatihan, warisan budaya, properti, dan kampanye.',
+  'work.filter': 'Saring proyek',
+  'work.one': 'proyek',
+  'work.many': 'proyek',
+  'category.all': 'Semua',
+  'category.education': 'Edukasi',
+  'category.training': 'Pelatihan',
+  'category.heritage': 'Warisan budaya',
+  'category.property-retail': 'Properti dan ritel',
+  'category.campaigns': 'Kampanye',
 };
 
 export const ui: Record<Locale, Record<UiKey, string>> = { en, id };
 
 export function t(locale: Locale, key: UiKey): string {
   return ui[locale][key];
+}
+
+/** "VR", "AR", or "VR and AR" in the page's language. */
+export function techLabel(locale: Locale, tech: readonly string[]): string {
+  return tech.join(locale === 'en' ? ' and ' : ' dan ');
 }

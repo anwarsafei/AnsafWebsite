@@ -1,0 +1,108 @@
+---
+import { getCollection } from 'astro:content';
+import ProjectCard from '../../../components/ProjectCard.astro';
+import { localeStaticPaths, type Locale } from '../../../i18n/routes';
+import { t } from '../../../i18n/ui';
+import Base from '../../../layouts/Base.astro';
+import { CATEGORIES, sortForWork } from '../../../lib/projects';
+
+export const getStaticPaths = () => localeStaticPaths();
+const { locale } = Astro.props as { locale: Locale };
+const projects = sortForWork(await getCollection('projects'));
+const filters = ['all', ...CATEGORIES] as const;
+---
+
+<Base locale={locale} title={`${t(locale, 'work.title')} | Ansaf Studio`} description={t(locale, 'work.description')}>
+  <div class="wrap page">
+    <h1>{t(locale, 'work.title')}</h1>
+    <p class="lead">{t(locale, 'work.lead')}</p>
+
+    <div class="filters" role="group" aria-label={t(locale, 'work.filter')} data-filter-group hidden>
+      {
+        filters.map((filter) => (
+          <button type="button" data-filter={filter} aria-pressed={filter === 'all' ? 'true' : 'false'}>
+            {t(locale, `category.${filter}`)}
+          </button>
+        ))
+      }
+    </div>
+    <p class="count" role="status" data-count data-one={t(locale, 'work.one')} data-many={t(locale, 'work.many')}>
+      {projects.length}{' '}{t(locale, 'work.many')}
+    </p>
+
+    <ul class="grid">
+      {
+        projects.map((project) => (
+          <li data-category={project.data.category}>
+            <ProjectCard project={project} locale={locale} />
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Base>
+
+<script>
+  import '../../../scripts/work-filter';
+  import '../../../scripts/card-clips';
+</script>
+
+<style>
+  .page {
+    padding-block: clamp(2rem, 5vw, 4rem) var(--section);
+  }
+
+  h1 {
+    font-size: var(--text-hero);
+    letter-spacing: -0.035em;
+  }
+
+  .lead {
+    margin-top: 1rem;
+  }
+
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 2.5rem;
+  }
+
+  .filters[hidden] {
+    display: none;
+  }
+
+  button {
+    min-height: 2.75rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--slate);
+    border-radius: 4px;
+    background: transparent;
+    font-size: var(--text-s);
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background: var(--white);
+  }
+
+  button[aria-pressed='true'] {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--white);
+    font-weight: 600;
+  }
+
+  .count {
+    margin-block: 1.25rem 2rem;
+    color: var(--slate);
+    font-size: var(--text-s);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+    gap: clamp(2rem, 4vw, 3.5rem) clamp(1.25rem, 2.5vw, 2.25rem);
+  }
+</style>

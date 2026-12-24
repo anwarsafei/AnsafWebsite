@@ -47,6 +47,7 @@ const languageNames = { en: 'English', id: 'Bahasa Indonesia' };
           <a
             href={switchLocalePath(pathname, l)}
             hreflang={l}
+            data-language={l}
             title={languageNames[l]}
             aria-current={l === locale ? 'true' : undefined}
           >

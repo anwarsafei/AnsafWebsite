@@ -13,8 +13,8 @@ category: training
 order: 11
 client: PT SGM
 clientApproved: false
-placeholder: machine
+placeholder: generator
 posterAlt:
-  en: Illustration of heavy equipment
-  id: Ilustrasi alat berat
+  en: Illustration of a generator
+  id: Ilustrasi genset
 needsReview: true

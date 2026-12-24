@@ -13,8 +13,8 @@ category: property-retail
 order: 16
 client: Nasmoco
 clientApproved: false
-placeholder: house
+placeholder: office
 posterAlt:
-  en: Illustration of a building
-  id: Ilustrasi bangunan
+  en: Illustration of an office building
+  id: Ilustrasi gedung kantor
 needsReview: true
