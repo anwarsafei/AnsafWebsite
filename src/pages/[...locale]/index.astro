@@ -4,8 +4,11 @@ import ClientList from '../../components/ClientList.astro';
 import ContactBand from '../../components/ContactBand.astro';
 import Process from '../../components/Process.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
+import VrDevelopment from '../../components/VrDevelopment.astro';
 import ServiceBlocks from '../../components/ServiceBlocks.astro';
 import WhyUs from '../../components/WhyUs.astro';
+import Quest3 from '../../components/art/Quest3.astro';
+import QuestController from '../../components/art/QuestController.astro';
 import Doorway from '../../components/doorway/Doorway.astro';
 import { localePath, localeStaticPaths, type Locale } from '../../i18n/routes';
 import { t } from '../../i18n/ui';
@@ -22,6 +25,11 @@ const projects = featured(await getCollection('projects'));
   <section class="hero wrap">
     <div class="words">
       <h1>{t(locale, 'hero.title')}</h1>
+      <svg class="headset" viewBox="0 0 640 290" aria-hidden="true">
+        <Quest3 x={196} y={168} scale={0.98} rotate={-6} strap />
+        <QuestController x={440} y={118} scale={1.25} rotate={-20} />
+        <QuestController x={574} y={112} scale={1.25} rotate={16} mirror />
+      </svg>
       <p class="lead">{t(locale, 'hero.lead')}</p>
       <div class="actions">
         <a class="button" href={localePath(locale, '/work/')}>{t(locale, 'cta.work')}</a>
@@ -37,6 +45,8 @@ const projects = featured(await getCollection('projects'));
       <ClientList />
     </div>
   </section>
+
+  <VrDevelopment locale={locale} />
 
   <section class="work wrap" aria-labelledby="work-title">
     <div class="work-head">
@@ -91,6 +101,12 @@ const projects = featured(await getCollection('projects'));
 
   .lead {
     max-width: 30ch;
+  }
+
+  /* On phones the doorway starts below the first screen, so the headset moves up under the headline. */
+  .headset {
+    width: min(100%, 24rem);
+    height: auto;
   }
 
   .actions {
@@ -191,6 +207,10 @@ const projects = featured(await getCollection('projects'));
   }
 
   @media (min-width: 768px) {
+    .headset {
+      display: none;
+    }
+
     h1 {
       font-size: clamp(2.6rem, 5.3vw, 4.75rem);
     }

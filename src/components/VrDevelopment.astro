@@ -1,0 +1,165 @@
+---
+import { getEntry } from 'astro:content';
+import { localePath, type Locale } from '../i18n/routes';
+import { t } from '../i18n/ui';
+import { whatsappUrl } from '../lib/whatsapp';
+import VrPerson from './art/VrPerson.astro';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+
+const uses = await Promise.all(
+  (
+    [
+      { id: 'training', slugs: ['vr-loto-training', 'vr-excavator'] },
+      { id: 'labs', slugs: ['virtual-engineering-lab', 'vr-workshop'] },
+      { id: 'places', slugs: ['vr-diving', 'vr-architecture'] },
+    ] as const
+  ).map(async ({ id, slugs }) => ({
+    id,
+    projects: await Promise.all(
+      slugs.map(async (slug) => {
+        const project = await getEntry('projects', slug);
+        if (!project) throw new Error(`The VR section links to a missing project: ${slug}`);
+        return { href: localePath(locale, `/work/${slug}/`), title: project.data.title[locale] };
+      }),
+    ),
+  })),
+);
+---
+
+<section aria-labelledby="vr-title">
+  <div class="wrap">
+    <div class="words">
+      <h2 id="vr-title">{t(locale, 'vr.title')}</h2>
+      <p class="lead">{t(locale, 'vr.text')}</p>
+      <dl>
+        {
+          uses.map(({ id, projects }) => (
+            <div>
+              <dt>{t(locale, `vr.${id}`)}</dt>
+              <dd>
+                {t(locale, `vr.${id}.text`)}
+                <span class="projects">
+                  {projects.map(({ href, title }) => (
+                    <a href={href}>{title}</a>
+                  ))}
+                </span>
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+      <a class="button" href={whatsappUrl(locale)}>{t(locale, 'vr.button')}</a>
+    </div>
+    <div class="picture"><VrPerson alt={t(locale, 'vr.alt')} /></div>
+  </div>
+</section>
+
+<style>
+  section {
+    overflow: hidden;
+    background: var(--ink);
+    color: var(--white);
+  }
+
+  .wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem clamp(2rem, 4vw, 4rem);
+    padding-top: var(--section);
+  }
+
+  .words {
+    display: grid;
+    align-content: center;
+    justify-items: start;
+    gap: 1.25rem;
+  }
+
+  h2 {
+    /* Smaller than other large headings on phones, so that "Pengembangan" fits. */
+    font-size: clamp(1.75rem, 1.2rem + 3.9vw, 4.5rem);
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+  }
+
+  .lead {
+    max-width: 40ch;
+    color: var(--line);
+  }
+
+  dl {
+    display: grid;
+    gap: 1.25rem;
+    margin: 0.75rem 0;
+  }
+
+  dt {
+    font-size: var(--text-l);
+    font-weight: 700;
+    color: var(--amber);
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  .projects {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.5rem;
+  }
+
+  .projects a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-weight: 600;
+  }
+
+  .projects a:hover {
+    color: var(--sky);
+  }
+
+  a:focus-visible {
+    outline-color: var(--sky);
+  }
+
+  .button {
+    background: var(--white);
+    color: var(--ink);
+  }
+
+  .button:hover {
+    background: var(--sky);
+  }
+
+  .picture {
+    align-self: end;
+    justify-self: center;
+    width: min(100%, 34rem);
+  }
+
+  .picture :global(svg) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  @media (min-width: 900px) {
+    .wrap {
+      grid-template-columns: 1fr 1.15fr;
+    }
+
+    .words {
+      padding-bottom: var(--section);
+    }
+
+    .picture {
+      width: 100%;
+    }
+  }
+</style>

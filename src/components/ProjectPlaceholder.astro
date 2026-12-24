@@ -1,4 +1,6 @@
 ---
+import Drill from './art/Drill.astro';
+import Excavator from './art/Excavator.astro';
 import Brain from './art/Brain.astro';
 import Diver from './art/Diver.astro';
 import Monument from './art/Monument.astro';
@@ -72,14 +74,7 @@ const tone = tones[kind][second ? 1 : 0];
           <path d="M66 82H132Q152 84 160 100L156 106Q144 98 132 102V118H66Z" fill="#3B474B" />
           <path d="M66 82H82V118H66Z" fill="#1D2433" />
         </g>
-        <g transform="translate(12 0)">
-          <path d="M176 104H262Q274 104 274 116V146Q274 158 262 158H232L240 218H200L196 158H176Q166 158 166 148V114Q166 104 176 104Z" fill="#14505C" />
-          <path d="M176 104H262Q274 104 274 116V128H166V114Q166 104 176 104Z" fill="#1F6A78" />
-          <path d="M274 118H296V144H274Z" fill="#3B474B" />
-          <path d="M296 127H344L350 131 344 135H296Z" fill="#A3B6BA" />
-          <path d="M190 214H250Q256 214 256 220V242H184V220Q184 214 190 214Z" fill="#3B474B" />
-          <path d="M232 160H244Q248 176 240 184L236 182Z" fill="#FF6A45" />
-        </g>
+        <g transform="translate(12 0)"><Drill /></g>
       </g>
     )
   }
@@ -103,22 +98,7 @@ const tone = tones[kind][second ? 1 : 0];
   }
 
   {
-    kind === 'machine' && (
-      <g>
-        <path d="M96 222H236Q254 222 254 240 254 258 236 258H96Q78 258 78 240 78 222 96 222Z" fill="#1D2433" />
-        <g fill="#A3B6BA"><circle cx="100" cy="240" r="9" /><circle cx="133" cy="240" r="9" /><circle cx="166" cy="240" r="9" /><circle cx="199" cy="240" r="9" /><circle cx="232" cy="240" r="9" /></g>
-        <path d="M132 208H200V222H132Z" fill="#3B474B" />
-        <path d="M76 150H150V208H88Q76 208 76 196Z" fill="#E5A41F" />
-        <path d="M150 104H206L226 150V208H150Z" fill="#FFC23D" />
-        <path d="M162 116H200L214 150V166H162Z" fill="#EDF3F4" />
-        <path d="M188 116H200L214 150V166H196Z" fill="#C6EBE7" />
-        <path d="M212 190 262 82 288 76 294 94 278 100 234 206Z" fill="#FFC23D" />
-        <path d="M262 82 288 76 294 94 278 100Z" fill="#E5A41F" />
-        <path d="M280 78 296 84 330 170 314 178Z" fill="#E5A41F" />
-        <path d="M306 168 336 160Q352 188 334 214L292 210 300 200Q314 196 306 168Z" fill="#3B474B" />
-        <path d="M292 210 334 214 328 222 318 214 312 222 302 213 296 220Z" fill="#1D2433" />
-      </g>
-    )
+    kind === 'machine' && <Excavator />
   }
 
   {

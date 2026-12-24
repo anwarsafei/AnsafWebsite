@@ -1,0 +1,55 @@
+---
+import Quest3 from './Quest3.astro';
+import QuestController from './QuestController.astro';
+import Drill from './Drill.astro';
+import Excavator from './Excavator.astro';
+import Padlock from './Padlock.astro';
+import Monument from './Monument.astro';
+
+/** Someone wearing a Meta Quest 3, up close, with things from our VR projects around them. */
+interface Props {
+  alt: string;
+}
+const { alt } = Astro.props;
+---
+
+<svg viewBox="0 -170 720 810" role="img" aria-label={alt}>
+  <path d="M360-160 720 640H0Z" fill="#14505C"></path>
+  <path d="M360-160 720 640H360Z" fill="#0D3B45"></path>
+
+  <g stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="66">
+    <path d="M208 560 122 590 134 478" stroke="#FFD061"></path>
+    <path d="M512 560 598 590 586 478" stroke="#E5A41F"></path>
+  </g>
+
+  <path d="M168 640C166 520 214 458 306 432 330 456 390 456 414 432 506 458 554 520 552 640Z" fill="#FFC23D"></path>
+  <path d="M414 432C506 458 554 520 552 640H360V450Q396 450 414 432Z" fill="#E5A41F"></path>
+  <path d="M320 370H400V430Q388 458 360 458 332 458 320 430Z" fill="#9C5F39"></path>
+  <path d="M264 190C264 120 456 120 456 190L450 300C446 366 398 396 360 396 322 396 274 366 270 300Z" fill="#B9754A"></path>
+  <path d="M360 138C410 138 456 150 456 190L450 300C446 366 398 396 360 396Z" fill="#A8683F"></path>
+  <path d="M252 262C236 110 290 66 362 66 434 66 484 110 468 262H448V220H272V262Z" fill="#1D2433"></path>
+  <path d="M344 66H376V190H344Z" fill="#A3B6BA"></path>
+  <path d="M360 66H376V190H360Z" fill="#7F9499"></path>
+  <path d="M326 344Q360 376 394 344Z" fill="#FFFFFF"></path>
+  <Quest3 x={360} y={250} scale={0.7} />
+
+  <g fill="#B9754A">
+    <circle cx="136" cy="438" r="32"></circle>
+    <circle cx="584" cy="438" r="32"></circle>
+  </g>
+  <QuestController x={140} y={390} scale={0.95} rotate={10} />
+  <QuestController x={580} y={390} scale={0.95} rotate={-10} mirror />
+  <g fill="#B9754A">
+    <rect x="104" y="424" width="46" height="17" rx="8.500"></rect>
+    <rect x="102" y="443" width="46" height="17" rx="8.500"></rect>
+    <rect x="106" y="462" width="42" height="16" rx="8"></rect>
+    <rect x="570" y="424" width="46" height="17" rx="8.500"></rect>
+    <rect x="572" y="443" width="46" height="17" rx="8.500"></rect>
+    <rect x="572" y="462" width="42" height="16" rx="8"></rect>
+  </g>
+
+  <g transform="translate(84 236) rotate(-10) scale(1.25) translate(-637 -692)"><Padlock /></g>
+  <g transform="translate(142 6) rotate(-8) scale(0.94) translate(-214 -167)"><Excavator /></g>
+  <g transform="translate(590 6) rotate(-14) scale(1.02) translate(-258 -173)"><Drill /></g>
+  <g transform="translate(640 226) rotate(8) scale(0.78) translate(-614 -684)"><Monument /></g>
+</svg>

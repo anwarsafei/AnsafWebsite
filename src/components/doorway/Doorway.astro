@@ -2,6 +2,8 @@
 import { getEntry } from 'astro:content';
 import { localePath, type Locale } from '../../i18n/routes';
 import { t } from '../../i18n/ui';
+import Quest3 from '../art/Quest3.astro';
+import QuestController from '../art/QuestController.astro';
 import { SCENES } from './scenes';
 import Heritage from './scenes/Heritage.astro';
 import Learning from './scenes/Learning.astro';
@@ -31,7 +33,7 @@ const first = scenes[0]!;
 ---
 
 <div class="doorway" data-doorway>
-  <svg viewBox="146 40 608 850" role="img" aria-label={t(locale, 'doorway.alt')}>
+  <svg viewBox="60 40 694 950" role="img" aria-label={t(locale, 'doorway.alt')}>
     <defs>
       <clipPath id="doorway-opening"><polygon points="467,300 742,747 162,888"></polygon></clipPath>
     </defs>
@@ -51,6 +53,11 @@ const first = scenes[0]!;
       </g>
     </g>
     <polygon points="464,42 751,532 742,747 467,300 162,888 148,652" fill="#0B0B0B"></polygon>
+    <g class="kit">
+      <Quest3 x={232} y={876} scale={0.9} rotate={-7} strap />
+      <QuestController x={516} y={874} scale={0.95} rotate={-24} />
+      <QuestController x={634} y={860} scale={0.95} rotate={20} mirror />
+    </g>
   </svg>
 
   <div class="panel">
@@ -103,6 +110,13 @@ const first = scenes[0]!;
 
   [data-scene]:not([data-active]) {
     display: none;
+  }
+
+  /* Phones show the headset under the headline instead. */
+  @media (max-width: 767.98px) {
+    .kit {
+      display: none;
+    }
   }
 
   [data-portal] {
