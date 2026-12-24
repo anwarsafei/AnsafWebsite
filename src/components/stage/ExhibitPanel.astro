@@ -1,0 +1,70 @@
+---
+import type { Locale } from '../../i18n/routes';
+import { t } from '../../i18n/ui';
+import type { ExhibitId } from '../../stage/exhibits';
+
+interface Props {
+  locale: Locale;
+  id: ExhibitId;
+  title: string;
+  text: string;
+  /** The project page or the WhatsApp chat. */
+  link: { href: string; label: string };
+}
+const { locale, id, title, text, link } = Astro.props;
+---
+
+<div class="panel" data-panel={id} hidden>
+  <h2 tabindex="-1">{title}</h2>
+  <p>{text}</p>
+  <slot />
+  <div class="links">
+    <a class="button" href={link.href}>{link.label}</a>
+    <a class="button quiet" href="#all">{t(locale, 'stage.back')}</a>
+  </div>
+</div>
+
+<style>
+  .panel {
+    display: grid;
+    gap: 0.9rem;
+    align-self: center;
+    justify-self: start;
+    width: min(100%, 25rem);
+    text-align: start;
+  }
+
+  h2 {
+    font-size: var(--text-2xl);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    outline: none;
+  }
+
+  p {
+    max-width: 38ch;
+    color: var(--muted);
+    font-size: var(--text-l);
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 0.35rem;
+  }
+
+  @media (max-width: 767.98px), (orientation: portrait) {
+    .panel {
+      gap: 0.6rem;
+      align-self: end;
+      justify-self: center;
+      width: min(100%, 34rem);
+      padding-bottom: 0.25rem;
+    }
+
+    p {
+      font-size: var(--text-m);
+    }
+  }
+</style>

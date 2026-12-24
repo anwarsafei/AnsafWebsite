@@ -33,7 +33,7 @@ export default defineConfig({
   webServer: {
     command: 'npm run build && npm run preview -- --port 4331',
     url: 'http://localhost:4331/',
-    reuseExistingServer: false,
+    reuseExistingServer: Boolean(process.env.E2E_REUSE),
     timeout: 120_000,
   },
 });

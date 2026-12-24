@@ -97,3 +97,126 @@ test('the headline is one line on desktops and two at most on tablets', async ({
     expect(lines, path).toBeLessThanOrEqual(viewport!.width >= 1440 ? 1 : 2);
   }
 });
+
+const pick = (page: Page, id: string) => page.locator(`[data-pick="${id}"]`);
+const panel = (page: Page, id: string) => page.locator(`[data-panel="${id}"]`);
+/** Where the objects are on screen. Only written with ?3d=always. */
+async function targets(page: Page): Promise<Record<string, [number, number]>> {
+  await expect(stage(page)).toHaveAttribute('data-moving', 'false');
+  return JSON.parse((await stage(page).getAttribute('data-targets'))!);
+}
+
+test('an object opens by its button and closes with Escape', async ({ page }) => {
+  await openLive(page);
+  await pick(page, 'loto').click();
+  await expect(panel(page, 'loto')).toBeVisible();
+  await expect(page).toHaveURL(/#loto$/);
+  await expect(page.getByRole('heading', { level: 1 })).toBeHidden();
+  await page.keyboard.press('Escape');
+  await expect(panel(page, 'loto')).toBeHidden();
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+});
+
+test('an object opens by a click on the object itself', async ({ page, viewport }) => {
+  await openLive(page);
+  const id = viewport!.width < 1440 ? 'headset' : 'loto';
+  const [x, y] = (await targets(page))[id]!;
+  await page.mouse.click(x, y);
+  await expect(panel(page, id)).toBeVisible();
+});
+
+test('the Back button returns to the whole stage', async ({ page }) => {
+  await openLive(page);
+  await pick(page, 'tugu').click();
+  await expect(panel(page, 'tugu')).toBeVisible();
+  await page.goBack();
+  await expect(panel(page, 'tugu')).toBeHidden();
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+});
+
+test('quick choices end on the last one', async ({ page }) => {
+  await openLive(page);
+  for (const id of ['loto', 'brain', 'tugu']) await pick(page, id).click();
+  await expect(panel(page, 'tugu')).toBeVisible();
+  await expect(page).toHaveURL(/#tugu$/);
+  await expect(page.locator('[data-panel]:visible')).toHaveCount(1);
+  await targets(page);
+  await expect(page.locator('[data-panel]:visible')).toHaveCount(1);
+  await expect(pick(page, 'tugu')).toHaveAttribute('aria-current', 'true');
+});
+
+test('/id/#loto opens the exhibit straight away', async ({ page }) => {
+  await openLive(page, '/id/#loto');
+  await expect(panel(page, 'loto')).toBeVisible();
+  await expect(panel(page, 'loto').getByRole('link', { name: 'Lihat proyek' })).toHaveAttribute('href', '/id/work/vr-loto-training/');
+});
+
+test('every object can be opened with the keyboard and focus moves to its title', async ({ page }) => {
+  await openLive(page);
+  for (const id of ['headset', 'loto', 'tugu', 'brain', 'diving', 'excavator']) {
+    await pick(page, id).focus();
+    await page.keyboard.press('Enter');
+    await expect(panel(page, id).getByRole('heading')).toBeFocused();
+  }
+});
+
+test('dragging sideways turns the stage and does not open anything', async ({ page, viewport }) => {
+  await openLive(page);
+  const before = await targets(page);
+  const y = viewport!.height * 0.55;
+  await page.mouse.move(viewport!.width * 0.4, y);
+  await page.mouse.down();
+  await page.mouse.move(viewport!.width * 0.4 + 140, y, { steps: 6 });
+  await page.mouse.up();
+  const after = await targets(page);
+  expect(new URL(page.url()).hash).toBe('');
+  if (viewport!.width >= 1440) expect(Math.abs(after.loto![0] - before.loto![0])).toBeGreaterThan(40);
+  await expect(page.locator('[data-panel]:visible')).toHaveCount(0);
+});
+
+test('swiping up over the stage scrolls the page', async ({ browser, browserName, viewport }) => {
+  test.skip(browserName !== 'chromium' || viewport!.width !== 360, 'real touch gestures need Chromium');
+  const context = await browser.newContext({ viewport: viewport!, hasTouch: true, isMobile: true, baseURL: 'http://localhost:4331' });
+  const page = await context.newPage();
+  await openLive(page);
+  const session = await context.newCDPSession(page);
+  const touch = (type: 'touchStart' | 'touchMove' | 'touchEnd', y = 0) =>
+    session.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x: 180, y }] });
+  await touch('touchStart', 430);
+  for (let y = 420; y >= 230; y -= 10) await touch('touchMove', y);
+  await touch('touchEnd');
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(100);
+  expect(new URL(page.url()).hash).toBe('');
+  await context.close();
+});
+
+test('with reduced motion the camera jumps', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await openLive(page);
+  await targets(page);
+  await pick(page, 'headset').click();
+  await expect(panel(page, 'headset')).toBeVisible();
+  const camera = () => page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(() => done(document.querySelector<HTMLElement>('[data-stage]')!.dataset.camera)))));
+  const first = await camera();
+  await page.waitForTimeout(1300);
+  expect(await camera()).toBe(first);
+});
+
+test('without 3D each button is a link to its project', async ({ page }) => {
+  await page.addInitScript(() => {
+    HTMLCanvasElement.prototype.getContext = () => null;
+  });
+  await page.goto('/id/');
+  await expect(pick(page, 'loto')).toHaveAttribute('href', '/id/work/vr-loto-training/');
+  await expect(pick(page, 'headset')).toHaveAttribute('href', '/id/services/');
+  await pick(page, 'brain').click();
+  await expect(page).toHaveURL(/\/id\/work\/ar-brain\/$/);
+});
+
+test('the buttons are links again after the graphics are lost', async ({ page }) => {
+  await openLive(page, '/#loto');
+  await stage(page).locator('canvas').evaluate((canvas: HTMLCanvasElement) => canvas.getContext('webgl2')!.getExtension('WEBGL_lose_context')!.loseContext());
+  await expect(pick(page, 'loto')).toHaveAttribute('href', '/work/vr-loto-training/');
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await expect(page.locator('[data-panel]:visible')).toHaveCount(0);
+});

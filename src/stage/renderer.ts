@@ -1,7 +1,7 @@
 import {
   Color, CustomBlending, DirectionalLight, DoubleSide, FloatType, HalfFloatType, Mesh, MeshBasicMaterial, NeutralToneMapping, NoToneMapping,
-  OneFactor, OrthographicCamera, PCFShadowMap, PerspectiveCamera, PlaneGeometry, PMREMGenerator, Scene, ShaderMaterial, Vector2, Vector3, WebGLRenderer,
-  WebGLRenderTarget, type HalfFloatType as Half, type FloatType as Full,
+  OneFactor, OrthographicCamera, PCFShadowMap, PerspectiveCamera, PlaneGeometry, PMREMGenerator, Raycaster, Scene, ShaderMaterial, Vector2, Vector3, WebGLRenderer,
+  WebGLRenderTarget, type HalfFloatType as Half, type FloatType as Full, type Ray,
 } from 'three';
 import { Reflector } from 'three/addons/objects/Reflector.js';
 import { LEVELS } from './quality';
@@ -19,6 +19,10 @@ export interface StageRenderer {
   scene: Scene;
   camera: PerspectiveCamera;
   setView(view: CameraView): void;
+  /** Where a point in the scene is on the canvas, in CSS pixels. */
+  toScreen(point: Vector3): [number, number];
+  /** The line of sight through a point on the canvas. */
+  rayAt(x: number, y: number): Ray;
   /** Something changed: draw again and let the picture settle. */
   invalidate(): void;
   /** Keeps drawing while something moves. */
@@ -84,7 +88,7 @@ function wall() {
       vertexShader: 'varying vec2 vUv; void main() { vUv = uv - .5; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
       fragmentShader: `varying vec2 vUv; void main() {
         vec2 p = (vUv * vec2(90., 40.) - vec2(0., 3.5)) * vec2(.11, .17);
-        gl_FragColor = vec4(mix(vec3(.0016, .0025, .0032), vec3(.008, .021, .027), exp(-dot(p, p))), 1.);
+        gl_FragColor = vec4(mix(vec3(.0016, .0025, .0032), vec3(.0062, .0165, .0215), exp(-dot(p, p))), 1.);
       }`,
     }),
   );
@@ -149,7 +153,7 @@ export function createRenderer(canvas: HTMLCanvasElement, options: Options): Sta
     return result;
   };
   const shadowSize = options.small ? 1024 : 2048;
-  const key = light(0xfff2e4, 3.5, shadowSize);
+  const key = light(0xfff2e4, 2.7, shadowSize);
   const sky = light(0xc4d8e6, 0.7, shadowSize);
   const rim = light(0xbfe4f2, 4.2, shadowSize);
   const warm = light(0xffa55c, 1.1, shadowSize);
@@ -210,9 +214,11 @@ export function createRenderer(canvas: HTMLCanvasElement, options: Options): Sta
   let previous = 0;
   const right = new Vector3();
   const up = new Vector3();
+  const seen = new Vector3();
+  const caster = new Raycaster();
 
-  function draw(index: number) {
-    const [a, b, c, d] = [2, 3, 5, 7].map((base) => (index ? halton(index, base) : 0.5)) as [number, number, number, number];
+  /** Points the camera. The settling frames move it a tiny bit each time. */
+  function aim(a = 0.5, b = 0.5, c = 0.5, d = 0.5, index = 0) {
     camera.position.copy(view.eye);
     camera.up.set(0, 1, 0);
     camera.lookAt(view.look);
@@ -225,6 +231,11 @@ export function createRenderer(canvas: HTMLCanvasElement, options: Options): Sta
     }
     camera.setViewOffset(width, height, view.shift[0] * width + c - 0.5, view.shift[1] * height + d - 0.5, width, height);
     camera.updateMatrixWorld();
+  }
+
+  function draw(index: number) {
+    const [a, b, c, d] = [2, 3, 5, 7].map((base) => (index ? halton(index, base) : 0.5)) as [number, number, number, number];
+    aim(a, b, c, d, index);
 
     const angle = a * Math.PI * 2;
     const lean = index ? Math.sqrt(b) * 0.97 : 0;
@@ -320,6 +331,16 @@ export function createRenderer(canvas: HTMLCanvasElement, options: Options): Sta
     setView(next) {
       view = next;
       invalidate();
+    },
+    toScreen(point) {
+      aim();
+      const { x, y } = seen.copy(point).project(camera);
+      return [((x + 1) / 2) * width, ((1 - y) / 2) * height];
+    },
+    rayAt(x, y) {
+      aim();
+      caster.setFromCamera(new Vector2((x / width) * 2 - 1, 1 - (y / height) * 2), camera);
+      return caster.ray;
     },
     invalidate,
     setBusy(next) {

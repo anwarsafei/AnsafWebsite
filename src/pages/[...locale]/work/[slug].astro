@@ -6,6 +6,7 @@ import { t, techLabel } from '../../../i18n/ui';
 import Base from '../../../layouts/Base.astro';
 import { sortForWork, visibleClient } from '../../../lib/projects';
 import { whatsappUrl } from '../../../lib/whatsapp';
+import { EXHIBITS } from '../../../stage/exhibits';
 
 export async function getStaticPaths() {
   const projects = sortForWork(await getCollection('projects'));
@@ -26,6 +27,7 @@ const { locale, project, next } = Astro.props;
 const { summary, body, tech, media, placeholder, posterAlt, order, year } = project.data;
 const title = project.data.title[locale];
 const client = visibleClient(project);
+const exhibit = EXHIBITS.find(({ slug }) => slug === project.id);
 ---
 
 <Base locale={locale} title={`${title} | Ansaf Studio`} description={summary[locale]} projectTitle={title}>
@@ -80,7 +82,10 @@ const client = visibleClient(project);
           </dl>
         )
       }
-      <a class="button" href={whatsappUrl(locale, title)}>{t(locale, 'project.ask')}</a>
+      <div class="links">
+        <a class="button" href={whatsappUrl(locale, title)}>{t(locale, 'project.ask')}</a>
+        {exhibit && <a class="button quiet" href={localePath(locale, `/#${exhibit.id}`)}>{t(locale, 'stage.in3d')}</a>}
+      </div>
     </div>
 
     {
@@ -108,6 +113,12 @@ const client = visibleClient(project);
 </Base>
 
 <style>
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
   article {
     display: grid;
     gap: 1.75rem clamp(2rem, 5vw, 5rem);

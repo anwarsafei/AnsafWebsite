@@ -57,3 +57,10 @@ test('each project leads to the next one, and the last leads back to the first',
   await page.goto('/work/mall-instagram-filter/');
   await expect(page.getByRole('link', { name: /Next project/ })).toHaveAttribute('href', '/work/ar-brain/');
 });
+
+test('a project with an object on the stage links to it', async ({ page }) => {
+  await page.goto('/id/work/vr-loto-training/');
+  await expect(page.getByRole('link', { name: 'Buka dalam 3D' })).toHaveAttribute('href', '/id/#loto');
+  await page.goto('/work/ar-property/');
+  await expect(page.getByRole('link', { name: 'Open in 3D' })).toHaveCount(0);
+});
