@@ -6,7 +6,7 @@
 
 **Architecture:** A static Astro site. One set of page templates under `src/pages/[...locale]/` produces both `/` (English) and `/id/` (Indonesian). Projects and clients are content files; interface text is one typed dictionary. The doorway is inline SVG driven by a small pure state function plus a thin DOM script.
 
-**Tech Stack:** Astro 7.5, TypeScript 6, Vitest 5, Playwright 1.66 with `@axe-core/playwright` 4.14, `@fontsource-variable/sora` 5.3. Dev only: `@astrojs/check` 0.9, `sharp` 0.35, `lighthouse` 14, `ffmpeg-static` 5.3.
+**Tech Stack:** Astro 7.5, TypeScript 6, Vitest 5, Playwright 1.66 with `@axe-core/playwright` 4.14, `@fontsource-variable/sora` 5.3. Dev only: `@astrojs/check` 0.9, `sharp` 0.35, `lighthouse` 13.9, `ffmpeg-static` 5.3.
 
 **Spec:** `docs/superpowers/specs/2026-12-24-ansaf-studio-website-design.md`. Product facts: `PRODUCT.md`.
 
