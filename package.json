@@ -15,7 +15,8 @@
     "lighthouse": "node scripts/lighthouse.mjs",
     "launch-check": "node scripts/launch-check.mjs",
     "make-clip": "node scripts/make-clip.mjs",
-    "models": "node scripts/models/build.mjs"
+    "models": "node scripts/models/build.mjs",
+    "stills": "node scripts/stills/make.mjs"
   },
   "dependencies": {
     "@fontsource-variable/sora": "^5.3.1",

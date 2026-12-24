@@ -1,0 +1,27 @@
+---
+import type { Locale } from '../i18n/routes';
+import { t } from '../i18n/ui';
+import { stillFor, type PlaceholderKind } from '../lib/projects';
+
+/** A 3D object that stands in for a project until there is a picture from its own recording. */
+interface Props {
+  kind: PlaceholderKind;
+  /** Picks one of two pictures for the objects that have two. */
+  order?: number;
+  locale: Locale;
+  /** Load at once instead of on the way down the page. */
+  first?: boolean;
+}
+const { kind, order = 1, locale, first = false } = Astro.props;
+---
+
+<img src={stillFor(kind, order)} alt={t(locale, `still.${kind}`)} width="1280" height="960" loading={first ? 'eager' : 'lazy'} decoding="async" />
+
+<style>
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+</style>

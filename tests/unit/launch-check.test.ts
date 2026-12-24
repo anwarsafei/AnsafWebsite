@@ -10,10 +10,10 @@ test('reports nothing when everything is ready', () => {
   expect(launchIssues({ projects: [project], clients: [client], siteUrl, fileExists })).toEqual([]);
 });
 
-test('reports a project that still shows a drawing', () => {
+test('reports a project that still shows a stand-in picture', () => {
   const { media: _, ...drawn } = project;
   expect(launchIssues({ projects: [drawn], clients: [client], siteUrl, fileExists })).toEqual([
-    'vr-diving: still shows a drawing, add a clip or picture',
+    'vr-diving: still shows a stand-in picture, add a clip or picture of its own',
   ]);
 });
 

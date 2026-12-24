@@ -1,23 +1,15 @@
 export const CATEGORIES = ['education', 'training', 'heritage', 'property-retail', 'campaigns'] as const;
 export type Category = (typeof CATEGORIES)[number];
 
-export const PLACEHOLDERS = [
-  'brain',
-  'molecule',
-  'tools',
-  'monument',
-  'diver',
-  'lock',
-  'book',
-  'machine',
-  'generator',
-  'pump',
-  'shop',
-  'house',
-  'office',
-  'phone',
-] as const;
+/** The 3D objects that stand in for a project until it has a picture from its own recording. */
+export const PLACEHOLDERS = ['headset', 'loto', 'brain', 'tugu', 'excavator', 'diving', 'phone'] as const;
 export type PlaceholderKind = (typeof PLACEHOLDERS)[number];
+
+/** The picture for an object. The headset and the phone have two, so that neighbours look different. */
+export function stillFor(kind: PlaceholderKind, order: number): string {
+  const several = kind === 'headset' || kind === 'phone';
+  return `/stills/${several ? `${kind}-${order % 2 ? 1 : 2}` : kind}.jpg`;
+}
 
 type Ordered = { data: { order: number; featuredOrder?: number | undefined } };
 

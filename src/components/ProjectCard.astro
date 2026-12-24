@@ -2,7 +2,7 @@
 import type { CollectionEntry } from 'astro:content';
 import { localePath, type Locale } from '../i18n/routes';
 import { techLabel } from '../i18n/ui';
-import ProjectPlaceholder from './ProjectPlaceholder.astro';
+import ProjectStill from './ProjectStill.astro';
 
 interface Props {
   project: CollectionEntry<'projects'>;
@@ -20,7 +20,7 @@ const { title, tech, media, placeholder, posterAlt, order } = project.data;
       media.poster ? (
         <img src={media.poster} alt={posterAlt[locale]} loading="lazy" decoding="async" width="1280" height="720" />
       ) : (
-        <ProjectPlaceholder kind={placeholder} alt={posterAlt[locale]} second={order % 2 === 0} />
+        <ProjectStill kind={placeholder} order={order} locale={locale} />
       )
     }
   </div>
@@ -43,13 +43,11 @@ const { title, tech, media, placeholder, posterAlt, order } = project.data;
     border-radius: var(--radius);
   }
 
-  .picture :global(svg),
-  .picture img {
+  .picture :global(img) {
     transition: transform 0.6s var(--ease);
   }
 
-  article:hover .picture :global(svg),
-  article:hover .picture img {
+  article:hover .picture :global(img) {
     transform: scale(1.04);
   }
 

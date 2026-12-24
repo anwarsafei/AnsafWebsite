@@ -11,7 +11,7 @@ test('the dark palette is the agreed one', () => {
 test('no colour from the light version is left', () => {
   const offenders = readdirSync('src', { recursive: true, encoding: 'utf8' })
     .map((file) => file.replaceAll('\\', '/'))
-    .filter((file) => /\.(astro|css)$/.test(file) && !/components\/(art|doorway)\/|ProjectPlaceholder/.test(file))
+    .filter((file) => /\.(astro|css)$/.test(file))
     .flatMap((file) => [...readFileSync(`src/${file}`, 'utf8').matchAll(/var\(--(ink|mist|white|slate|sky|teal|deep|coral|amber)\)/g)].map((m) => `${file} ${m[0]}`));
   expect(offenders).toEqual([]);
 });

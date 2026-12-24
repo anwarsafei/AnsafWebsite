@@ -64,3 +64,10 @@ test('a project with an object on the stage links to it', async ({ page }) => {
   await page.goto('/work/ar-property/');
   await expect(page.getByRole('link', { name: 'Open in 3D' })).toHaveCount(0);
 });
+
+test('a project without its own picture shows a still, described as what it is', async ({ page }) => {
+  await page.goto('/work/vr-cashier/');
+  await expect(page.locator('.media').getByRole('img')).toHaveAttribute('alt', 'A white VR headset');
+  await page.goto('/id/work/ar-property/');
+  await expect(page.locator('.media').getByRole('img')).toHaveAttribute('alt', 'Ponsel yang menampilkan model 3D');
+});

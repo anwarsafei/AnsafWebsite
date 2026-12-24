@@ -14,6 +14,8 @@ export const PARTS = {
   tugu: ['base', 'body', 'spire'],
   excavator: ['body', 'boom', 'stick', 'bucket', 'boom1ram', 'boom1rod', 'boom2ram', 'boom2rod', 'stickram', 'stickrod', 'bucketram', 'bucketrod'],
   diving: ['tank', 'regulator', 'mask'],
+  // Only for still pictures; the website never loads it.
+  phone: ['phone'],
 };
 
 await Promise.all([MeshoptDecoder.ready, MeshoptEncoder.ready, MeshoptSimplifier.ready]);

@@ -37,7 +37,9 @@ const exhibits = EXHIBITS.map(({ id, slug, name, slider, parts }) => {
 <section class="stage" data-stage data-state="still" aria-label={t(locale, 'stage.label')}>
   <div class="picture" data-picture>
     <picture>
+      <source media="(max-width: 767.98px), (orientation: portrait)" srcset="/stills/stage-tall.avif" type="image/avif" width="780" height="1400" />
       <source media="(max-width: 767.98px), (orientation: portrait)" srcset="/stills/stage-tall.jpg" width="780" height="1400" />
+      <source srcset="/stills/stage-wide.avif" type="image/avif" width="1920" height="1080" />
       <img src="/stills/stage-wide.jpg" alt={t(locale, 'still.stage')} width="1920" height="1080" fetchpriority="high" />
     </picture>
   </div>

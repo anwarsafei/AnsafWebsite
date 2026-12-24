@@ -11,7 +11,7 @@ export function launchIssues({ projects, clients, siteUrl, fileExists }) {
     }
   };
   for (const { slug, media, needsReview } of projects) {
-    if (!media?.poster) issues.push(`${slug}: still shows a drawing, add a clip or picture`);
+    if (!media?.poster) issues.push(`${slug}: still shows a stand-in picture, add a clip or picture of its own`);
     if (needsReview !== false) issues.push(`${slug}: text has not been checked by Ansaf Studio`);
     checkFiles(slug, [media?.poster, media?.clip, ...(media?.stills ?? []).map(({ src }) => src)]);
   }

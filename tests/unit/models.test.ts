@@ -5,7 +5,7 @@ import { MeshoptDecoder } from 'meshoptimizer';
 import { expect, test } from 'vitest';
 import { MATERIAL_NAMES } from '../../scripts/models/kit.mjs';
 
-const LIMITS: Record<string, number> = { headset: 60_000, loto: 35_000, controller: 12_000, brain: 45_000, tugu: 30_000, excavator: 45_000, diving: 35_000 };
+const LIMITS: Record<string, number> = { headset: 60_000, loto: 35_000, controller: 12_000, brain: 45_000, tugu: 30_000, excavator: 45_000, diving: 35_000, phone: 12_000 };
 const PARTS: Record<string, string[]> = {
   headset: ['plate', 'cameras', 'body', 'lenses', 'pad', 'strap'],
   loto: ['machine', 'fan', 'panel', 'lever', 'padlock', 'tag', 'start', 'lamp'],
@@ -14,6 +14,7 @@ const PARTS: Record<string, string[]> = {
   tugu: ['base', 'body', 'spire'],
   excavator: ['body', 'boom', 'stick', 'bucket'],
   diving: ['tank', 'regulator', 'mask'],
+  phone: ['phone'],
 };
 
 async function read(id: string) {
@@ -50,7 +51,7 @@ test('the lever, padlock, button and fan turn around their own hinge', async () 
 });
 
 test('all models together stay within the agreed limits', async () => {
-  const onStage = await Promise.all(Object.keys(LIMITS).filter((id) => id !== 'controller').map(read));
+  const onStage = await Promise.all(Object.keys(LIMITS).filter((id) => !['controller', 'phone'].includes(id)).map(read));
   expect(onStage.reduce((sum, { triangles }) => sum + triangles, 0)).toBeLessThanOrEqual(250_000);
   expect(onStage.reduce((sum, { bytes }) => sum + bytes, 0)).toBeLessThan(5_000_000);
 });

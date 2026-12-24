@@ -1,6 +1,6 @@
 ---
 import { getCollection, type CollectionEntry } from 'astro:content';
-import ProjectPlaceholder from '../../../components/ProjectPlaceholder.astro';
+import ProjectStill from '../../../components/ProjectStill.astro';
 import { localePath, localeStaticPaths, type Locale } from '../../../i18n/routes';
 import { t, techLabel } from '../../../i18n/ui';
 import Base from '../../../layouts/Base.astro';
@@ -54,8 +54,8 @@ const exhibit = EXHIBITS.find(({ slug }) => slug === project.id);
         ) : media.poster ? (
           <img src={media.poster} alt={posterAlt[locale]} width="1280" height="720" />
         ) : (
-          <div class="drawing">
-            <ProjectPlaceholder kind={placeholder} alt={posterAlt[locale]} second={order % 2 === 0} />
+          <div class="still">
+            <ProjectStill kind={placeholder} order={order} locale={locale} first />
           </div>
         )
       }
@@ -142,7 +142,7 @@ const exhibit = EXHIBITS.find(({ slug }) => slug === project.id);
     background: var(--surface);
   }
 
-  .drawing {
+  .still {
     aspect-ratio: 4 / 3;
     overflow: hidden;
     border-radius: var(--radius);

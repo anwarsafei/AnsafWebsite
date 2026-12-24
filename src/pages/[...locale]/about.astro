@@ -1,7 +1,7 @@
 ---
 import ContactBand from '../../components/ContactBand.astro';
+import ProjectStill from '../../components/ProjectStill.astro';
 import WhyUs from '../../components/WhyUs.astro';
-import Heritage from '../../components/doorway/scenes/Heritage.astro';
 import { localeStaticPaths, type Locale } from '../../i18n/routes';
 import { t } from '../../i18n/ui';
 import Base from '../../layouts/Base.astro';
@@ -14,11 +14,7 @@ const { locale } = Astro.props as { locale: Locale };
   <div class="wrap page">
     <h1>{t(locale, 'about.title')}</h1>
     <div class="picture">
-      <svg viewBox="236 432 500 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label={t(locale, 'about.alt')}>
-        <Heritage />
-        <polygon points="500,440 566,585 434,585" fill="#FF6A45"></polygon>
-        <polygon points="500,440 566,585 500,560" fill="#D94A28"></polygon>
-      </svg>
+      <ProjectStill kind="tugu" locale={locale} first />
     </div>
     <div class="words">
       <p class="first">{t(locale, 'about.what')}</p>
@@ -48,11 +44,6 @@ const { locale } = Astro.props as { locale: Locale };
     aspect-ratio: 5 / 4;
     overflow: hidden;
     border-radius: var(--radius);
-  }
-
-  .picture svg {
-    width: 100%;
-    height: 100%;
   }
 
   .words {

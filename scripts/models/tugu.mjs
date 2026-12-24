@@ -1,6 +1,6 @@
 // Tugu Jogja (Tugu Pal Putih), after photographs of the monument as it stands today. One unit is about 1.7 m.
 import * as THREE from 'three';
-import { box, cylinder, cylinderZ, group, mesh, part } from './kit.mjs';
+import { box, cylinder, group, mesh, part } from './kit.mjs';
 
 /** A square column with cut corners, through rings of [height, half width, corner cut]. */
 function column(rings, mat) {
@@ -25,7 +25,7 @@ function column(rings, mat) {
   return mesh(geometry, mat);
 }
 
-function extrude(points, depth, mat, bevel = 0.012) {
+function extrude(points, depth, bevel = 0.012) {
   const shape = new THREE.Shape(points.map(([x, y]) => new THREE.Vector2(x, y)));
   return new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: bevel > 0, bevelSize: bevel, bevelThickness: bevel, bevelSegments: 2, curveSegments: 20 });
 }
@@ -55,13 +55,13 @@ function lunette() {
     const r = i % 2 ? 0.055 : 0.125;
     return [Math.sin((i / 12) * Math.PI * 2) * r, Math.cos((i / 12) * Math.PI * 2) * r + 0.1];
   });
-  return [mesh(extrude(half, 0.12, 'cream', 0.02), 'cream', 0, 2.42, 0.93), mesh(extrude(star, 0.02, 'gold', 0.008), 'gold', 0, 2.42, 1.07)];
+  return [mesh(extrude(half, 0.12, 0.02), 'cream', 0, 2.42, 0.93), mesh(extrude(star, 0.02, 0.008), 'gold', 0, 2.42, 1.07)];
 }
 
 /** Quarter fans on the corners of the cornice. */
 const corners = () => [-1, 1].map((s) => {
   const quarter = [[0, 0], ...Array.from({ length: 11 }, (_, i) => [Math.cos((i / 20) * Math.PI) * 0.25 * -s, Math.sin((i / 20) * Math.PI) * 0.25])];
-  return mesh(extrude(s > 0 ? quarter : quarter.toReversed(), 0.07, 'cream', 0.015), 'cream', 1.1 * s, 2.42, 1.0);
+  return mesh(extrude(s > 0 ? quarter : quarter.toReversed(), 0.07, 0.015), 'cream', 1.1 * s, 2.42, 1.0);
 });
 
 const FRONT = (y) => 0.8 - ((y - 2.42) / 3.2) * 0.33;
@@ -79,9 +79,9 @@ function vine() {
       const r = size * (0.55 + 0.45 * Math.abs(Math.cos(a * 2)));
       return [Math.cos(a) * r, Math.sin(a) * r];
     });
-    return at(mesh(extrude(petals, 0.02, 'gold', 0.008), 'gold'), y, 0);
+    return at(mesh(extrude(petals, 0.02, 0.008), 'gold'), y, 0);
   };
-  const drop = (y, w, h) => at(mesh(extrude([[0, -h], [w, 0], [0, h * 0.6], [-w, 0]], 0.018, 'gold', 0.007), 'gold'), y, 0);
+  const drop = (y, w, h) => at(mesh(extrude([[0, -h], [w, 0], [0, h * 0.6], [-w, 0]], 0.018, 0.007), 'gold'), y, 0);
   return [at(box(0.022, 2.25, 0.02, 'gold', 0, 0, 0, 0.006), 4.02), flower(4.0, 0.16), drop(3.5, 0.045, 0.09), drop(2.93, 0.075, 0.13), drop(4.5, 0.045, 0.09), drop(5.08, 0.06, 0.1)];
 }
 
@@ -141,7 +141,7 @@ function spire() {
     return object;
   };
   const crest = Array.from({ length: 8 }, (_, i) => {
-    const leaf = mesh(extrude([[-0.23, 0], [0.23, 0], [0.17, 0.07], [0.08, 0.075], [0, 0.17], [-0.08, 0.075], [-0.17, 0.07]], 0.02, 'gold', 0.008), 'gold', 0, 0, 0);
+    const leaf = mesh(extrude([[-0.23, 0], [0.23, 0], [0.17, 0.07], [0.08, 0.075], [0, 0.17], [-0.08, 0.075], [-0.17, 0.07]], 0.02, 0.008), 'gold', 0, 0, 0);
     const holder = group(leaf);
     leaf.position.set(0, 6.44, 0.565);
     leaf.rotation.x = -0.12;
@@ -151,7 +151,7 @@ function spire() {
   // Eight gilded brackets carry the crown.
   const curve = [[0, 0], [0.1, 0.02], [0.13, 0.1], [0.09, 0.2], [0.11, 0.3], [0.2, 0.4], [0.23, 0.5], [0.2, 0.56], [0, 0.56]];
   const brackets = Array.from({ length: 8 }, (_, i) => {
-    const bracket = mesh(extrude(curve, 0.1, 'gold', 0.018), 'gold', 0.4, 5.68, -0.05);
+    const bracket = mesh(extrude(curve, 0.1, 0.018), 'gold', 0.4, 5.68, -0.05);
     const holder = group(bracket);
     holder.rotation.y = (i / 8) * Math.PI * 2;
     return holder;
