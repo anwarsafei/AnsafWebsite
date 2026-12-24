@@ -14,10 +14,13 @@ const { locale } = Astro.props;
 const projects = new Map((await getCollection('projects')).map(({ id, data }) => [id, data]));
 
 /** Without 3D every object is a plain link: to its project, or to the services for the headset. */
-const exhibits = EXHIBITS.map(({ id, slug, name }) => {
+const exhibits = EXHIBITS.map(({ id, slug, name, slider, parts }) => {
+  const labels = parts.flatMap(({ node, label }) => (label ? [{ node, text: t(locale, label) }] : []));
   if (!slug) {
     return {
       id,
+      slider,
+      labels,
       name: t(locale, name),
       href: localePath(locale, '/services/'),
       title: t(locale, 'vr.title'),
@@ -27,7 +30,7 @@ const exhibits = EXHIBITS.map(({ id, slug, name }) => {
   }
   const { title, summary } = projects.get(slug)!;
   const href = localePath(locale, `/work/${slug}/`);
-  return { id, name: t(locale, name), href, title: title[locale], text: summary[locale], link: { href, label: t(locale, 'stage.project') } };
+  return { id, slider, labels, name: t(locale, name), href, title: title[locale], text: summary[locale], link: { href, label: t(locale, 'stage.project') } };
 });
 ---
 
@@ -39,19 +42,31 @@ const exhibits = EXHIBITS.map(({ id, slug, name }) => {
     </picture>
   </div>
   <span class="marker" data-loto-marker aria-hidden="true" hidden></span>
+  <div class="labels" data-labels>
+    <svg aria-hidden="true" data-lines></svg>
+    {
+      exhibits.flatMap(({ id, labels }) =>
+        labels.map(({ node, text }) => (
+          <span data-label={`${id} ${node}`} hidden>
+            {text}
+          </span>
+        )),
+      )
+    }
+  </div>
   <div class="content wrap">
     <div class="hero" data-hero>
       <h1>{t(locale, 'hero.title')}</h1>
       <p class="lead">{t(locale, 'hero.lead')}</p>
     </div>
     {
-      exhibits.map(({ id, title, text, link }) =>
+      exhibits.map(({ id, title, text, link, slider }) =>
         id === 'loto' ? (
           <ExhibitPanel locale={locale} id={id} title={title} text={text} link={link}>
             <LotoPanel locale={locale} />
           </ExhibitPanel>
         ) : (
-          <ExhibitPanel locale={locale} id={id} title={title} text={text} link={link} />
+          <ExhibitPanel locale={locale} id={id} title={title} text={text} link={link} slider={slider} />
         ),
       )
     }
@@ -227,6 +242,35 @@ const exhibits = EXHIBITS.map(({ id, slug, name }) => {
     border: 2px solid var(--focus);
     border-radius: 50%;
     pointer-events: none;
+  }
+
+  .labels {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .labels svg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    stroke: var(--text);
+    stroke-width: 1;
+    fill: var(--text);
+  }
+
+  .labels span {
+    position: absolute;
+    top: 0;
+    left: 0;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    background: var(--bg);
+    font-size: var(--text-s);
+    font-weight: 500;
+    line-height: 1.35;
+    white-space: nowrap;
   }
 
   .stage :global(.meter) {

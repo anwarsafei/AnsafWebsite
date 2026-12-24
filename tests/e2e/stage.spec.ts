@@ -212,3 +212,89 @@ test('the buttons are links again after the graphics are lost', async ({ page })
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   await expect(page.locator('[data-panel]:visible')).toHaveCount(0);
 });
+
+/** The visible labels, the points they belong to, and the stage they must stay in. */
+const labels = (page: Page) =>
+  page.evaluate(() => {
+    const stage = document.querySelector<HTMLElement>('[data-stage]')!;
+    const targets = JSON.parse(stage.dataset.targets!) as Record<string, [number, number]>;
+    const { left, right, top, bottom } = stage.getBoundingClientRect();
+    return {
+      stage: { left, right, top, bottom },
+      labels: [...document.querySelectorAll<HTMLElement>('[data-label]')]
+        .filter((label) => !label.hidden)
+        .map((label) => {
+          const box = label.getBoundingClientRect();
+          const [x, y] = targets[`part ${label.dataset.label!.split(' ')[1]}`]!;
+          const [dx, dy] = [Math.max(box.left - x, 0, x - box.right), Math.max(box.top - y, 0, y - box.bottom)];
+          return { text: label.textContent!.trim(), left: box.left, right: box.right, top: box.top, bottom: box.bottom, away: Math.hypot(dx, dy) };
+        }),
+    };
+  });
+type Labels = Awaited<ReturnType<typeof labels>>;
+
+function expectTidy({ stage, labels: all }: Labels) {
+  for (const label of all) {
+    expect(label.left, `${label.text} is inside the stage`).toBeGreaterThanOrEqual(stage.left);
+    expect(label.right, `${label.text} is inside the stage`).toBeLessThanOrEqual(stage.right);
+    expect(label.top, `${label.text} is inside the stage`).toBeGreaterThanOrEqual(stage.top);
+    expect(label.away, `${label.text} is close to its part`).toBeLessThan(80);
+    for (const other of all) {
+      if (other === label) continue;
+      const apart = label.right <= other.left || other.right <= label.left || label.bottom <= other.top || other.bottom <= label.top;
+      expect(apart, `${label.text} does not cover ${other.text}`).toBe(true);
+    }
+  }
+}
+
+const slide = async (page: Page, id: string, value: string) => {
+  await page.locator(`[data-panel="${id}"] [data-open]`).fill(value);
+  await expect(page.locator('[data-stage]')).toHaveAttribute('data-moving', 'false');
+};
+
+for (const [id, texts] of [
+  ['headset', ['Front cover', 'Cameras', 'Lenses', 'Face pad']],
+  ['tugu', ['Base', 'Body', 'Spire']],
+  ['brain', ['Frontal lobe', 'Parietal lobe', 'Temporal lobe', 'Occipital lobe', 'Cerebellum', 'Brainstem']],
+  ['diving', ['Tank', 'Regulator', 'Mask']],
+] as const) {
+  test(`sliding takes the ${id} apart and shows its labels`, async ({ page }) => {
+    await openLive(page, `/#${id}`);
+    await expect(page.locator('[data-stage]')).toHaveAttribute('data-moving', 'false', { timeout: 20_000 });
+    expect((await labels(page)).labels).toEqual([]);
+    await slide(page, id, '100');
+    const open = await labels(page);
+    expect(open.labels.map(({ text }) => text).sort()).toEqual([...texts].sort());
+    expectTidy(open);
+    // Closing the object, or leaving it, puts everything back.
+    await page.keyboard.press('Escape');
+    await expect(page.locator('[data-label]:visible')).toHaveCount(0);
+    await expect(page.locator(`[data-panel="${id}"] [data-open]`)).toHaveValue('0');
+  });
+}
+
+test('labels follow when the window changes size', async ({ page, viewport }) => {
+  test.skip(viewport!.width !== 1440, 'one size change is enough');
+  await openLive(page, '/#brain');
+  await expect(page.locator('[data-stage]')).toHaveAttribute('data-moving', 'false', { timeout: 20_000 });
+  await slide(page, 'brain', '100');
+  const before = await page.locator('[data-stage]').getAttribute('data-targets');
+  await page.setViewportSize({ width: 1024, height: 768 });
+  await expect(page.locator('[data-stage]')).not.toHaveAttribute('data-targets', before!);
+  await expect(page.locator('[data-stage]')).toHaveAttribute('data-moving', 'false');
+  const after = await labels(page);
+  expect(after.labels).toHaveLength(6);
+  expectTidy(after);
+});
+
+test('the excavator arm moves with its slider', async ({ page }) => {
+  await openLive(page, '/#excavator');
+  await expect(page.locator('[data-stage]')).toHaveAttribute('data-moving', 'false', { timeout: 20_000 });
+  const bucket = async () => (JSON.parse((await page.locator('[data-stage]').getAttribute('data-targets'))!) as Record<string, [number, number]>)['part bucket']!;
+  const before = await bucket();
+  const slider = page.getByRole('slider', { name: 'Move the arm' });
+  await slider.focus();
+  for (let i = 0; i < 5; i++) await page.keyboard.press('PageUp');
+  await expect.poll(bucket).not.toEqual(before);
+  await expect(page.locator('[data-label]:visible')).toHaveCount(0);
+});

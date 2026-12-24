@@ -10,6 +10,10 @@ export const PARTS = {
   headset: ['plate', 'cameras', 'body', 'lenses', 'pad', 'strap'],
   loto: ['machine', 'fan', 'panel', 'lever', 'padlock', 'tag', 'start', 'lamp'],
   controller: ['controller'],
+  brain: ['frontal', 'parietal', 'temporal', 'occipital', 'cerebellum', 'stem'],
+  tugu: ['base', 'body', 'spire'],
+  excavator: ['body', 'boom', 'stick', 'bucket', 'boom1ram', 'boom1rod', 'boom2ram', 'boom2rod', 'stickram', 'stickrod', 'bucketram', 'bucketrod'],
+  diving: ['tank', 'regulator', 'mask'],
 };
 
 await Promise.all([MeshoptDecoder.ready, MeshoptEncoder.ready, MeshoptSimplifier.ready]);
@@ -32,7 +36,12 @@ function toDocument(id, model) {
   const convert = (part, parent) => {
     const node = doc.createNode(part.name || id);
     const inverse = part.matrixWorld.clone().invert();
-    if (parent) node.setTranslation(part.getWorldPosition(part.position.clone()).sub(parent.getWorldPosition(part.position.clone())).toArray());
+    if (parent) {
+      const place = parent.matrixWorld.clone().invert().multiply(part.matrixWorld);
+      const [position, turn, size] = [part.position.clone(), part.quaternion.clone(), part.scale.clone()];
+      place.decompose(position, turn, size);
+      node.setTranslation(position.toArray()).setRotation(turn.toArray());
+    }
     const pieces = new Map();
     const walk = (object) => {
       if (object !== part && object.userData.part) return void node.addChild(convert(object, part));
@@ -67,7 +76,7 @@ async function finish(id, doc, out, { reduce }) {
   if (missing.length) throw new Error(`${id}: these parts are missing: ${missing.join(', ')}`);
   await doc.transform(
     weld(),
-    ...(reduce ? [simplify({ simplifier: MeshoptSimplifier, error: 0.0004, ratio: 0.4 })] : []),
+    ...(reduce ? [simplify({ simplifier: MeshoptSimplifier, ...reduce })] : []),
     prune({ keepLeaves: true }), dedup(), meshopt({ encoder: MeshoptEncoder, level: 'high' }),
   );
   await io.write(out, doc);
@@ -76,7 +85,8 @@ async function finish(id, doc, out, { reduce }) {
 }
 
 /** Compresses a model built with kit.mjs and saves it. */
-export const writeModel = (id, model, out = `public/models/${id}.glb`) => finish(id, toDocument(id, model), out, { reduce: true });
+export const writeModel = (id, model, out = `public/models/${id}.glb`) =>
+  finish(id, toDocument(id, model), out, { reduce: { ratio: 0.4, error: 0.0004, ...model.userData.reduce } });
 
 if (import.meta.main) {
   mkdirSync('public/models', { recursive: true });
@@ -87,7 +97,7 @@ if (import.meta.main) {
     // The studio's own model wins over the one made with code.
     const own = `media-source/models/${id}.glb`;
     const { triangles, bytes } = existsSync(own)
-      ? await finish(id, await io.read(own), `public/models/${id}.glb`, { reduce: false })
+      ? await finish(id, await io.read(own), `public/models/${id}.glb`, { reduce: null })
       : await writeModel(id, (await import(`./${id}.mjs`)).default());
     console.log(`${id}${existsSync(own) ? ' (studio model)' : ''}: ${triangles} triangles, ${Math.round(bytes / 1024)} KB`);
   }
