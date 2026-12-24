@@ -1,0 +1,181 @@
+:root {
+  --ink: #0b0b0b;
+  --mist: #edf3f4;
+  --white: #ffffff;
+  --slate: #3b474b;
+  --sky: #a9ddd8;
+  --teal: #3c8f93;
+  --deep: #14505c;
+  --coral: #ff6a45;
+  --amber: #ffc23d;
+  --line: #c9d6d8;
+
+  --text-s: 0.875rem;
+  --text-m: 1rem;
+  --text-l: clamp(1.125rem, 1.05rem + 0.35vw, 1.3rem);
+  --text-xl: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
+  --text-2xl: clamp(1.875rem, 1.45rem + 1.9vw, 3rem);
+  --text-hero: clamp(2.5rem, 1.7rem + 3.4vw, 4.75rem);
+
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --section: clamp(4rem, 9vw, 8rem);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Arial stretched to Sora's width, so text does not jump when the font arrives. */
+@font-face {
+  font-family: 'Sora Fallback';
+  src: local('Arial');
+  size-adjust: 113%;
+  ascent-override: 86%;
+  descent-override: 26%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: 6rem;
+  scrollbar-color: var(--teal) var(--mist);
+}
+
+body {
+  margin: 0;
+  background: var(--mist);
+  color: var(--ink);
+  font-family: 'Sora Variable', 'Sora Fallback', Arial, sans-serif;
+  font-size: var(--text-m);
+  line-height: 1.65;
+  overflow-wrap: break-word;
+}
+
+::selection {
+  background: var(--deep);
+  color: var(--white);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+h1,
+h2 {
+  font-size: var(--text-2xl);
+}
+
+h3 {
+  font-size: var(--text-xl);
+  letter-spacing: -0.015em;
+}
+
+p {
+  margin: 0;
+  max-width: 62ch;
+  text-wrap: pretty;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+svg,
+img,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.25em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--deep);
+  outline-offset: 3px;
+}
+
+main:focus {
+  outline: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 82rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.lead {
+  font-size: var(--text-l);
+  color: var(--slate);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  padding: 0.75rem 1.6rem;
+  border-radius: 4px;
+  background: var(--ink);
+  color: var(--white);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s var(--ease);
+}
+
+.button:hover {
+  background: var(--deep);
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 600;
+}
+
+.text-link:hover {
+  color: var(--deep);
+  text-decoration-thickness: 0.16em;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

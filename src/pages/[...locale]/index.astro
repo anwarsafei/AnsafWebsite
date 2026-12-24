@@ -1,17 +1,15 @@
 ---
 import { localeStaticPaths, type Locale } from '../../i18n/routes';
 import { t } from '../../i18n/ui';
+import Base from '../../layouts/Base.astro';
 
 export const getStaticPaths = () => localeStaticPaths();
 const { locale } = Astro.props as { locale: Locale };
 ---
 
-<html lang={locale}>
-  <head>
-    <meta charset="utf-8" />
-    <title>Ansaf Studio</title>
-  </head>
-  <body>
+<Base locale={locale} title={t(locale, 'home.title')} description={t(locale, 'home.description')}>
+  <section class="wrap">
     <h1>{t(locale, 'hero.title')}</h1>
-  </body>
-</html>
+    <p class="lead">{t(locale, 'hero.lead')}</p>
+  </section>
+</Base>

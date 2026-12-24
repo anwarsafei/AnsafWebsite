@@ -1,0 +1,66 @@
+---
+import type { Locale } from '../i18n/routes';
+import { t } from '../i18n/ui';
+import { whatsappUrl } from '../lib/whatsapp';
+import ClientList from './ClientList.astro';
+import Logo from './Logo.astro';
+
+interface Props {
+  locale: Locale;
+  projectTitle?: string | undefined;
+}
+const { locale, projectTitle } = Astro.props;
+---
+
+<footer>
+  <div class="wrap">
+    <Logo variant="full" height={132} />
+    <div class="clients">
+      <p>{t(locale, 'clients.title')}</p>
+      <ClientList />
+    </div>
+    <ul class="contact">
+      <li><a class="text-link" href={whatsappUrl(locale, projectTitle)}>WhatsApp 0857-2865-7822</a></li>
+      <li><a class="text-link" href="https://www.instagram.com/ansaf.studio/">Instagram @ansaf.studio</a></li>
+    </ul>
+    <p class="place">{t(locale, 'footer.place')}</p>
+  </div>
+</footer>
+
+<style>
+  footer {
+    background: var(--white);
+    padding-block: clamp(3rem, 6vw, 5rem) 2.5rem;
+  }
+
+  .wrap {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  .clients {
+    display: grid;
+    gap: 0.75rem;
+    font-size: var(--text-s);
+  }
+
+  .clients p {
+    font-weight: 700;
+  }
+
+  .place {
+    color: var(--slate);
+    font-size: var(--text-s);
+  }
+
+  @media (min-width: 768px) {
+    .wrap {
+      grid-template-columns: auto 1fr auto;
+      column-gap: clamp(2.5rem, 6vw, 6rem);
+    }
+
+    .place {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

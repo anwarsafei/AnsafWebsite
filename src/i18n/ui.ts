@@ -8,6 +8,14 @@ const en = {
   'hero.lead': 'Hands-on VR and AR for schools and universities.',
   'cta.work': 'See our work',
   'cta.whatsapp': 'WhatsApp us',
+  'nav.main': 'Main menu',
+  'nav.language': 'Language',
+  'nav.skip': 'Skip to content',
+  'clients.title': 'Clients',
+  'footer.place': 'Ansaf Studio, Yogyakarta, Indonesia',
+  'home.title': 'Ansaf Studio | VR and AR studio in Yogyakarta',
+  'home.description':
+    'Ansaf Studio in Yogyakarta makes hands-on VR and AR for schools and universities, along with mobile apps, websites and AI integration.',
 };
 
 export type UiKey = keyof typeof en;
@@ -20,6 +28,14 @@ const id: Record<UiKey, string> = {
   'hero.lead': 'VR dan AR interaktif untuk sekolah dan universitas.',
   'cta.work': 'Lihat karya kami',
   'cta.whatsapp': 'WhatsApp kami',
+  'nav.main': 'Menu utama',
+  'nav.language': 'Bahasa',
+  'nav.skip': 'Langsung ke isi',
+  'clients.title': 'Klien',
+  'footer.place': 'Ansaf Studio, Yogyakarta, Indonesia',
+  'home.title': 'Ansaf Studio | Studio VR dan AR di Yogyakarta',
+  'home.description':
+    'Ansaf Studio di Yogyakarta membuat VR dan AR interaktif untuk sekolah dan universitas, juga aplikasi seluler, website, dan integrasi AI.',
 };
 
 export const ui: Record<Locale, Record<UiKey, string>> = { en, id };
