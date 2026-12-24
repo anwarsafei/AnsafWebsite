@@ -40,3 +40,15 @@ test('the page ends with a way to start a chat', async ({ page }) => {
   const contact = page.getByRole('region', { name: 'Punya ide proyek?' });
   await expect(contact.getByRole('link')).toHaveAttribute('href', /wa\.me\/6285728657822\?text=Halo/);
 });
+
+test('the headline takes two lines on tablets and desktops', async ({ page, viewport }) => {
+  test.skip(viewport!.width < 768, 'phones are narrower');
+  await page.goto('/');
+  await page.evaluate(() => document.fonts.ready);
+  const lines = await page.getByRole('heading', { level: 1 }).evaluate((el) => {
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    return new Set([...range.getClientRects()].map((rect) => Math.round(rect.top))).size;
+  });
+  expect(lines).toBe(2);
+});

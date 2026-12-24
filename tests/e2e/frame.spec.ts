@@ -74,3 +74,21 @@ test('clients keep their chosen order, with the university first', async ({ page
     'Nasmoco',
   ]);
 });
+
+test('the header stays on one row on tablets and desktops, in both languages', async ({ page, viewport }) => {
+  test.skip(viewport!.width < 768, 'phones use two rows on purpose');
+  for (const path of ['/', '/id/']) {
+    await page.goto(path);
+    await page.evaluate(() => document.fonts.ready);
+    expect((await page.getByRole('banner').boundingBox())!.height, path).toBeLessThan(80);
+  }
+});
+
+test('shared links show a preview picture that exists', async ({ page, request }) => {
+  await page.goto('/id/');
+  const image = await page.locator('meta[property="og:image"]').getAttribute('content');
+  expect(image).toMatch(/^https?:\/\//);
+  const response = await request.get(new URL(image!).pathname);
+  expect(response.status()).toBe(200);
+  expect((await response.body()).length).toBeLessThan(300_000);
+});

@@ -191,6 +191,10 @@ const projects = featured(await getCollection('projects'));
   }
 
   @media (min-width: 768px) {
+    h1 {
+      font-size: clamp(2.6rem, 5.3vw, 4.75rem);
+    }
+
     .hero {
       grid-template-columns: 1.1fr 1fr;
       align-items: center;
