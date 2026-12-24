@@ -27,6 +27,7 @@ const { locale, id, title, text, link, slider } = Astro.props;
       </label>
     )
   }
+  <p class="progress" aria-live="polite" data-progress data-loading={t(locale, 'stage.loading')} data-failed={t(locale, 'stage.failed')}></p>
   <slot />
   <div class="links">
     <a class:list={['button', 'link', { quiet: Astro.slots.has('default') }]} href={link.href}>{link.label}</a>
@@ -83,6 +84,24 @@ const { locale, id, title, text, link, slider } = Astro.props;
 
   input:active {
     cursor: grabbing;
+  }
+
+  .progress {
+    max-width: 38ch;
+    font-weight: 500;
+  }
+
+  /* Kept in the page while empty, so that screen readers announce what happens. */
+  .progress:empty {
+    position: absolute;
+  }
+
+  .slider:has(:disabled) {
+    opacity: 0.5;
+  }
+
+  input:disabled {
+    cursor: default;
   }
 
   input::-webkit-slider-runnable-track {
@@ -152,6 +171,26 @@ const { locale, id, title, text, link, slider } = Astro.props;
     [data-loto-step] h2 {
       font-size: var(--text-l);
       letter-spacing: -0.01em;
+    }
+  }
+
+  /* A phone on its side has room for the title and the controls only. */
+  @media (min-width: 768px) and (max-height: 500px) and (pointer: coarse) {
+    .panel {
+      gap: 0.4rem;
+      max-width: 21rem;
+    }
+
+    .summary {
+      display: none;
+    }
+
+    h2 {
+      font-size: var(--text-xl);
+    }
+
+    .links {
+      margin-top: 0;
     }
   }
 </style>

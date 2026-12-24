@@ -11,6 +11,14 @@ interface Props {
   locale: Locale;
 }
 const { locale } = Astro.props;
+
+/** The headset is as large as the screen's height allows, so each still matches the 3D that replaces it. First match wins. */
+const STILLS = [
+  { name: 'side', media: '(max-height: 500px) and (pointer: coarse)', width: 1688, height: 628 },
+  { name: 'short', media: '(max-width: 767.98px) and (max-height: 755px)', width: 800, height: 1088 },
+  { name: 'mid', media: '(max-width: 767.98px) and (max-height: 815px)', width: 800, height: 1170 },
+  { name: 'tall', media: '(max-width: 767.98px), (orientation: portrait)', width: 800, height: 1300 },
+];
 const projects = new Map((await getCollection('projects')).map(({ id, data }) => [id, data]));
 
 /** Without 3D every object is a plain link: to its project, or to the services for the headset. */
@@ -37,8 +45,14 @@ const exhibits = EXHIBITS.map(({ id, slug, name, slider, parts }) => {
 <section class="stage" data-stage data-state="still" aria-label={t(locale, 'stage.label')}>
   <div class="picture" data-picture>
     <picture>
-      <source media="(max-width: 767.98px), (orientation: portrait)" srcset="/stills/stage-tall.avif" type="image/avif" width="780" height="1400" />
-      <source media="(max-width: 767.98px), (orientation: portrait)" srcset="/stills/stage-tall.jpg" width="780" height="1400" />
+      {
+        STILLS.map(({ name, media, width, height }) => (
+          <>
+            <source media={media} srcset={`/stills/stage-${name}.avif`} type="image/avif" width={width} height={height} />
+            <source media={media} srcset={`/stills/stage-${name}.jpg`} width={width} height={height} />
+          </>
+        ))
+      }
       <source srcset="/stills/stage-wide.avif" type="image/avif" width="1920" height="1080" />
       <img src="/stills/stage-wide.jpg" alt={t(locale, 'still.stage')} width="1920" height="1080" fetchpriority="high" />
     </picture>
@@ -74,6 +88,7 @@ const exhibits = EXHIBITS.map(({ id, slug, name, slider, parts }) => {
     }
     <div class="actions" data-actions>
       <p class="hint">{t(locale, 'stage.hint')}</p>
+      <p class="hint wait">{t(locale, 'stage.loading')}</p>
       <nav aria-label={t(locale, 'stage.pick')}>
         <ul>
           {
@@ -92,13 +107,17 @@ const exhibits = EXHIBITS.map(({ id, slug, name, slider, parts }) => {
 </section>
 
 <script>
+  import { can3D } from '../../lib/can-3d';
+
   // The 3D starts when the visitor first does something, or after three quiet seconds.
   const root = document.querySelector<HTMLElement>('[data-stage]');
   const query = new URLSearchParams(location.search);
   const always = query.get('3d') === 'always';
-  const saveData = (navigator as { connection?: { saveData?: boolean } }).connection?.saveData;
 
-  if (root && !saveData && document.createElement('canvas').getContext('webgl2')) {
+  if (root && can3D()) {
+    // An address like /#brain asks for that object, so it starts at once.
+    const wanted = [...root.querySelectorAll<HTMLElement>('[data-pick]')].some(({ dataset }) => `#${dataset.pick}` === location.hash);
+    root.toggleAttribute('data-wanted', wanted);
     const signs = ['pointermove', 'pointerdown', 'touchstart', 'scroll', 'keydown'] as const;
     let begun = false;
     const begin = () => {
@@ -114,7 +133,7 @@ const exhibits = EXHIBITS.map(({ id, slug, name, slider, parts }) => {
           console.info('The 3D stage is not available here:', error);
         });
     };
-    if (always) begin();
+    if (always || wanted) begin();
     else {
       signs.forEach((sign) => addEventListener(sign, begin, { passive: true }));
       const wait = () => setTimeout(begin, 3000);
@@ -150,7 +169,7 @@ const exhibits = EXHIBITS.map(({ id, slug, name, slider, parts }) => {
   .picture :global(canvas) {
     opacity: 0;
     transition: opacity 0.6s var(--ease);
-    touch-action: pan-y;
+    touch-action: pan-y pinch-zoom;
   }
 
   [data-state='live'] .picture :global(canvas) {
@@ -166,7 +185,7 @@ const exhibits = EXHIBITS.map(({ id, slug, name, slider, parts }) => {
     pointer-events: none;
   }
 
-  .content :global(:is(a, button)) {
+  .content :global(:is(a, button, label)) {
     pointer-events: auto;
   }
 
@@ -197,8 +216,21 @@ const exhibits = EXHIBITS.map(({ id, slug, name, slider, parts }) => {
     visibility: hidden;
   }
 
-  [data-state='live'] .hint {
+  .hint.wait {
+    display: none;
+  }
+
+  [data-state='live'] .hint,
+  .hint.wait {
     visibility: visible;
+  }
+
+  [data-state='loading'][data-wanted] .hint {
+    display: none;
+  }
+
+  [data-state='loading'][data-wanted] .hint.wait {
+    display: block;
   }
 
   ul {
@@ -326,6 +358,38 @@ const exhibits = EXHIBITS.map(({ id, slug, name, slider, parts }) => {
       padding: 0.35rem 0.25rem;
       line-height: 1.2;
       text-align: center;
+    }
+  }
+
+  /* A phone on its side: the headline, the object and the six choices fit in one view. */
+  @media (min-width: 768px) and (max-height: 500px) and (pointer: coarse) {
+    .stage {
+      min-height: max(17rem, 100svh - 4.75rem);
+    }
+
+    .content {
+      padding-block: 0.75rem;
+    }
+
+    h1 {
+      font-size: var(--text-xl);
+    }
+
+    .lead,
+    .actions .hint {
+      display: none;
+    }
+
+    .content > :global([data-panel]) {
+      margin-bottom: 4rem;
+    }
+
+    .content > :global([data-loto-step]) {
+      margin-bottom: 0;
+    }
+
+    .content:has(> :global([data-loto-step])) .actions {
+      display: none;
     }
   }
 </style>

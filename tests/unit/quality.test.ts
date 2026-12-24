@@ -11,11 +11,16 @@ test('levels lower sharpness first, then shadow lights, then the reflection', ()
   ]);
 });
 
-test('a level drops only when the middle of 20 moving frames is over 33 ms', () => {
-  expect(nextLevel(1, Array(20).fill(40))).toBe(2);
+test('a level drops only when the middle of 20 frames is clearly slower than 30 per second', () => {
+  expect(nextLevel(1, Array(20).fill(50))).toBe(2);
   expect(nextLevel(1, [...Array(18).fill(16), 200, 200])).toBe(1);
-  expect(nextLevel(1, Array(19).fill(40))).toBe(1);
-  expect(nextLevel(4, Array(20).fill(40))).toBe(4);
+  expect(nextLevel(1, Array(19).fill(50))).toBe(1);
+  expect(nextLevel(4, Array(20).fill(50))).toBe(4);
+});
+
+test('a phone that saves power at 30 frames per second keeps its quality', () => {
+  expect(nextLevel(1, Array(20).fill(33.4))).toBe(1);
+  expect(nextLevel(1, Array(20).fill(36))).toBe(1);
 });
 
 test('a device is too slow when its first five frames mostly take over 150 ms', () => {

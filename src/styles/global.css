@@ -158,6 +158,11 @@ button {
   background: var(--accent-hover);
 }
 
+.button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
 .button.quiet {
   border-color: var(--line);
   background: var(--surface);

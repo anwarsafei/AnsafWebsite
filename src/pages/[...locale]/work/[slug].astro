@@ -84,7 +84,7 @@ const exhibit = EXHIBITS.find(({ slug }) => slug === project.id);
       }
       <div class="links">
         <a class="button" href={whatsappUrl(locale, title)}>{t(locale, 'project.ask')}</a>
-        {exhibit && <a class="button quiet" href={localePath(locale, `/#${exhibit.id}`)}>{t(locale, 'stage.in3d')}</a>}
+        {exhibit && <a class="button quiet" data-in3d hidden href={localePath(locale, `/#${exhibit.id}`)}>{t(locale, 'stage.in3d')}</a>}
       </div>
     </div>
 
@@ -112,7 +112,17 @@ const exhibit = EXHIBITS.find(({ slug }) => slug === project.id);
   </nav>
 </Base>
 
+<script>
+  import { can3D } from '../../../lib/can-3d';
+  const link = document.querySelector<HTMLElement>('[data-in3d]');
+  if (link && can3D()) link.hidden = false;
+</script>
+
 <style>
+  [data-in3d][hidden] {
+    display: none;
+  }
+
   .links {
     display: flex;
     flex-wrap: wrap;

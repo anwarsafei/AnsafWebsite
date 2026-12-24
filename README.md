@@ -74,6 +74,14 @@ The studio model then replaces the one made with code. Each model needs nodes wi
 | `diving` | `tank`, `regulator`, `mask` |
 | `phone` | `phone` (only for still pictures) |
 
+- Any unit and any origin will do: the website scales the model to its place and stands it in the middle. It needs Y up and its front towards +Z.
+- The origin of a part is its turning point. `boom`, `stick` and `bucket` turn around their own Z axis, `fan` and `lever` around their own X axis. Each `ram` and `rod` points along its own +Z axis.
+- The lockout machine also needs these places, measured in widths of the whole machine. `lever`, `padlock` and `start` must have the same parent.
+  - `lever`: origin at the hinge, pointing up while the power is on. The handle is 7% above the hinge, the hole for the padlock 11%.
+  - `padlock`: origin at the top of its shackle, with the body 7% below.
+  - `start`: origin in the middle of the button's face. `tag`: origin at its hook, with the printed side 5% below.
+  - The control panel stands at the right end. On phones the camera moves in on it, so check that view.
+- To move the parts of another model further or less far, change `move` in `src/stage/exhibits.ts`.
 - Give the materials the names in `src/stage/materials.ts`. The website replaces a material with one of those names by its own; it leaves any other material as it is in the file.
 - Keep all models together under 5 MB. `tests/unit/models.test.ts` checks the parts and the size.
 

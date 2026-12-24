@@ -17,9 +17,12 @@ export const LEVELS: readonly Quality[] = [
 
 const middle = (values: readonly number[]) => [...values].sort((a, b) => a - b)[values.length >> 1]!;
 
-/** One level lower when the latest 20 moving frames were mostly slower than 30 per second. */
+/** Milliseconds. Above 33, because phones that save power draw exactly 30 pictures a second. */
+const SLOW = 40;
+
+/** One level lower when the latest 20 frames were mostly slow. */
 export function nextLevel(level: number, frameMs: readonly number[]): number {
-  const slow = frameMs.length >= 20 && middle(frameMs.slice(-20)) > 33;
+  const slow = frameMs.length >= 20 && middle(frameMs.slice(-20)) > SLOW;
   return slow ? Math.min(level + 1, LEVELS.length - 1) : level;
 }
 

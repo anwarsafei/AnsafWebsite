@@ -9,6 +9,11 @@ export function viewFromHash(hash: string): View {
   return EXHIBITS.find(({ id }) => `#${id}` === hash)?.id ?? 'all';
 }
 
+/** Whether an address is meant for the stage. Others, like #main, leave it as it is. */
+export function isForStage(hash: string): boolean {
+  return ['', '#', '#all'].includes(hash) || viewFromHash(hash) !== 'all';
+}
+
 export function hashFor(view: View): string {
   return `#${view}`;
 }

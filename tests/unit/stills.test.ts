@@ -31,7 +31,7 @@ test('every still exists and is under 120 KB', () => {
 });
 
 test('the stage has a still for wide and tall screens, small enough to load first', () => {
-  for (const name of ['stage-wide', 'stage-tall']) {
+  for (const name of ['stage-wide', 'stage-tall', 'stage-mid', 'stage-short', 'stage-side']) {
     expect(statSync(`public/stills/${name}.avif`).size, name).toBeLessThan(120_000);
     expect(statSync(`public/stills/${name}.jpg`).size, name).toBeLessThan(260_000);
   }

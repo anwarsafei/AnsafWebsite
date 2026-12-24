@@ -4,8 +4,11 @@ import type { StageRenderer } from './renderer';
 
 type Point = [number, number];
 
-/** The part of the model that matters most, for narrow screens: its middle and its size. */
-export const LOTO_CLOSE_UP = { middle: [2.5, 1.5, 0.5], size: [2.75, 2.4] } as const;
+/** The part of the machine that matters most, for small screens: its middle and its size, in units of the stage. */
+export const LOTO_CLOSE_UP = { middle: [1.32, 0.79, 0.26], size: [1.455, 1.27] } as const;
+
+/** The size at which our own machine stands on the stage. The points on its parts below are measured in its units. */
+const OWN_SCALE = 0.529;
 
 /** How far the lever turns towards the visitor and down, in radians. */
 const DOWN = 2.6;
@@ -37,6 +40,7 @@ export interface LotoTask {
 }
 
 interface Options {
+  /** Already scaled to its place, but not on the stage yet. */
   model: Group;
   panel: HTMLElement;
   marker: HTMLElement;
@@ -86,6 +90,8 @@ export function createLotoTask({ model, panel, marker, stage, calm, onChange }: 
   const lever = node('lever');
   const padlock = node('padlock');
   const start = node('start');
+  /** One unit of our own machine, in the units of a part of this one. */
+  const unit = (part: Object3D) => OWN_SCALE / part.getWorldScale(new Vector3()).x;
   const root = panel.querySelector<HTMLElement>('[data-loto]')!;
   const texts = JSON.parse(root.dataset.texts!) as Record<string, string>;
   const status = root.querySelector<HTMLElement>('[data-loto-text]')!;
@@ -96,14 +102,17 @@ export function createLotoTask({ model, panel, marker, stage, calm, onChange }: 
   node('lamp').traverse((object) => object instanceof Mesh && (object.material = light));
   const paint = new MeshPhysicalMaterial({ map: tagPicture(root.dataset.tag!), roughness: 0.6 });
   const label = new Mesh(new PlaneGeometry(0.25, 0.36), paint);
-  label.position.set(0.07, -0.32, 0.088);
-  node('tag').add(label);
+  const tag = node('tag');
+  label.position.set(0.07, -0.32, 0.088).multiplyScalar(unit(tag));
+  label.scale.setScalar(unit(tag));
+  tag.add(label);
 
   /** Points on the parts, measured from their hinges. */
-  const handle = new Vector3(0, 0.42, 0.08);
-  const eye = new Vector3(0, 0.62, 0.05);
-  const lockBody = new Vector3(0, -0.4, 0.07);
-  const button = new Vector3(0, 0, 0.05);
+  const handle = new Vector3(0, 0.42, 0.08).multiplyScalar(unit(lever));
+  const eye = new Vector3(0, 0.62, 0.05).multiplyScalar(unit(lever));
+  const lockBody = new Vector3(0, -0.4, 0.07).multiplyScalar(unit(padlock));
+  const button = new Vector3(0, 0, 0.05).multiplyScalar(unit(start));
+  const press = 0.04 * unit(start);
   const hook = padlock.position.clone();
   const hasp = eye.clone().applyAxisAngle(new Vector3(1, 0, 0), DOWN).add(lever.position);
   const startRest = start.position.z;
@@ -198,7 +207,7 @@ export function createLotoTask({ model, panel, marker, stage, calm, onChange }: 
         for (const axis of ['x', 'y', 'z'] as const) padlock.position[axis] = follow(padlock.position[axis], place[axis], 70);
       }
       pressed = follow(pressed, 0, 90);
-      start.position.z = startRest - pressed * 0.04;
+      start.position.z = startRest - pressed * press;
       moving = Boolean(held) || angle !== leverGoal || pressed > 0 || !padlock.position.equals(place);
 
       // A quiet ring shows where to begin.

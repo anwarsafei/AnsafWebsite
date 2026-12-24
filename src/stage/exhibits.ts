@@ -7,7 +7,7 @@ export interface Part {
   node: string;
   /** Its name beside the opened object. */
   label?: UiKey;
-  /** How far it moves when fully open, in units of the model. */
+  /** How far it moves when fully open, in units of the stage, so the units of the model do not matter. */
   move?: [number, number, number];
   /** How far it turns around its joint when fully open, in radians. */
   bend?: number;
@@ -39,12 +39,12 @@ export const EXHIBITS: readonly Exhibit[] = [
   {
     id: 'headset', name: 'exhibit.headset', angle: 0, yaw: 0.56, fit: [2.35, 1.6], lift: 0.74, slider: 'stage.apart', openYaw: 0.5,
     parts: [
-      { node: 'plate', label: 'part.plate', move: [0, 0, 1.7] },
-      { node: 'cameras', label: 'part.cameras', move: [0, 0, 0.85] },
+      { node: 'plate', label: 'part.plate', move: [0, 0, 0.985] },
+      { node: 'cameras', label: 'part.cameras', move: [0, 0, 0.49] },
       { node: 'body' },
-      { node: 'lenses', label: 'part.lenses', move: [0, 0, -1.3] },
-      { node: 'pad', label: 'part.pad', move: [0, 0, -1.95] },
-      { node: 'strap', move: [0, 0, -2.5] },
+      { node: 'lenses', label: 'part.lenses', move: [0, 0, -0.755] },
+      { node: 'pad', label: 'part.pad', move: [0, 0, -1.13] },
+      { node: 'strap', move: [0, 0, -1.45] },
     ],
   },
   { id: 'loto', slug: 'vr-loto-training', name: 'exhibit.loto', angle: -50, yaw: 0.42, fit: [3.1, 2.2], lift: 0, parts: [] },
@@ -52,27 +52,27 @@ export const EXHIBITS: readonly Exhibit[] = [
     id: 'tugu', slug: 'jogja-world-heritage', name: 'exhibit.tugu', angle: 50, yaw: -0.5, fit: [1.7, 2.9], lift: 0, slider: 'stage.apart',
     parts: [
       { node: 'base', label: 'part.base' },
-      { node: 'body', label: 'part.body', move: [0, 1.1, 0] },
-      { node: 'spire', label: 'part.spire', move: [0, 2.1, 0] },
+      { node: 'body', label: 'part.body', move: [0, 0.34, 0] },
+      { node: 'spire', label: 'part.spire', move: [0, 0.65, 0] },
     ],
   },
   {
     id: 'brain', slug: 'ar-brain', name: 'exhibit.brain', angle: 122, yaw: -0.95, fit: [1.9, 1.6], lift: 0.8, slider: 'stage.apart',
     parts: [
-      { node: 'frontal', label: 'part.frontal', move: [0, 0.5, 0.6] },
-      { node: 'parietal', label: 'part.parietal', move: [0, 0.95, -0.1] },
-      { node: 'temporal', label: 'part.temporal', move: [0, 0.12, 0.2] },
-      { node: 'occipital', label: 'part.occipital', move: [0, 0.45, -0.65] },
-      { node: 'cerebellum', label: 'part.cerebellum', move: [0, -0.05, -0.5] },
-      { node: 'stem', label: 'part.stem', move: [0, -0.12, 0] },
+      { node: 'frontal', label: 'part.frontal', move: [0, 0.44, 0.53] },
+      { node: 'parietal', label: 'part.parietal', move: [0, 0.835, -0.09] },
+      { node: 'temporal', label: 'part.temporal', move: [0, 0.105, 0.175] },
+      { node: 'occipital', label: 'part.occipital', move: [0, 0.395, -0.57] },
+      { node: 'cerebellum', label: 'part.cerebellum', move: [0, -0.045, -0.44] },
+      { node: 'stem', label: 'part.stem', move: [0, -0.105, 0] },
     ],
   },
   {
     id: 'diving', slug: 'vr-diving', name: 'exhibit.diving', angle: 180, yaw: 0.4, fit: [2, 2.1], lift: 0.4, slider: 'stage.apart',
     parts: [
       { node: 'tank', label: 'part.tank' },
-      { node: 'regulator', label: 'part.regulator', move: [0.1, 0.55, 0.25] },
-      { node: 'mask', label: 'part.mask', move: [0.65, 0.1, 0.2] },
+      { node: 'regulator', label: 'part.regulator', move: [0.095, 0.53, 0.24] },
+      { node: 'mask', label: 'part.mask', move: [0.625, 0.095, 0.19] },
     ],
   },
   {

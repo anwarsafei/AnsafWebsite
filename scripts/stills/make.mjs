@@ -37,8 +37,8 @@ async function objects(kinds) {
 async function stage() {
   await build({ logLevel: 'error' });
   const server = await preview({ logLevel: 'error', server: { port: 4392 } });
-  const shoot = async (width, height, { words = false, dpr = 1, header = 76 } = {}) => {
-    const page = await browser.newPage({ viewport: { width, height: height + header }, deviceScaleFactor: dpr });
+  const shoot = async (width, height, { words = false, dpr = 1, header = 76, touch = false } = {}) => {
+    const page = await browser.newPage({ viewport: { width, height: height + header }, deviceScaleFactor: dpr, hasTouch: touch, isMobile: touch });
     await page.goto(`http://localhost:${server.port}/?3d=always&level=0`);
     await page.addStyleTag({ content: `[data-stage]{min-height:${height}px!important;height:${height}px}[data-actions],[data-actions] *,[data-labels]{visibility:hidden!important}.whatsapp-bar{display:none!important}${words ? '' : '[data-hero]{visibility:hidden}'}` });
     await page.waitForSelector('[data-stage][data-state="live"]', { timeout: 30_000 });
@@ -48,9 +48,13 @@ async function stage() {
     await page.close();
     return picture;
   };
-  const [wide, tall, shared] = await Promise.all([shoot(1920, 1080), shoot(390, 700, { dpr: 2, header: 120 }), shoot(1200, 630, { words: true })]);
-  for (const [name, picture, width, height] of [['stage-wide', wide, 1920, 1080], ['stage-tall', tall, 780, 1400]]) {
-    const image = sharp(picture).resize(width, height);
+  // The headset fills the room between the words and the buttons, so phones of different heights need their own picture.
+  const phone = { dpr: 2, touch: true };
+  const sizes = [['wide', 1920, 1080], ['tall', 400, 650, { ...phone, header: 200 }], ['mid', 400, 585, { ...phone, header: 200 }], ['short', 400, 544, { ...phone, header: 200 }], ['side', 844, 314, phone]];
+  const [shared, ...pictures] = await Promise.all([shoot(1200, 630, { words: true }), ...sizes.map(([, ...size]) => shoot(...size))]);
+  for (const [i, [size, width, height, { dpr = 1 } = {}]] of sizes.entries()) {
+    const name = `stage-${size}`;
+    const image = sharp(pictures[i]).resize(width * dpr, height * dpr);
     await image.clone().jpeg({ quality: 80, mozjpeg: true }).toFile(`${OUT}/${name}.jpg`);
     await image.clone().avif({ quality: 55 }).toFile(`${OUT}/${name}.avif`);
   }

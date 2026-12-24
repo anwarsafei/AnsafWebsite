@@ -1,4 +1,4 @@
-import { Box3, CylinderGeometry, Group, MathUtils, Mesh, Plane, Vector3, type Object3D } from 'three';
+import { Box3, CylinderGeometry, Group, MathUtils, Matrix3, Mesh, Plane, Vector3, type Object3D } from 'three';
 import { EXHIBITS, type Exhibit, type ExhibitId } from './exhibits';
 import { createLotoTask, LOTO_CLOSE_UP, type LotoTask } from './loto';
 import { placeLabels } from './labels';
@@ -6,7 +6,7 @@ import { material } from './materials';
 import { loadModel } from './models';
 import { nextLevel, tooSlow } from './quality';
 import { createRenderer } from './renderer';
-import { clampTurn, hashFor, viewFromHash, visibleExhibits, type View } from './stage-state';
+import { clampTurn, hashFor, isForStage, viewFromHash, visibleExhibits, type View } from './stage-state';
 
 export interface StageOptions {
   /** `?3d=always`: start at once and keep going on slow devices. */
@@ -17,7 +17,10 @@ export interface StageOptions {
   level?: number | undefined;
 }
 
-export const NARROW = '(max-width: 767.98px), (orientation: portrait)';
+/** The words stand above and below the object instead of beside it. */
+const NARROW = '(max-width: 767.98px), (orientation: portrait)';
+/** One object at a time, drawn a little lighter: also for a phone on its side. */
+const SMALL = `${NARROW}, (max-height: 500px) and (pointer: coarse)`;
 
 /** The other objects stand on a ring behind the headset. */
 const RING = { z: -3.2, radius: 3.9 };
@@ -105,7 +108,7 @@ function frontOf(part: Object3D, { yaw, openYaw = 0 }: Exhibit) {
   return best.point;
 }
 
-/** Prepares the parts that the slider moves. */
+/** Prepares the parts that the slider moves. The model is scaled to its place, but not on the stage yet. */
 function openable(model: Group, { id, parts, links = [] }: Exhibit) {
   const node = (name: string) => {
     const found = model.getObjectByName(name);
@@ -114,7 +117,9 @@ function openable(model: Group, { id, parts, links = [] }: Exhibit) {
   };
   const moving = parts.map(({ node: name, move = [0, 0, 0], bend = 0 }) => {
     const object = node(name);
-    return { object, rest: object.position.clone(), turned: object.rotation.z, move: new Vector3(...move), bend };
+    // From the units of the stage to those of the model, whatever they are.
+    const inside = new Matrix3().setFromMatrix4(object.parent!.matrixWorld).invert();
+    return { object, rest: object.position.clone(), turned: object.rotation.z, move: new Vector3(...move).applyMatrix3(inside), bend };
   });
   const pairs = links.map(([a, b]) => [node(a), node(b)] as const);
   return (open: number) => {
@@ -143,11 +148,12 @@ export async function startStage(root: HTMLElement, { always, fps, level: asked 
   const projectLinks = picks.map((link) => link.getAttribute('href')!);
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const narrow = matchMedia(NARROW);
+  const small = matchMedia(SMALL);
 
   const canvas = document.createElement('canvas');
   canvas.setAttribute('aria-hidden', 'true');
   find('[data-picture]').append(canvas);
-  const firstLevel = asked ?? (narrow.matches ? 1 : 0);
+  const firstLevel = asked ?? (small.matches ? 1 : 0);
   let level = firstLevel;
   let times: number[] = [];
   let started = false;
@@ -173,7 +179,7 @@ export async function startStage(root: HTMLElement, { always, fps, level: asked 
 
   const stage = createRenderer(canvas, {
     level,
-    small: narrow.matches,
+    small: small.matches,
     hardwareOnly: !always,
     tick,
     onFrame(ms) {
@@ -184,6 +190,7 @@ export async function startStage(root: HTMLElement, { always, fps, level: asked 
         meter.textContent = `${recent[recent.length >> 1]!.toFixed(0)} ms, level ${level}`;
       }
       if (!always && times.length === 5 && level === firstLevel && tooSlow(times)) return stop();
+      if (asked !== undefined) return;
       const next = nextLevel(level, times);
       if (next !== level) {
         level = next;
@@ -222,13 +229,22 @@ export async function startStage(root: HTMLElement, { always, fps, level: asked 
   let shotFrom = shot;
   let shotNow = shot;
 
+  /** Nothing in a panel can be used before its object is there. */
+  function showProgress(id: ExhibitId, state: 'loading' | 'failed' | 'ready') {
+    const panel = panels.find((each) => each.dataset.panel === id)!;
+    const text = panel.querySelector<HTMLElement>('[data-progress]')!;
+    text.textContent = state === 'ready' ? '' : text.dataset[state]!;
+    for (const control of panel.querySelectorAll<HTMLInputElement | HTMLButtonElement>('input, button')) control.disabled = state !== 'ready';
+  }
+
   function load(id: ExhibitId): Promise<void> {
     const actor = actors.get(id)!;
+    if (!actor.loading) showProgress(id, 'loading');
     actor.loading ??= loadModel(id)
       .then((model) => {
         const { holder, place } = fitted(model, actor.exhibit);
-        const apply = openable(model, actor.exhibit);
         holder.updateWorldMatrix(true, true);
+        const apply = openable(model, actor.exhibit);
         for (const { node, label } of actor.exhibit.parts) {
           const object = model.getObjectByName(node)!;
           if (label) actor.points.set(node, { node: object, at: object.worldToLocal(frontOf(object, actor.exhibit)) });
@@ -237,14 +253,16 @@ export async function startStage(root: HTMLElement, { always, fps, level: asked 
         apply(1);
         actor.openBox = new Box3().setFromObject(holder, true);
         apply(0);
+        if (id === 'loto') prepareTask(model);
         actor.group.add(holder);
         actor.box = place;
         actor.apply = apply;
-        if (id === 'loto') prepareTask(model);
         actor.ready = true;
+        showProgress(id, 'ready');
       })
       .catch((error: unknown) => {
         delete actor.loading;
+        showProgress(id, 'failed');
         throw error;
       });
     return actor.loading;
@@ -291,7 +309,7 @@ export async function startStage(root: HTMLElement, { always, fps, level: asked 
 
   /** Loads what the view needs. Whatever arrives later grows into its place. */
   function loadShown() {
-    for (const id of visibleExhibits(view, narrow.matches)) {
+    for (const id of visibleExhibits(view, small.matches)) {
       if (actors.get(id)!.ready) continue;
       pending++;
       load(id)
@@ -305,10 +323,10 @@ export async function startStage(root: HTMLElement, { always, fps, level: asked 
   }
 
   function poseFor({ exhibit, ready, now, open }: Actor): Pose {
-    const shown = ready && visibleExhibits(view, narrow.matches).includes(exhibit.id);
+    const shown = ready && visibleExhibits(view, small.matches).includes(exhibit.id);
     if (!shown) return { ...now, scale: 0 };
     const yaw = exhibit.yaw + turn + (view === exhibit.id ? open * (exhibit.openYaw ?? 0) : 0);
-    if (view !== 'all' || narrow.matches) return { x: 0, z: 0, scale: 1, yaw };
+    if (view !== 'all' || small.matches) return { x: 0, z: 0, scale: 1, yaw };
     if (exhibit.id === 'headset') return { x: 0, z: 1.2, scale: 1, yaw };
     const angle = MathUtils.degToRad(exhibit.angle) + turn;
     return { x: Math.sin(angle) * RING.radius, z: RING.z + Math.cos(angle) * RING.radius, scale: 1, yaw };
@@ -324,7 +342,7 @@ export async function startStage(root: HTMLElement, { always, fps, level: asked 
       if (narrow.matches) free.bottom = panel.top - box.top;
       else free.left = panel.right - box.left;
     }
-    const alone = next !== 'all' || narrow.matches;
+    const alone = next !== 'all' || small.matches;
     const { exhibit, box: space, openBox, open } = actors.get(next === 'all' ? 'headset' : next)!;
     const { fit, lift, yaw } = exhibit;
     // The front is closer to the camera than the middle, so it looks larger and further to the side.
@@ -345,13 +363,13 @@ export async function startStage(root: HTMLElement, { always, fps, level: asked 
     }
     const [w, h] = [Math.max(80, free.right - free.left), Math.max(80, free.bottom - free.top)];
     const shift: [number, number] = [0.5 - (free.left + w / 2) / box.width, 0.5 - (free.top + h / 2) / box.height];
-    if (next === 'loto' && narrow.matches && task?.active) {
-      // On a narrow screen the lever and the padlock would be too small to grab, so come closer.
-      const { scale: s, position } = actors.get('loto')!.group.getObjectByName('holder')!;
+    if (next === 'loto' && small.matches && task?.active) {
+      // On a small screen the lever and the padlock would be too small to grab, so come closer.
+      const { position } = actors.get('loto')!.group.getObjectByName('holder')!;
       const { middle: at, size } = LOTO_CLOSE_UP;
       return {
-        look: new Vector3(...at).multiplyScalar(s.x).add(position).applyAxisAngle(new Vector3(0, 1, 0), yaw),
-        distance: box.height / (FIELD * Math.min(w / (size[0] * s.x), h / (size[1] * s.x))) + 0.3,
+        look: new Vector3(...at).add(position).applyAxisAngle(new Vector3(0, 1, 0), yaw),
+        distance: box.height / (FIELD * Math.min(w / size[0], h / size[1])) + 0.3,
         shift,
         reach: Math.max(...fit) * 0.75 + 0.6,
         tilt: 0.1,
@@ -569,8 +587,8 @@ export async function startStage(root: HTMLElement, { always, fps, level: asked 
       };
       slider.addEventListener('input', move, { signal });
     }
-    addEventListener('hashchange', () => open(viewFromHash(location.hash)), { signal });
-    narrow.addEventListener('change', () => (loadShown(), fly()), { signal });
+    addEventListener('hashchange', () => isForStage(location.hash) && open(viewFromHash(location.hash)), { signal });
+    small.addEventListener('change', () => (loadShown(), fly()), { signal });
     addEventListener(
       'keydown',
       (event) => {
@@ -646,7 +664,7 @@ export async function startStage(root: HTMLElement, { always, fps, level: asked 
 
   try {
     // The still picture stays until the objects in front are ready.
-    const first = visibleExhibits(view, narrow.matches).filter((id) => Math.abs(actors.get(id)!.exhibit.angle) < 90 || view !== 'all');
+    const first = visibleExhibits(view, small.matches).filter((id) => Math.abs(actors.get(id)!.exhibit.angle) < 90 || view !== 'all');
     const [main, ...others] = first.map(load);
     await main;
     await Promise.allSettled(others);
