@@ -37,6 +37,12 @@ const en = {
   'category.heritage': 'Heritage',
   'category.property-retail': 'Property and retail',
   'category.campaigns': 'Campaigns',
+  'project.client': 'Client',
+  'project.year': 'Year',
+  'project.ask': 'Ask about a project like this',
+  'project.next': 'Next project',
+  'project.all': 'See all work',
+  'project.more': 'More projects',
 };
 
 export type UiKey = keyof typeof en;
@@ -78,6 +84,12 @@ const id: Record<UiKey, string> = {
   'category.heritage': 'Warisan budaya',
   'category.property-retail': 'Properti dan ritel',
   'category.campaigns': 'Kampanye',
+  'project.client': 'Klien',
+  'project.year': 'Tahun',
+  'project.ask': 'Tanyakan proyek seperti ini',
+  'project.next': 'Proyek berikutnya',
+  'project.all': 'Lihat semua karya',
+  'project.more': 'Proyek lainnya',
 };
 
 export const ui: Record<Locale, Record<UiKey, string>> = { en, id };
