@@ -1,0 +1,19 @@
+title:
+  en: VR Diving
+  id: VR Menyelam
+summary:
+  en: An underwater dive you can try without getting wet.
+  id: Pengalaman menyelam yang bisa dicoba tanpa basah.
+body:
+  en: Put on the headset and you are under the sea. You look around and explore the underwater world at your own pace.
+  id: Pakai headset dan Anda sudah berada di bawah laut. Anda melihat sekeliling dan menjelajahi dunia bawah air sesuai kecepatan Anda sendiri.
+tech:
+  - VR
+category: training
+order: 5
+featuredOrder: 5
+placeholder: diver
+posterAlt:
+  en: Illustration of a diver
+  id: Ilustrasi penyelam
+needsReview: true

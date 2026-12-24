@@ -1,0 +1,21 @@
+title:
+  en: VR LOTO Training
+  id: Pelatihan VR LOTO
+summary:
+  en: Practise lockout/tagout safety steps in a virtual workplace.
+  id: Berlatih langkah keselamatan lockout/tagout di tempat kerja virtual.
+body:
+  en: Lockout/tagout (LOTO) keeps a machine switched off while someone works on it. Trainees practise the procedure with their own hands in VR. A mistake here is a lesson, not an accident.
+  id: Lockout/tagout (LOTO) memastikan mesin tetap mati saat seseorang mengerjakannya. Peserta mempraktikkan prosedurnya dengan tangan sendiri dalam VR. Kesalahan di sini menjadi pelajaran, bukan kecelakaan.
+tech:
+  - VR
+category: training
+order: 6
+featuredOrder: 6
+client: PT SGM
+clientApproved: false
+placeholder: lock
+posterAlt:
+  en: Illustration of a safety padlock
+  id: Ilustrasi gembok pengaman
+needsReview: true

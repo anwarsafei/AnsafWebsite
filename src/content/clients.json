@@ -1,0 +1,9 @@
+[
+  { "id": "ust-jogja", "name": "UST Jogja", "show": true },
+  { "id": "pt-sgm", "name": "PT SGM", "show": true },
+  { "id": "polri", "name": "POLRI", "show": true },
+  { "id": "polda-metro-jaya", "name": "Polda Metro Jaya", "show": true },
+  { "id": "kominfo", "name": "KOMINFO", "show": true },
+  { "id": "grand-indonesia", "name": "Grand Indonesia", "show": true },
+  { "id": "nasmoco", "name": "Nasmoco", "show": true }
+]

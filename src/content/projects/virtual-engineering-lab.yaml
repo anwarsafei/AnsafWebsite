@@ -1,0 +1,19 @@
+title:
+  en: Virtual Engineering Lab
+  id: Lab Teknik Virtual
+summary:
+  en: A virtual lab for getting to know power tools and hand tools.
+  id: Lab virtual untuk mengenal perkakas listrik dan perkakas tangan.
+body:
+  en: Learners step into a virtual workshop and work with power tools and hand tools. They can pick up each tool and get to know it before they use the real one.
+  id: Peserta masuk ke bengkel virtual dan bekerja dengan perkakas listrik dan perkakas tangan. Mereka bisa mengambil setiap alat dan mengenalnya sebelum memakai alat yang sebenarnya.
+tech:
+  - VR
+category: education
+order: 3
+featuredOrder: 3
+placeholder: tools
+posterAlt:
+  en: Illustration of workshop tools
+  id: Ilustrasi perkakas bengkel
+needsReview: true

@@ -1,0 +1,18 @@
+title:
+  en: VR Architecture Walkthrough
+  id: VR Arsitektur
+summary:
+  en: Walk through a building design in VR.
+  id: Berjalan di dalam desain bangunan dengan VR.
+body:
+  en: Step into an architectural design at full size. You can move through the rooms and judge the space before anything is built.
+  id: Masuk ke dalam desain arsitektur dengan ukuran sebenarnya. Anda bisa berpindah dari ruang ke ruang dan menilai ruangannya sebelum dibangun.
+tech:
+  - VR
+category: property-retail
+order: 15
+placeholder: house
+posterAlt:
+  en: Illustration of a house
+  id: Ilustrasi rumah
+needsReview: true

@@ -1,0 +1,18 @@
+title:
+  en: VR Fueling
+  id: VR Pengisian BBM
+summary:
+  en: Practise fueling in VR.
+  id: Berlatih mengisi BBM dalam VR.
+body:
+  en: Trainees go through the fueling process in a virtual setting. They practise with their own hands, away from real fuel.
+  id: Peserta menjalani proses pengisian BBM di lingkungan virtual. Mereka berlatih dengan tangan sendiri, jauh dari bahan bakar sungguhan.
+tech:
+  - VR
+category: training
+order: 12
+placeholder: machine
+posterAlt:
+  en: Illustration of heavy equipment
+  id: Ilustrasi alat berat
+needsReview: true

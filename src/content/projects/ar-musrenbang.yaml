@@ -1,0 +1,20 @@
+title:
+  en: AR Musrenbang 2021
+  id: AR Musrenbang 2021
+summary:
+  en: AR content made for a development planning event.
+  id: Konten AR untuk acara musyawarah perencanaan pembangunan.
+body:
+  en: Made for the Musrenbang planning event in 2021. People at the event used a phone or tablet to see 3D content in AR.
+  id: Dibuat untuk acara Musrenbang tahun 2021. Peserta memakai ponsel atau tablet untuk melihat konten 3D dalam AR.
+tech:
+  - AR
+category: campaigns
+order: 17
+client: POLRI
+clientApproved: false
+placeholder: phone
+posterAlt:
+  en: Illustration of a phone showing a 3D object
+  id: Ilustrasi ponsel yang menampilkan objek 3D
+needsReview: true

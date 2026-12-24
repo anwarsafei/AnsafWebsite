@@ -1,0 +1,19 @@
+title:
+  en: AR Brain
+  id: AR Otak
+summary:
+  en: A 3D brain that students can place on their desk and explore.
+  id: Otak 3D yang bisa siswa letakkan di meja dan jelajahi.
+body:
+  en: Point a phone or tablet and a brain appears in the room. Students move around it to see its shape from every side and look closely at each part. It turns a flat textbook picture into something they can explore.
+  id: Arahkan ponsel atau tablet, lalu sebuah otak muncul di dalam ruangan. Siswa bergerak mengelilinginya untuk melihat bentuknya dari segala sisi dan mengamati setiap bagian dari dekat. Gambar datar di buku pelajaran menjadi sesuatu yang bisa mereka jelajahi.
+tech:
+  - AR
+category: education
+order: 1
+featuredOrder: 1
+placeholder: brain
+posterAlt:
+  en: Illustration of a brain
+  id: Ilustrasi otak
+needsReview: true

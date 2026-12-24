@@ -1,0 +1,18 @@
+title:
+  en: AR Property
+  id: AR Properti
+summary:
+  en: See a building as a 3D model on your table.
+  id: Lihat bangunan sebagai model 3D di atas meja Anda.
+body:
+  en: Point a phone or tablet and the property appears as a 3D model. Buyers can walk around it and look at it from every side.
+  id: Arahkan ponsel atau tablet, dan properti muncul sebagai model 3D. Calon pembeli bisa mengelilinginya dan melihatnya dari segala sisi.
+tech:
+  - AR
+category: property-retail
+order: 14
+placeholder: house
+posterAlt:
+  en: Illustration of a house
+  id: Ilustrasi rumah
+needsReview: true

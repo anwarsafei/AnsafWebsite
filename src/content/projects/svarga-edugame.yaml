@@ -1,0 +1,18 @@
+title:
+  en: Svarga EduGame
+  id: Svarga EduGame
+summary:
+  en: A learning game with AR.
+  id: Gim edukasi dengan AR.
+body:
+  en: Svarga EduGame mixes play and learning. Players use AR to bring the game into the room and learn as they go.
+  id: Svarga EduGame memadukan bermain dan belajar. Pemain memakai AR untuk membawa gim ke dalam ruangan dan belajar sambil bermain.
+tech:
+  - AR
+category: education
+order: 8
+placeholder: book
+posterAlt:
+  en: Illustration of an open book
+  id: Ilustrasi buku terbuka
+needsReview: true

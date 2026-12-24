@@ -1,0 +1,20 @@
+title:
+  en: Instagram Filter
+  id: Filter Instagram
+summary:
+  en: An Instagram camera filter made for a shopping mall.
+  id: Filter kamera Instagram untuk sebuah pusat perbelanjaan.
+body:
+  en: Visitors open the filter in the Instagram camera, then take a photo or video with it to share.
+  id: Pengunjung membuka filter di kamera Instagram, lalu mengambil foto atau video untuk dibagikan.
+tech:
+  - AR
+category: campaigns
+order: 18
+client: Grand Indonesia
+clientApproved: false
+placeholder: phone
+posterAlt:
+  en: Illustration of a phone showing a 3D object
+  id: Ilustrasi ponsel yang menampilkan objek 3D
+needsReview: true

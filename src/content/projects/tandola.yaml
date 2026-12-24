@@ -1,0 +1,20 @@
+title:
+  en: Tandola
+  id: Tandola
+summary:
+  en: An AR learning app.
+  id: Aplikasi belajar dengan AR.
+body:
+  en: Tandola uses AR to add 3D content to learning. Students use a phone or tablet to see it in the space around them.
+  id: Tandola memakai AR untuk menambahkan konten 3D ke dalam pembelajaran. Siswa memakai ponsel atau tablet untuk melihatnya di ruang sekitar mereka.
+tech:
+  - AR
+category: education
+order: 7
+client: UST Jogja
+clientApproved: false
+placeholder: book
+posterAlt:
+  en: Illustration of an open book
+  id: Ilustrasi buku terbuka
+needsReview: true
