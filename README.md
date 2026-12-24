@@ -132,3 +132,18 @@ npm run build
 ```
 
 The finished site is the `dist` folder. Any host for static files can serve it.
+
+### GitHub Pages
+
+Do not push this repository to a public one: its documents and history hold private notes and links. Send only the finished site instead.
+
+1. On GitHub, make an empty public repository called `NAME.github.io`, where `NAME` is the name of the account or organisation. Another name does not work, because the site needs the root of its address.
+2. Run this. It builds the site for that address and sends it. The first time, Git asks you to sign in to GitHub.
+
+   ```
+   npm run release -- https://github.com/NAME/NAME.github.io.git
+   ```
+
+3. In that repository, open Settings, then Pages, and check that the source is "Deploy from a branch", with `main` and `/ (root)`.
+
+Run the same command again after every change. After you set your own domain in Settings, Pages, the next release uses it by itself.

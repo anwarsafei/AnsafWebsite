@@ -14,6 +14,7 @@
     "test:e2e": "playwright test",
     "lighthouse": "node scripts/lighthouse.mjs",
     "launch-check": "node scripts/launch-check.mjs",
+    "release": "node scripts/release.mjs",
     "make-clip": "node scripts/make-clip.mjs",
     "models": "node scripts/models/build.mjs",
     "stills": "node scripts/stills/make.mjs"
