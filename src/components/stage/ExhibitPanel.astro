@@ -16,10 +16,10 @@ const { locale, id, title, text, link } = Astro.props;
 
 <div class="panel" data-panel={id} hidden>
   <h2 tabindex="-1">{title}</h2>
-  <p>{text}</p>
+  <p class="summary">{text}</p>
   <slot />
   <div class="links">
-    <a class="button" href={link.href}>{link.label}</a>
+    <a class:list={['button', 'link', { quiet: Astro.slots.has('default') }]} href={link.href}>{link.label}</a>
     <a class="button quiet" href="#all">{t(locale, 'stage.back')}</a>
   </div>
 </div>
@@ -41,7 +41,7 @@ const { locale, id, title, text, link } = Astro.props;
     outline: none;
   }
 
-  p {
+  .summary {
     max-width: 38ch;
     color: var(--muted);
     font-size: var(--text-l);
@@ -54,6 +54,12 @@ const { locale, id, title, text, link } = Astro.props;
     margin-top: 0.35rem;
   }
 
+  /* During the task only its own words and buttons stay. The project comes back at the end. */
+  [data-loto-step] .summary,
+  [data-loto-step]:not([data-loto-step='done']) .link {
+    display: none;
+  }
+
   @media (max-width: 767.98px), (orientation: portrait) {
     .panel {
       gap: 0.6rem;
@@ -63,8 +69,13 @@ const { locale, id, title, text, link } = Astro.props;
       padding-bottom: 0.25rem;
     }
 
-    p {
+    .summary {
       font-size: var(--text-m);
+    }
+
+    [data-loto-step] h2 {
+      font-size: var(--text-l);
+      letter-spacing: -0.01em;
     }
   }
 </style>

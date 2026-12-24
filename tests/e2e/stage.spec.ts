@@ -1,15 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
+import { openLive } from './live';
 
 const stage = (page: Page) => page.locator('[data-stage]');
-
-/** Firefox and WebKit builds for tests may come without 3D. The still picture is tested everywhere. */
-export async function openLive(page: Page, path = '/') {
-  const [address, hash = ''] = path.split('#');
-  await page.goto(`${address}?3d=always&level=4${hash && `#${hash}`}`);
-  const has3D = await page.evaluate(() => Boolean(document.createElement('canvas').getContext('webgl2')));
-  test.skip(!has3D, 'this browser build has no WebGL2');
-  await expect(stage(page)).toHaveAttribute('data-state', 'live', { timeout: 20_000 });
-}
 
 test('without WebGL the still picture stays', async ({ page }) => {
   await page.addInitScript(() => {

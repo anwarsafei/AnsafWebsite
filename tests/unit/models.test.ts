@@ -5,10 +5,11 @@ import { MeshoptDecoder } from 'meshoptimizer';
 import { expect, test } from 'vitest';
 import { MATERIAL_NAMES } from '../../scripts/models/kit.mjs';
 
-const LIMITS: Record<string, number> = { headset: 60_000, loto: 35_000 };
+const LIMITS: Record<string, number> = { headset: 60_000, loto: 35_000, controller: 12_000 };
 const PARTS: Record<string, string[]> = {
   headset: ['plate', 'cameras', 'body', 'lenses', 'pad', 'strap'],
   loto: ['machine', 'fan', 'panel', 'lever', 'padlock', 'tag', 'start', 'lamp'],
+  controller: ['controller'],
 };
 
 async function read(id: string) {
@@ -37,9 +38,11 @@ test.each(Object.keys(LIMITS))('%s has its named parts and stays light', async (
 
 test('the lever, padlock, button and fan turn around their own hinge', async () => {
   const { origin } = await read('loto');
-  const hinges = ['lever', 'padlock', 'start', 'fan'].map((name) => origin(name).map((n) => n.toFixed(2)).join());
-  expect(new Set(hinges).size).toBe(4);
-  expect(hinges).not.toContain('0.00,0.00,0.00');
+  const hinge = (name: string) => origin(name).map((n) => Number(n.toFixed(2)));
+  expect(hinge('lever')).toEqual([3.18, 1.9, 0.8]);
+  expect(hinge('padlock')).toEqual([2.51, 1.63, 0.84]);
+  expect(hinge('start')).toEqual([2.51, 2.07, 0.79]);
+  expect(hinge('fan')).toEqual([-1, 1.02, 0]);
 });
 
 test('the website has a material for every name the models use', async () => {

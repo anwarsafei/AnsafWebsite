@@ -9,6 +9,7 @@ import { MeshoptDecoder, MeshoptEncoder, MeshoptSimplifier } from 'meshoptimizer
 export const PARTS = {
   headset: ['plate', 'cameras', 'body', 'lenses', 'pad', 'strap'],
   loto: ['machine', 'fan', 'panel', 'lever', 'padlock', 'tag', 'start', 'lamp'],
+  controller: ['controller'],
 };
 
 await Promise.all([MeshoptDecoder.ready, MeshoptEncoder.ready, MeshoptSimplifier.ready]);
@@ -51,7 +52,8 @@ function toDocument(id, model) {
     if (pieces.size) {
       const mesh = doc.createMesh(part.name || id);
       for (const list of pieces.values()) mesh.addPrimitive(list.length > 1 ? joinPrimitives(list) : list[0]);
-      node.setMesh(mesh);
+      // Compression moves and scales the node that holds the mesh, so the part itself keeps its turning point.
+      node.addChild(doc.createNode().setMesh(mesh));
     }
     return node;
   };

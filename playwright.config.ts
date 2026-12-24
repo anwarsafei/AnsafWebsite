@@ -28,7 +28,7 @@ export default defineConfig({
   testDir: 'tests/e2e',
   fullyParallel: true,
   reporter: [['line']],
-  use: { baseURL: 'http://localhost:4331' },
+  use: { baseURL: 'http://localhost:4331', actionTimeout: 10_000 },
   projects,
   webServer: {
     command: 'npm run build && npm run preview -- --port 4331',

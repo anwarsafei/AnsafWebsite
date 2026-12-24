@@ -1,5 +1,6 @@
-import { Box3, BoxGeometry, CylinderGeometry, Group, MathUtils, Mesh, Vector3 } from 'three';
+import { Box3, BoxGeometry, CylinderGeometry, Group, MathUtils, Mesh, Plane, Vector3 } from 'three';
 import { EXHIBITS, type Exhibit, type ExhibitId } from './exhibits';
+import { createLotoTask, LOTO_CLOSE_UP, type LotoTask } from './loto';
 import { material } from './materials';
 import { loadModel } from './models';
 import { nextLevel, tooSlow } from './quality';
@@ -68,6 +69,7 @@ function fitted(model: Group, { fit, lift }: Exhibit) {
   const middle = box.getCenter(new Vector3());
   const scale = Math.min(fit[0] / size.x, fit[1] / size.y);
   const holder = new Group();
+  holder.name = 'holder';
   holder.scale.setScalar(scale);
   holder.position.set(-middle.x * scale, lift - box.min.y * scale, -middle.z * scale);
   holder.add(model);
@@ -107,6 +109,7 @@ export async function startStage(root: HTMLElement, { always, fps, level: asked 
     // Back to a plain page: the headline, and links to the projects.
     showWords('all');
     picks.forEach((link, i) => link.setAttribute('href', projectLinks[i]!));
+    task?.leave();
   };
   const meter = fps ? root.appendChild(Object.assign(document.createElement('output'), { className: 'meter' })) : null;
 
@@ -153,6 +156,8 @@ export async function startStage(root: HTMLElement, { always, fps, level: asked 
   let view: View = viewFromHash(location.hash);
   let turn = 0;
   let pending = 0;
+  let task: LotoTask | null = null;
+  let controller: Group | null = null;
   /** When the current flight began. Null when everything stands still. */
   let began: number | null = null;
   let shot = shotFor(view);
@@ -173,6 +178,7 @@ export async function startStage(root: HTMLElement, { always, fps, level: asked 
         const { holder, place } = fitted(model, actor.exhibit);
         actor.group.add(holder);
         actor.box = place;
+        if (id === 'loto') prepareTask(model);
         actor.ready = true;
       })
       .catch((error: unknown) => {
@@ -180,6 +186,45 @@ export async function startStage(root: HTMLElement, { always, fps, level: asked 
         throw error;
       });
     return actor.loading;
+  }
+
+  function prepareTask(model: Group) {
+    task = createLotoTask({
+      model,
+      panel: panels.find((panel) => panel.dataset.panel === 'loto')!,
+      marker: find('[data-loto-marker]'),
+      stage,
+      calm: () => calm.matches,
+      onChange: (step) => (step && started ? fly() : changed()),
+    });
+    // In VR you hold a controller. Here it follows the mouse.
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      loadModel('controller')
+        .then((hand) => {
+          hand.scale.setScalar(0.42);
+          hand.rotation.set(0.32, 0.5, 0);
+          controller = new Group().add(hand);
+          controller.visible = false;
+          actors.get('loto')!.group.add(controller);
+        })
+        .catch((error: unknown) => console.info('The controller could not be loaded:', error));
+    }
+  }
+
+  /** Holds the controller's tip at the mouse, a little in front of the panel. */
+  function moveController(event: PointerEvent | null) {
+    if (!controller) return;
+    const shown = Boolean(event && event.pointerType === 'mouse' && view === 'loto' && task?.active);
+    if (!shown && !controller.visible) return;
+    controller.visible = shown;
+    if (shown) {
+      const { group, box } = actors.get('loto')!;
+      const { left, top } = canvas.getBoundingClientRect();
+      const front = new Plane(new Vector3(0, 0, 1), -(box.max.z + 0.12)).applyMatrix4(group.matrixWorld);
+      const at = stage.rayAt(event!.clientX - left, event!.clientY - top).intersectPlane(front, new Vector3());
+      if (at) controller.position.copy(group.worldToLocal(at)).add(new Vector3(0.05, -0.09, 0.14));
+    }
+    changed();
   }
 
   /** Loads what the view needs. Whatever arrives later grows into its place. */
@@ -210,7 +255,7 @@ export async function startStage(root: HTMLElement, { always, fps, level: asked 
   /** Fits the view into the free space between the words and the buttons. */
   function shotFor(next: View): Shot {
     const box = root.getBoundingClientRect();
-    const free = { left: 0, right: box.width, top: 0, bottom: actions.getBoundingClientRect().top - box.top };
+    const free = { left: 0, right: box.width, top: 0, bottom: actions.offsetHeight ? actions.getBoundingClientRect().top - box.top : box.height };
     if (next === 'all') free.top = hero.getBoundingClientRect().bottom - box.top;
     else {
       const panel = panels.find((each) => each.dataset.panel === next)!.getBoundingClientRect();
@@ -225,11 +270,24 @@ export async function startStage(root: HTMLElement, { always, fps, level: asked 
     // Room for the object turned sideways, and a little of the plinth or floor below it.
     const [width, height, middle] = alone ? [fit[0] * 1.12, fit[1] * 1.12 + 0.35, lift + fit[1] / 2 - 0.12] : [8.8, 3.1, 1.42];
     const [w, h] = [Math.max(80, free.right - free.left), Math.max(80, free.bottom - free.top)];
+    const shift: [number, number] = [0.5 - (free.left + w / 2) / box.width, 0.5 - (free.top + h / 2) / box.height];
+    if (next === 'loto' && narrow.matches && task?.active) {
+      // On a narrow screen the lever and the padlock would be too small to grab, so come closer.
+      const { scale: s, position } = actors.get('loto')!.group.getObjectByName('holder')!;
+      const { middle: at, size } = LOTO_CLOSE_UP;
+      return {
+        look: new Vector3(...at).multiplyScalar(s.x).add(position).applyAxisAngle(new Vector3(0, 1, 0), yaw),
+        distance: box.height / (FIELD * Math.min(w / (size[0] * s.x), h / (size[1] * s.x))) + 0.3,
+        shift,
+        reach: Math.max(...fit) * 0.75 + 0.6,
+        tilt: 0.1,
+      };
+    }
     const scale = Math.min(w / width, h / height);
     return {
       look: alone ? new Vector3(Math.sin(yaw) * depth * 0.16, middle, 0) : new Vector3(-0.12, middle, 0.2),
       distance: box.height / (FIELD * scale) + depth * 0.5,
-      shift: [0.5 - (free.left + w / 2) / box.width, 0.5 - (free.top + h / 2) / box.height],
+      shift,
       reach: alone ? Math.max(...fit) * 0.75 + 0.6 : 5.6,
       tilt: alone ? 0.13 : 0.075,
     };
@@ -301,10 +359,11 @@ export async function startStage(root: HTMLElement, { always, fps, level: asked 
       aim();
       if (t === 1) began = null;
     }
-    const moving = began !== null;
+    const working = view === 'loto' && Boolean(task?.tick(now));
+    const moving = began !== null || (view === 'loto' && Boolean(task?.moving));
     if (always) report();
     root.dataset.moving = String(moving || pending > 0);
-    return moving || Boolean(meter);
+    return moving || working || Boolean(meter);
   }
 
   /** For tests: where the objects are on the page. */
@@ -316,6 +375,7 @@ export async function startStage(root: HTMLElement, { always, fps, level: asked 
       const [x, y] = stage.toScreen(new Vector3(now.x, (exhibit.lift + exhibit.fit[1] / 2) * now.scale, now.z));
       targets[exhibit.id] = [Math.round(x + left), Math.round(y + top)];
     }
+    if (view === 'loto' && task) for (const [name, [x, y]] of Object.entries(task.targets())) targets[name] = [Math.round(x + left), Math.round(y + top)];
     root.dataset.targets = JSON.stringify(targets);
     root.dataset.camera = stage.camera.position.toArray().map((n) => n.toFixed(3)).join();
   }
@@ -334,6 +394,8 @@ export async function startStage(root: HTMLElement, { always, fps, level: asked 
     const last = view;
     view = next;
     turn = 0;
+    task?.leave();
+    moveController(null);
     showWords(next);
     loadShown();
     fly();
@@ -357,12 +419,19 @@ export async function startStage(root: HTMLElement, { always, fps, level: asked 
 
   function listen() {
     const { signal } = listeners;
+    /** The pointer that holds a part of the lockout machine. */
+    let working: number | null = null;
+    const place = (event: PointerEvent): [number, number] => {
+      const { left, top } = canvas.getBoundingClientRect();
+      return [event.clientX - left, event.clientY - top];
+    };
     let drag: { id: number; x: number; turn: number; far: boolean } | null = null;
     addEventListener('hashchange', () => open(viewFromHash(location.hash)), { signal });
     narrow.addEventListener('change', () => (loadShown(), fly()), { signal });
     addEventListener(
       'keydown',
       (event) => {
+        moveController(null);
         if (event.key === 'Escape' && view !== 'all') location.hash = hashFor('all');
         const inStage = root.contains(document.activeElement) && !(document.activeElement instanceof HTMLInputElement);
         const way = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
@@ -377,16 +446,20 @@ export async function startStage(root: HTMLElement, { always, fps, level: asked 
       'pointerdown',
       (event) => {
         if (!event.isPrimary || event.button !== 0) return;
-        drag = { id: event.pointerId, x: event.clientX, turn, far: false };
         canvas.setPointerCapture(event.pointerId);
+        if (view === 'loto' && task?.grab(...place(event))) working = event.pointerId;
+        else drag = { id: event.pointerId, x: event.clientX, turn, far: false };
       },
       { signal },
     );
     canvas.addEventListener(
       'pointermove',
       (event) => {
+        moveController(event);
+        if (event.pointerId === working) return task!.drag(...place(event));
         if (!drag) {
-          if (event.pointerType === 'mouse') canvas.style.cursor = view === 'all' && objectAt(event) ? 'pointer' : 'grab';
+          const usable = view === 'all' ? objectAt(event) : view === 'loto' && task?.over(...place(event));
+          if (event.pointerType === 'mouse') canvas.style.cursor = usable ? 'pointer' : 'grab';
           return;
         }
         if (event.pointerId !== drag.id) return;
@@ -402,6 +475,10 @@ export async function startStage(root: HTMLElement, { always, fps, level: asked 
     canvas.addEventListener(
       'pointerup',
       (event) => {
+        if (event.pointerId === working) {
+          working = null;
+          return task!.drop();
+        }
         if (event.pointerId !== drag?.id) return;
         const id = drag.far || view !== 'all' ? null : objectAt(event);
         drag = null;
@@ -410,7 +487,18 @@ export async function startStage(root: HTMLElement, { always, fps, level: asked 
       },
       { signal },
     );
-    canvas.addEventListener('pointercancel', () => (drag = null), { signal });
+    canvas.addEventListener(
+      'pointercancel',
+      () => {
+        drag = null;
+        if (working !== null) task!.cancel();
+        working = null;
+      },
+      { signal },
+    );
+    canvas.addEventListener('pointerleave', () => moveController(null), { signal });
+    // A finger that holds a part may not scroll the page. Everywhere else it still does.
+    canvas.addEventListener('touchstart', (event) => working !== null && event.cancelable && event.preventDefault(), { signal, passive: false });
   }
 
   try {

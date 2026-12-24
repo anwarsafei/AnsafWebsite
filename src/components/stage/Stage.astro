@@ -5,6 +5,7 @@ import { t } from '../../i18n/ui';
 import { whatsappUrl } from '../../lib/whatsapp';
 import { EXHIBITS } from '../../stage/exhibits';
 import ExhibitPanel from './ExhibitPanel.astro';
+import LotoPanel from './LotoPanel.astro';
 
 interface Props {
   locale: Locale;
@@ -37,15 +38,22 @@ const exhibits = EXHIBITS.map(({ id, slug, name }) => {
       <img src="/stills/stage-wide.jpg" alt={t(locale, 'still.stage')} width="1920" height="1080" fetchpriority="high" />
     </picture>
   </div>
+  <span class="marker" data-loto-marker aria-hidden="true" hidden></span>
   <div class="content wrap">
     <div class="hero" data-hero>
       <h1>{t(locale, 'hero.title')}</h1>
       <p class="lead">{t(locale, 'hero.lead')}</p>
     </div>
     {
-      exhibits.map(({ id, title, text, link }) => (
-        <ExhibitPanel locale={locale} id={id} title={title} text={text} link={link} />
-      ))
+      exhibits.map(({ id, title, text, link }) =>
+        id === 'loto' ? (
+          <ExhibitPanel locale={locale} id={id} title={title} text={text} link={link}>
+            <LotoPanel locale={locale} />
+          </ExhibitPanel>
+        ) : (
+          <ExhibitPanel locale={locale} id={id} title={title} text={text} link={link} />
+        ),
+      )
     }
     <div class="actions" data-actions>
       <p class="hint">{t(locale, 'stage.hint')}</p>
@@ -141,7 +149,7 @@ const exhibits = EXHIBITS.map(({ id, slug, name }) => {
     pointer-events: none;
   }
 
-  .content :global(a) {
+  .content :global(:is(a, button)) {
     pointer-events: auto;
   }
 
@@ -210,6 +218,17 @@ const exhibits = EXHIBITS.map(({ id, slug, name }) => {
     margin-bottom: 7rem;
   }
 
+  .marker {
+    position: absolute;
+    top: -1.375rem;
+    left: -1.375rem;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 2px solid var(--focus);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
   .stage :global(.meter) {
     position: absolute;
     top: 0.5rem;
@@ -230,7 +249,8 @@ const exhibits = EXHIBITS.map(({ id, slug, name }) => {
       row-gap: 1rem;
     }
 
-    .content:has(> :global([data-panel]:not([hidden]))) .hint {
+    .content:has(> :global([data-panel]:not([hidden]))) .hint,
+    .content:has(> :global([data-loto-step])) .actions {
       display: none;
     }
   }
