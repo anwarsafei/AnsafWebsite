@@ -1,7 +1,7 @@
 # Situs 3D Ansaf Studio: desain
 
 Tanggal: 24 Desember 2026
-Status: menunggu persetujuan
+Status: disetujui oleh Ansaf Studio pada 24 Desember 2026, dengan Tugu Jogja sebagai pengganti candi
 Branch: `ansaf-3d`
 
 Tanda **(pilihan saya)** berarti hal itu dipilih oleh Claude, bukan oleh Ansaf Studio. Semuanya boleh diubah.
@@ -16,7 +16,7 @@ Versi baru situs Ansaf Studio, dengan 3D yang bisa disentuh pengunjung langsung 
 
 - Gaya 3D, dengan VR tetap sebagai tema utama.
 - Konsep B (dunia mini berisi proyek yang bisa diklik) ditambah latihan dari konsep C.
-- Tidak terkesan untuk anak-anak. Target: akademisi, industri, wisata, dan lainnya. Ini menggantikan target desain pertama (sekolah dan universitas), dan `PRODUCT.md` di branch ini diperbarui setelah desain disetujui.
+- Tidak terkesan untuk anak-anak. Target: akademisi, industri, wisata, dan lainnya. Ini menggantikan target desain pertama (sekolah dan universitas), dan `PRODUCT.md` di branch ini sudah mengikutinya.
 - Gaya nomor 2, sinematik gelap.
 - Headset yang mirip Meta Quest 3 asli.
 
@@ -49,7 +49,7 @@ Cara membuatnya **(pilihan saya)**:
 
 ## Tampilan
 
-Acuan: `assets/beranda-3d-gelap.jpg`. Contoh yang bisa dicoba: `assets/beranda-3d-gelap.html`. Contoh ini hanya uji coba dan ditulis ulang saat pembangunan. Isinya baru tiga dari enam benda, dan latihannya belum ada.
+Acuan: `assets/beranda-3d-gelap.jpg`. Contoh yang bisa dicoba: `assets/beranda-3d-gelap.html`. Contoh ini hanya uji coba dan ditulis ulang saat pembangunan. Isinya baru tiga dari enam benda, dan latihannya belum ada. Candi pada gambar itu diganti Tugu Jogja.
 
 - **Suasana:** ruang pamer gelap dengan lantai mengilap. Satu cahaya utama hangat, satu cahaya tepi sejuk. Tanpa neon, tanpa partikel, tanpa garis bercahaya.
 - **Benda:** bahan nyata, seperti batu, logam, plastik dan kain, dengan ukuran serta detail yang masuk akal.
@@ -71,14 +71,14 @@ Huruf tetap Sora. Logo menjadi putih di atas latar gelap. Seluruh situs memakai 
 
 Judulnya tetap "Step inside the VR we build." / "Masuk ke dunia VR yang kami bangun." Baris di bawahnya menjadi "Interactive 3D, VR and AR for universities, industry and tourism." / "3D interaktif, VR, dan AR untuk universitas, industri, dan wisata."
 
-Headset berada di tengah panggung bundar. Lima benda lain mengelilinginya. Panggung bisa diputar, sehingga benda di belakang datang ke depan. Pada tampilan awal, mesin pompa ada di kiri dan candi di kanan, seperti pada gambar acuan.
+Headset berada di tengah panggung bundar. Lima benda lain mengelilinginya. Panggung bisa diputar, sehingga benda di belakang datang ke depan. Pada tampilan awal, mesin pompa ada di kiri dan Tugu Jogja di kanan, dengan susunan seperti gambar acuan.
 
 | Benda | Kalangan | Yang bisa dilakukan | Menuju |
 |---|---|---|---|
 | Headset VR | Semua | Membuka bagian-bagiannya: pelat, kamera, lensa | WhatsApp, pesan proyek VR |
 | Pompa dan panel listrik | Industri | **Latihan LOTO** | VR LOTO Training |
 | Otak | Akademisi | Membuka bagian-bagiannya, dengan nama tiap bagian | AR Brain |
-| Candi | Wisata, budaya | Membuka tingkatannya: kaki, tubuh, atap | Jogja World Heritage |
+| Tugu Jogja | Wisata, budaya | Membuka bagian-bagiannya: dasar, badan, puncak | Jogja World Heritage |
 | Ekskavator | Industri | Menggerakkan lengannya | VR Excavator |
 | Peralatan selam | Wisata, pelatihan | Membuka bagian-bagiannya: tabung, regulator, masker | VR Diving |
 
@@ -118,14 +118,14 @@ Latihan singkat, sekitar 30 detik, di mesin pompa. Tulisan kecil menjelaskan bah
 ## Kalau 3D tidak bisa tampil
 
 - Gambar diam panggung tampil lebih dulu bersama judul dan tombol. 3D dimuat setelahnya dan menggantikan gambar itu tanpa loncatan.
-- Gambar diam tetap dipakai kalau browser tidak mendukung WebGL, mode hemat data aktif, atau 3D gagal dimuat. Tombol benda lalu langsung membuka halaman proyek.
+- Gambar diam tetap dipakai kalau browser tidak mendukung WebGL, mode hemat data aktif, atau 3D gagal dimuat. Hal yang sama berlaku kalau perangkat terlalu lambat. Tombol benda lalu langsung membuka halaman proyek, dan tombol headset membuka halaman Services.
 - Pengunjung yang meminta gerakan dikurangi tetap bisa memakai 3D, tetapi kamera langsung berpindah tanpa terbang, dan tidak ada yang bergerak sendiri.
 
 ## Cara membuatnya (pilihan saya)
 
 - Situs Astro yang sama, ditambah Three.js yang disimpan bersama situs, bukan dari layanan luar.
-- Model dibuat di Blender dan disimpan sebagai GLB, satu file per benda, dengan bayangan lembut yang sudah dipanggang. **Model asli dari proyek Ansaf bisa menggantikan file mana pun** tanpa mengubah kode, asalkan nama bagian-bagiannya sama. Daftar nama itu ditulis di README.
-- Yang dimuat pertama hanya headset, pompa dan candi. Benda lain menyusul.
+- Model dibuat dengan kode dan disimpan sebagai GLB, satu file per benda. Uji coba menunjukkan cara ini cukup: headset 383 KB dan pompa 104 KB. Bayangan lembut dihitung di browser saat gambar mengendap. **Model asli dari proyek Ansaf bisa menggantikan file mana pun** tanpa mengubah kode, asalkan nama bagian-bagiannya sama. Daftar nama itu ditulis di README.
+- Yang dimuat pertama hanya headset, pompa dan Tugu. Benda lain menyusul.
 - Logika panggung, latihan dan penurunan mutu dipisahkan dari gambar, supaya bisa diuji sendiri.
 
 ## Batas mutu
@@ -153,11 +153,10 @@ Pemeriksaan otomatis yang ada tetap dijalankan di mesin Chrome, Firefox dan Safa
 
 Tidak ada yang menghalangi pembangunan.
 
-1. Apakah proyek Jogja World Heritage menampilkan candi? Kalau tidak, bendanya diganti Tugu.
-2. Model 3D asli (GLB, FBX atau file Blender), kalau ada dan boleh ditampilkan.
-3. Pemeriksaan nama bagian otak, istilah LOTO dan teks Indonesia.
-4. Apakah aplikasi Ansaf memang berjalan di Quest 3. Tanpa kepastian, situs tidak menyebutkannya.
-5. Hal-hal dari desain pertama yang masih terbuka: video asli, izin dan logo klien, domain, detail proyek.
+1. Model 3D asli (GLB, FBX atau file Blender), kalau ada dan boleh ditampilkan.
+2. Pemeriksaan nama bagian otak, istilah LOTO dan teks Indonesia.
+3. Apakah aplikasi Ansaf memang berjalan di Quest 3. Tanpa kepastian, situs tidak menyebutkannya.
+4. Hal-hal dari desain pertama yang masih terbuka: video asli, izin dan logo klien, domain, detail proyek.
 
 ## Diserahkan kepada pembuat
 

@@ -12,9 +12,9 @@ Astro, built as a static site with no admin panel. Confirmed by the owner on 24 
 
 ## Users
 
-**Primary:** teachers, lecturers and researchers at schools and universities who need a VR or AR learning app. They are checking whether this studio can build one, and want to start a conversation.
+**Primary, for the 3D version on branch `ansaf-3d`** (confirmed by the owner on 24 December 2026): academics at universities, industry (safety and equipment training), and tourism and heritage. They are checking whether this studio can build an interactive 3D, VR or AR app, and want to start a conversation.
 
-**Also in the portfolio, but not the primary audience:** industry (safety and equipment training), government, and brands.
+**Also in the portfolio:** schools, government and brands. The earlier vector version put schools and universities first.
 
 ## Product Purpose
 
@@ -56,8 +56,9 @@ Three reasons clients choose the studio, confirmed by the owner:
 
 - Name: Ansaf Studio. The logo reads "ANSAF".
 - Logo: `docs/superpowers/specs/assets/ansaf-logo-original.png` (bitmap only, no vector file yet).
-- The owner asked for vector-style illustration about VR and technology.
-- The owner chose homepage direction A, "the doorway". See `docs/superpowers/specs/2026-12-24-ansaf-studio-website-design.md`, approved on 24 December 2026.
+- The 3D version (branch `ansaf-3d`) uses a dark, cinematic, realistic 3D look, with a headset close to a real Meta Quest 3 and the Tugu Jogja for heritage. It must never look made for children. See `docs/superpowers/specs/2026-12-24-ansaf-3d-website-design.md`, approved on 24 December 2026.
+- The earlier vector version (branch `ansaf-vector`) uses vector-style illustration about VR and technology.
+- For the vector version the owner chose homepage direction A, "the doorway". See `docs/superpowers/specs/2026-12-24-ansaf-studio-website-design.md`, approved on 24 December 2026.
 
 ## Evidence on Hand
 
@@ -73,7 +74,7 @@ Names below come from Drive file names, thumbnails and Instagram highlights. The
 
 ## Product Principles
 
-1. Lead with learning work. Industry, government and brand projects support it.
+1. Show learning, industry and heritage work side by side. Government and brand projects support it.
 2. Show people doing the task, not just the technology.
 3. Real recordings are the proof. Claims stay within what they show.
 4. VR and AR stay in front of the other services.
