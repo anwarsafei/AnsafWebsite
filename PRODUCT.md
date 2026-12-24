@@ -45,7 +45,7 @@ Three reasons clients choose the studio, confirmed by the owner:
 
 **Undecided**
 
-- Which clients may be named or shown with a logo.
+- Which client logos may be used. The owner approved showing the names of all seven clients in the list (24 December 2026).
 - Client, year and exact description for each project.
 - Domain and host.
 - Whether the autism therapy recording (`VR Terapi Autis.mp4`) may be shown.
