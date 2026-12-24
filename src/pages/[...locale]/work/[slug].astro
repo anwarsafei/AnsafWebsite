@@ -1,0 +1,262 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import ProjectStill from '../../../components/ProjectStill.astro';
+import { localePath, localeStaticPaths, type Locale } from '../../../i18n/routes';
+import { t, techLabel } from '../../../i18n/ui';
+import Base from '../../../layouts/Base.astro';
+import { sortForWork, visibleClient } from '../../../lib/projects';
+import { whatsappUrl } from '../../../lib/whatsapp';
+import { EXHIBITS } from '../../../stage/exhibits';
+
+export async function getStaticPaths() {
+  const projects = sortForWork(await getCollection('projects'));
+  return localeStaticPaths().flatMap(({ params, props }) =>
+    projects.map((project, i) => ({
+      params: { ...params, slug: project.id },
+      props: { ...props, project, next: projects[(i + 1) % projects.length]! },
+    })),
+  );
+}
+
+interface Props {
+  locale: Locale;
+  project: CollectionEntry<'projects'>;
+  next: CollectionEntry<'projects'>;
+}
+const { locale, project, next } = Astro.props;
+const { summary, body, tech, media, placeholder, posterAlt, order, year } = project.data;
+const title = project.data.title[locale];
+const client = visibleClient(project);
+const exhibit = EXHIBITS.find(({ slug }) => slug === project.id);
+---
+
+<Base locale={locale} title={`${title} | Ansaf Studio`} description={summary[locale]} projectTitle={title}>
+  <article class="wrap">
+    <header>
+      <h1>{title}</h1>
+      <p class="tech">{techLabel(locale, tech)}</p>
+    </header>
+
+    <div class="media">
+      {
+        media.clip ? (
+          <video
+            src={media.clip}
+            poster={media.poster}
+            aria-label={posterAlt[locale]}
+            controls
+            muted
+            playsinline
+            preload="none"
+            width="1280"
+            height="720"
+          />
+        ) : media.poster ? (
+          <img src={media.poster} alt={posterAlt[locale]} width="1280" height="720" />
+        ) : (
+          <div class="still">
+            <ProjectStill kind={placeholder} order={order} locale={locale} first />
+          </div>
+        )
+      }
+    </div>
+
+    <div class="words">
+      <p class="summary">{summary[locale]}</p>
+      <p>{body[locale]}</p>
+      {
+        (client || year) && (
+          <dl>
+            {client && (
+              <div>
+                <dt>{t(locale, 'project.client')}</dt>
+                <dd>{client}</dd>
+              </div>
+            )}
+            {year && (
+              <div>
+                <dt>{t(locale, 'project.year')}</dt>
+                <dd>{year}</dd>
+              </div>
+            )}
+          </dl>
+        )
+      }
+      <div class="links">
+        <a class="button" href={whatsappUrl(locale, title)}>{t(locale, 'project.ask')}</a>
+        {exhibit && <a class="button quiet" data-in3d hidden href={localePath(locale, `/#${exhibit.id}`)}>{t(locale, 'stage.in3d')}</a>}
+      </div>
+    </div>
+
+    {
+      media.stills.length > 0 && (
+        <ul class="stills">
+          {media.stills.map(({ src, alt }) => (
+            <li>
+              <img src={src} alt={alt[locale]} loading="lazy" decoding="async" width="1280" height="720" />
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </article>
+
+  <nav class="next" aria-label={t(locale, 'project.more')}>
+    <div class="wrap">
+      <a href={localePath(locale, `/work/${next.id}/`)}>
+        <span>{t(locale, 'project.next')}</span>
+        <strong>{next.data.title[locale]}</strong>
+      </a>
+      <a class="text-link" href={localePath(locale, '/work/')}>{t(locale, 'project.all')}</a>
+    </div>
+  </nav>
+</Base>
+
+<script>
+  import { can3D } from '../../../lib/can-3d';
+  const link = document.querySelector<HTMLElement>('[data-in3d]');
+  if (link && can3D()) link.hidden = false;
+</script>
+
+<style>
+  [data-in3d][hidden] {
+    display: none;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  article {
+    display: grid;
+    gap: 1.75rem clamp(2rem, 5vw, 5rem);
+    padding-block: clamp(1.5rem, 4vw, 3.5rem) var(--section);
+  }
+
+  .tech {
+    margin-top: 0.75rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .media video,
+  .media img {
+    width: 100%;
+    height: auto;
+    /* Upright phone recordings stay whole, with their controls on screen. */
+    max-height: 80svh;
+    object-fit: contain;
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+
+  .still {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: var(--radius);
+  }
+
+  .words {
+    display: grid;
+    align-content: start;
+    justify-items: start;
+    gap: 1.25rem;
+  }
+
+  .summary {
+    font-size: var(--text-xl);
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+  }
+
+  dl {
+    display: flex;
+    gap: 2.5rem;
+    margin: 0;
+  }
+
+  dt {
+    color: var(--muted);
+    font-size: var(--text-s);
+  }
+
+  dd {
+    margin: 0;
+    font-weight: 600;
+  }
+
+  .button {
+    margin-top: 0.75rem;
+  }
+
+  .stills {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: 1.25rem;
+  }
+
+  .stills img {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+  }
+
+  .next {
+    border-top: 1px solid var(--hairline);
+    background: var(--surface);
+    padding-block: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .next .wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  .next a:first-child {
+    display: grid;
+    gap: 0.25rem;
+    text-decoration: none;
+  }
+
+  .next strong {
+    font-size: var(--text-2xl);
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+  }
+
+  .next a:first-child:hover strong {
+    text-decoration: underline;
+    text-decoration-thickness: 0.06em;
+  }
+
+  .next .text-link:hover {
+    color: var(--accent-hover);
+  }
+
+  @media (min-width: 900px) {
+    article {
+      grid-template-columns: 1.35fr 1fr;
+      grid-template-rows: auto 1fr;
+    }
+
+    .media {
+      grid-row: 1 / 3;
+      grid-column: 1;
+    }
+
+    header,
+    .words {
+      grid-column: 2;
+    }
+
+    .stills {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

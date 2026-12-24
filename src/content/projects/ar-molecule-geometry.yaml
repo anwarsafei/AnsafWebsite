@@ -1,0 +1,18 @@
+title:
+  en: AR Molecule Geometry
+  id: AR Geometri Molekul
+summary:
+  en: Molecule shapes in 3D, for chemistry lessons.
+  id: Bentuk molekul dalam 3D untuk pelajaran kimia.
+body:
+  en: Molecule geometry is hard to picture from a drawing. Here, students see each molecule as a 3D model in front of them and look at it from any angle. They can see how the atoms are arranged around each other.
+  id: Geometri molekul sulit dibayangkan dari gambar saja. Di sini, siswa melihat setiap molekul sebagai model 3D di depan mereka dan mengamatinya dari segala sudut. Mereka bisa melihat bagaimana atom-atomnya tersusun.
+tech:
+  - AR
+category: education
+order: 2
+placeholder: phone
+posterAlt:
+  en: Illustration of a molecule
+  id: Ilustrasi molekul
+needsReview: true

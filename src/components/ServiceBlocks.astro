@@ -1,0 +1,150 @@
+---
+import { getEntry } from 'astro:content';
+import { localePath, type Locale } from '../i18n/routes';
+import { t } from '../i18n/ui';
+import ProjectStill from './ProjectStill.astro';
+
+interface Props {
+  locale: Locale;
+  /** The Services page adds related projects and the short list of extras. */
+  detailed?: boolean;
+}
+const { locale, detailed = false } = Astro.props;
+
+const related = {
+  vr: ['vr-loto-training', 'vr-excavator', 'virtual-engineering-lab', 'vr-workshop', 'vr-diving', 'vr-architecture'],
+  ar: ['ar-brain', 'ar-molecule-geometry', 'ar-generator-guide', 'ar-property'],
+};
+const main = await Promise.all(
+  (['vr', 'ar'] as const).map(async (id) => ({
+    id,
+    projects: detailed
+      ? await Promise.all(
+          related[id].map(async (slug) => {
+            const project = await getEntry('projects', slug);
+            if (!project) throw new Error(`Services links to a missing project: ${slug}`);
+            return { href: localePath(locale, `/work/${slug}/`), title: project.data.title[locale] };
+          }),
+        )
+      : [],
+  })),
+);
+const Main = detailed ? 'h2' : 'h3';
+---
+
+<div class="services" data-services>
+  <div class="main">
+    {
+      main.map(({ id, projects }) => (
+        <div class="service">
+          <div class="picture">
+            <ProjectStill kind={id === 'vr' ? 'headset' : 'phone'} locale={locale} />
+          </div>
+          <Main class="name">{t(locale, `services.${id}`)}</Main>
+          <p class="text">{t(locale, `services.${id}.text`)}</p>
+          {projects.length > 0 && (
+            <ul class="related" aria-label={t(locale, `services.${id}.related`)}>
+              {projects.map(({ href, title }) => (
+                <li>
+                  <a href={href}>{title}</a>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      ))
+    }
+  </div>
+  <div class="other">
+    {
+      (['apps', 'web', 'ai'] as const).map((id) => (
+        <div>
+          <Main class="small-name">{t(locale, `services.${id}`)}</Main>
+          <p>{t(locale, `services.${id}.text`)}</p>
+        </div>
+      ))
+    }
+  </div>
+  {detailed && <p class="extras">{t(locale, 'services.extras')}</p>}
+</div>
+
+<style>
+  .services {
+    display: grid;
+    gap: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .main {
+    display: grid;
+    gap: 2.5rem clamp(1.25rem, 2.5vw, 2.25rem);
+  }
+
+  .picture {
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    border-radius: var(--radius);
+  }
+
+  .name {
+    margin-top: 1.5rem;
+    font-size: var(--text-2xl);
+    letter-spacing: -0.03em;
+  }
+
+  .text {
+    margin-top: 0.75rem;
+    font-size: var(--text-l);
+    max-width: 44ch;
+    color: var(--muted);
+  }
+
+  .related {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.5rem;
+    margin-top: 1rem;
+  }
+
+  .related a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-weight: 600;
+  }
+
+  .related a:hover {
+    color: var(--accent-hover);
+    text-decoration-thickness: 0.16em;
+  }
+
+  .other {
+    display: grid;
+    gap: 1.75rem clamp(1.25rem, 2.5vw, 2.25rem);
+    padding-top: clamp(2rem, 4vw, 3rem);
+    border-top: 1px solid var(--hairline);
+  }
+
+  .small-name {
+    font-size: var(--text-l);
+    letter-spacing: -0.01em;
+  }
+
+  .other p {
+    margin-top: 0.5rem;
+    color: var(--muted);
+  }
+
+  .extras {
+    font-weight: 600;
+  }
+
+  @media (min-width: 768px) {
+    .main {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .other {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

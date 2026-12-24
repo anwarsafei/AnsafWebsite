@@ -1,0 +1,19 @@
+title:
+  en: VR Excavator
+  id: VR Ekskavator
+summary:
+  en: An excavator simulator in VR.
+  id: Simulator ekskavator dalam VR.
+body:
+  en: Sit in the cab and work the excavator from the operator’s point of view. Trainees can get a feel for the machine without using a real one.
+  id: Duduk di kabin dan jalankan ekskavator dari sudut pandang operator. Peserta bisa membiasakan diri dengan alatnya tanpa memakai mesin sungguhan.
+tech:
+  - VR
+category: training
+order: 10
+featuredOrder: 5
+placeholder: excavator
+posterAlt:
+  en: Illustration of an excavator
+  id: Ilustrasi ekskavator
+needsReview: true

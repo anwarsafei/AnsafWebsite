@@ -1,0 +1,78 @@
+---
+import ContactBand from '../../components/ContactBand.astro';
+import ProjectStill from '../../components/ProjectStill.astro';
+import WhyUs from '../../components/WhyUs.astro';
+import { localeStaticPaths, type Locale } from '../../i18n/routes';
+import { t } from '../../i18n/ui';
+import Base from '../../layouts/Base.astro';
+
+export const getStaticPaths = () => localeStaticPaths();
+const { locale } = Astro.props as { locale: Locale };
+---
+
+<Base locale={locale} title={`${t(locale, 'nav.about')} | Ansaf Studio`} description={t(locale, 'about.description')}>
+  <div class="wrap page">
+    <h1>{t(locale, 'about.title')}</h1>
+    <div class="picture">
+      <ProjectStill kind="tugu" locale={locale} first />
+    </div>
+    <div class="words">
+      <p class="first">{t(locale, 'about.what')}</p>
+      <p>{t(locale, 'about.range')}</p>
+      <p>{t(locale, 'about.where')}</p>
+    </div>
+  </div>
+  <WhyUs locale={locale} />
+  <ContactBand locale={locale} />
+</Base>
+
+<style>
+  .page {
+    display: grid;
+    gap: clamp(2rem, 4vw, 3rem) clamp(2rem, 5vw, 5rem);
+    padding-block: clamp(2rem, 5vw, 4rem) var(--section);
+  }
+
+  h1 {
+    max-width: 14ch;
+    font-size: var(--text-hero);
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+  }
+
+  .picture {
+    aspect-ratio: 5 / 4;
+    overflow: hidden;
+    border-radius: var(--radius);
+  }
+
+  .words {
+    display: grid;
+    align-content: start;
+    gap: 1.25rem;
+  }
+
+  .first {
+    font-size: var(--text-xl);
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+  }
+
+  @media (min-width: 900px) {
+    .page {
+      grid-template-columns: 1fr 1.1fr;
+      grid-template-rows: auto 1fr;
+    }
+
+    h1,
+    .words {
+      grid-column: 1;
+    }
+
+    .picture {
+      grid-column: 2;
+      grid-row: 1 / 3;
+    }
+  }
+</style>

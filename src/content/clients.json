@@ -1,0 +1,9 @@
+[
+  { "id": "ust-jogja", "name": "UST Jogja", "order": 1, "show": true, "confirmed": true },
+  { "id": "pt-sgm", "name": "PT SGM", "order": 2, "show": true, "confirmed": true },
+  { "id": "polri", "name": "POLRI", "order": 3, "show": true, "confirmed": true },
+  { "id": "polda-metro-jaya", "name": "Polda Metro Jaya", "order": 4, "show": true, "confirmed": true },
+  { "id": "kominfo", "name": "KOMINFO", "order": 5, "show": true, "confirmed": true },
+  { "id": "grand-indonesia", "name": "Grand Indonesia", "order": 6, "show": true, "confirmed": true },
+  { "id": "nasmoco", "name": "Nasmoco", "order": 7, "show": true, "confirmed": true }
+]

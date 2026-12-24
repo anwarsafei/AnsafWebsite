@@ -1,0 +1,44 @@
+---
+import type { Locale } from '../i18n/routes';
+import { t } from '../i18n/ui';
+import { whatsappUrl } from '../lib/whatsapp';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+---
+
+<section aria-labelledby="contact-title">
+  <div class="wrap">
+    <div class="words">
+      <h2 id="contact-title">{t(locale, 'contact.title')}</h2>
+      <p class="lead">{t(locale, 'contact.text')}</p>
+      <a class="button" href={whatsappUrl(locale)}>{t(locale, 'contact.button')}</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  section {
+    border-top: 1px solid var(--hairline);
+    background: var(--surface);
+  }
+
+  .words {
+    display: grid;
+    padding-block: var(--section);
+    justify-items: start;
+    gap: 1.25rem;
+  }
+
+  h2 {
+    font-size: var(--text-hero);
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+  }
+
+  .button {
+    margin-top: 0.5rem;
+  }
+</style>

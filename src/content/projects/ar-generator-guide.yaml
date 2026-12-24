@@ -1,0 +1,20 @@
+title:
+  en: AR Generator Guide
+  id: Panduan Genset AR
+summary:
+  en: An AR guide to switching over a generator.
+  id: Panduan AR untuk memindahkan daya ke genset.
+body:
+  en: Hold up a phone or tablet and AR shows guidance on the equipment. It walks the user through switching over the generator.
+  id: Arahkan ponsel atau tablet, dan AR menampilkan panduan pada peralatan. Pengguna dipandu saat memindahkan daya ke genset.
+tech:
+  - AR
+category: training
+order: 11
+client: PT SGM
+clientApproved: false
+placeholder: phone
+posterAlt:
+  en: Illustration of a generator
+  id: Ilustrasi genset
+needsReview: true

@@ -1,0 +1,20 @@
+title:
+  en: Jogja World Heritage
+  id: Warisan Dunia Jogja
+summary:
+  en: Yogyakarta’s world heritage, brought to life in VR and AR.
+  id: Warisan dunia Yogyakarta, dihidupkan dalam VR dan AR.
+body:
+  en: Visitors explore Yogyakarta’s heritage in two ways. In VR they stand inside a virtual version of the place. In AR they see 3D models in the room around them.
+  id: Pengunjung menjelajahi warisan budaya Yogyakarta dengan dua cara. Dalam VR, mereka berdiri di dalam versi virtual tempatnya. Dalam AR, mereka melihat model 3D di ruangan sekitar mereka.
+tech:
+  - VR
+  - AR
+category: heritage
+order: 4
+featuredOrder: 3
+placeholder: tugu
+posterAlt:
+  en: Illustration of the Tugu monument in Yogyakarta
+  id: Ilustrasi Tugu Yogyakarta
+needsReview: true

@@ -1,0 +1,20 @@
+title:
+  en: VR Office Walkthrough
+  id: VR Tur Kantor
+summary:
+  en: A virtual walk through an office.
+  id: Tur virtual di dalam kantor.
+body:
+  en: Put on the headset and walk through the office as if you were there. You can look around each space from the inside.
+  id: Pakai headset dan berjalanlah di dalam kantor seolah Anda ada di sana. Anda bisa melihat setiap ruang dari dalam.
+tech:
+  - VR
+category: property-retail
+order: 16
+client: Nasmoco
+clientApproved: false
+placeholder: headset
+posterAlt:
+  en: Illustration of an office building
+  id: Ilustrasi gedung kantor
+needsReview: true

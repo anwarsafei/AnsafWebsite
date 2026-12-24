@@ -1,0 +1,31 @@
+---
+import { getCollection } from 'astro:content';
+
+const clients = (await getCollection('clients'))
+  .filter((client) => client.data.show)
+  .sort((a, b) => a.data.order - b.data.order);
+---
+
+<ul>
+  {
+    clients.map(({ data }) => (
+      <li>{data.logo ? <img src={data.logo} alt={data.name} height="40" loading="lazy" /> : data.name}</li>
+    ))
+  }
+</ul>
+
+<style>
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem clamp(1.5rem, 3.5vw, 3rem);
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  img {
+    height: 2.5rem;
+    width: auto;
+  }
+</style>

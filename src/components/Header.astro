@@ -1,0 +1,171 @@
+---
+import { LOCALES, localePath, switchLocalePath, type Locale } from '../i18n/routes';
+import { t } from '../i18n/ui';
+import { whatsappUrl } from '../lib/whatsapp';
+import Logo from './Logo.astro';
+
+interface Props {
+  locale: Locale;
+  /** Address of the page, used to mark the current link and to switch language. */
+  pathname: string;
+  projectTitle?: string | undefined;
+}
+const { locale, pathname, projectTitle } = Astro.props;
+const links = [
+  { key: 'nav.work', path: '/work/' },
+  { key: 'nav.services', path: '/services/' },
+  { key: 'nav.about', path: '/about/' },
+] as const;
+const languageNames = { en: 'English', id: 'Bahasa Indonesia' };
+---
+
+<header>
+  <div class="wrap bar">
+    <a class="home" href={localePath(locale, '/')}>
+      <span aria-hidden="true"><Logo variant="mark" height={40} /></span>
+      <span>Ansaf Studio</span>
+    </a>
+    <nav aria-label={t(locale, 'nav.main')}>
+      <ul>
+        {
+          links.map(({ key, path }) => {
+            const href = localePath(locale, path);
+            const current = pathname === href ? 'page' : pathname.startsWith(href) ? 'true' : undefined;
+            return (
+              <li>
+                <a href={href} aria-current={current}>
+                  {t(locale, key)}
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </nav>
+    <div class="languages" role="group" aria-label={t(locale, 'nav.language')}>
+      {
+        LOCALES.map((l) => (
+          <a
+            href={switchLocalePath(pathname, l)}
+            hreflang={l}
+            data-language={l}
+            title={languageNames[l]}
+            aria-current={l === locale ? 'true' : undefined}
+          >
+            {l.toUpperCase()}
+          </a>
+        ))
+      }
+    </div>
+    <a class="chat" href={whatsappUrl(locale, projectTitle)}>{t(locale, 'cta.whatsapp')}</a>
+  </div>
+</header>
+
+<style>
+  header {
+    background: var(--bg);
+  }
+
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: clamp(0.75rem, 2.6vw, 2.5rem);
+    padding-block: 0.75rem;
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  .home {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 2.75rem;
+    margin-right: auto;
+    font-weight: 600;
+    font-size: 1.0625rem;
+    letter-spacing: -0.01em;
+  }
+
+  ul {
+    display: flex;
+    gap: clamp(0.25rem, 1.5vw, 1rem);
+  }
+
+  li a,
+  .languages a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-inline: 0.5rem;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  li a:hover,
+  .languages a:hover {
+    color: var(--text);
+    text-decoration: underline;
+  }
+
+  [aria-current] {
+    color: var(--text) !important;
+    font-weight: 600 !important;
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 0.16em;
+  }
+
+  .languages {
+    display: flex;
+    font-size: var(--text-s);
+  }
+
+  .languages a {
+    min-width: 2.75rem;
+    justify-content: center;
+  }
+
+  .chat {
+    display: none;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0.5rem clamp(0.75rem, 1.4vw, 1.15rem);
+    white-space: nowrap;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--text);
+    font-size: var(--text-s);
+    font-weight: 600;
+    transition: background-color 0.2s var(--ease);
+  }
+
+  .chat:hover {
+    border-color: var(--muted);
+    background: var(--surface-hover);
+  }
+
+  /* Phones: logo and language on the first row, the three pages on the second. */
+  @media (max-width: 479.98px) {
+    nav {
+      order: 3;
+      flex-basis: 100%;
+      margin-inline: -0.5rem;
+    }
+  }
+
+  @media (min-width: 768px) {
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .chat {
+      display: flex;
+    }
+  }
+</style>

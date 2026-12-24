@@ -1,0 +1,110 @@
+---
+import '@fontsource-variable/sora';
+import '../styles/global.css';
+import soraLatin from '@fontsource-variable/sora/files/sora-latin-wght-normal.woff2?url';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { LOCALES, switchLocalePath, type Locale } from '../i18n/routes';
+import { t } from '../i18n/ui';
+import { whatsappUrl } from '../lib/whatsapp';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  /** Mentioned in every WhatsApp message opened from this page. */
+  projectTitle?: string;
+  /** For the page-not-found page, which has no address of its own in either language. */
+  missing?: boolean;
+}
+const { locale, title, description, projectTitle, missing = false } = Astro.props;
+const pathname = missing ? '/' : Astro.url.pathname;
+const absolute = (path: string) => new URL(path, Astro.site).href;
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#05080A" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {
+      missing ? (
+        <meta name="robots" content="noindex" />
+      ) : (
+        <>
+          <link rel="canonical" href={absolute(pathname)} />
+          {LOCALES.map((l) => (
+            <link rel="alternate" hreflang={l} href={absolute(switchLocalePath(pathname, l))} />
+          ))}
+          <link rel="alternate" hreflang="x-default" href={absolute(switchLocalePath(pathname, 'en'))} />
+        </>
+      )
+    }
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Ansaf Studio" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={absolute(pathname)} />
+    <meta property="og:image" content={absolute('/og.png')} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="og:locale" content={locale === 'en' ? 'en_US' : 'id_ID'} />
+    <link rel="preload" href={soraLatin} as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <a class="skip" href="#main">{t(locale, 'nav.skip')}</a>
+    <Header locale={locale} pathname={pathname} projectTitle={projectTitle} />
+    <main id="main" tabindex="-1"><slot /></main>
+    <Footer locale={locale} projectTitle={projectTitle} />
+    <div class="whatsapp-bar" data-testid="whatsapp-bar">
+      <a class="button" href={whatsappUrl(locale, projectTitle)}>{t(locale, 'cta.whatsapp')}</a>
+    </div>
+  </body>
+</html>
+
+<style>
+  .skip {
+    position: fixed;
+    top: 0.5rem;
+    left: 0.5rem;
+    z-index: 20;
+    padding: 0.75rem 1.25rem;
+    border-radius: var(--radius);
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-weight: 600;
+  }
+
+  .skip:not(:focus) {
+    transform: translateY(-200%);
+  }
+
+  .whatsapp-bar {
+    display: none;
+  }
+
+  @media (max-width: 767.98px) {
+    body {
+      padding-bottom: calc(4.75rem + env(safe-area-inset-bottom));
+    }
+
+    .whatsapp-bar {
+      display: block;
+      position: fixed;
+      inset: auto 0 0;
+      z-index: 10;
+      padding: 0.75rem var(--gutter) calc(0.75rem + env(safe-area-inset-bottom));
+      background: var(--bg);
+      border-top: 1px solid var(--hairline);
+    }
+
+    .whatsapp-bar .button {
+      width: 100%;
+    }
+  }
+</style>

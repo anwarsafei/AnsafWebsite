@@ -1,0 +1,56 @@
+---
+import type { Locale } from '../../i18n/routes';
+import { t } from '../../i18n/ui';
+import { whatsappUrl } from '../../lib/whatsapp';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const steps = ['power', 'lock', 'test', 'mistake', 'done'] as const;
+const texts = Object.fromEntries(steps.map((step) => [step, t(locale, `loto.${step}`)]));
+---
+
+<div class="task" data-loto data-texts={JSON.stringify(texts)} data-tag={t(locale, 'loto.tag')}>
+  <p class="step" role="status" data-loto-text></p>
+  <div class="buttons">
+    <button class="button" type="button" data-loto-do="restart" data-steps="intro">{t(locale, 'loto.try')}</button>
+    <button class="button" type="button" data-loto-do="pull-lever" data-steps="power mistake" hidden>{t(locale, 'loto.power.do')}</button>
+    <button class="button" type="button" data-loto-do="place-lock" data-steps="lock" hidden>{t(locale, 'loto.lock.do')}</button>
+    <button class="button" type="button" data-loto-do="press-start" data-steps="test" hidden>{t(locale, 'loto.test.do')}</button>
+    <button class="button quiet" type="button" data-loto-do="press-start" data-steps="lock" hidden>{t(locale, 'loto.test.do')}</button>
+    <a class="button" href={whatsappUrl(locale)} data-steps="done" hidden>{t(locale, 'vr.button')}</a>
+    <button class="button quiet" type="button" data-loto-do="restart" data-steps="done" hidden>{t(locale, 'loto.again')}</button>
+  </div>
+  <p class="note" data-steps="intro">{t(locale, 'loto.note')}</p>
+</div>
+
+<style>
+  .task {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .step {
+    max-width: 34ch;
+    font-size: var(--text-l);
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  /* Kept in the page while empty, so that screen readers announce the first step too. */
+  .step:empty {
+    position: absolute;
+  }
+
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .note {
+    color: var(--muted);
+    font-size: var(--text-s);
+  }
+</style>

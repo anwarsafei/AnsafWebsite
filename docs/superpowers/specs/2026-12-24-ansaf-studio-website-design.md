@@ -226,3 +226,12 @@ None of this blocks building.
 ## Left to the builder
 
 Exact spacing and type sizes, animation timing within the behaviour above, final drawing details, file layout, test tools, and wording drafts within the facts in this document.
+
+## Change on 24 December 2026: VR more visible
+
+Ansaf Studio asked for more VR, so that visitors know at once that the studio develops VR, using the Meta Quest 3 in the vector style.
+
+- The headline is now "Step inside the VR we build." / "Masuk ke dunia VR yang kami bangun."
+- A Quest 3 and its controllers stand in front of the doorway. On phones they sit under the headline, on the first screen.
+- A "VR development" section follows the clients, with links to six VR projects.
+- The person in every drawing wears a Quest 3. No Meta logo is used, and the text does not claim a partnership.
