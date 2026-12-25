@@ -6,6 +6,7 @@ import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import { LOCALES, switchLocalePath, type Locale } from '../i18n/routes';
 import { t } from '../i18n/ui';
+import { withBase } from '../lib/base';
 import { whatsappUrl } from '../lib/whatsapp';
 
 interface Props {
@@ -18,7 +19,7 @@ interface Props {
   missing?: boolean;
 }
 const { locale, title, description, projectTitle, missing = false } = Astro.props;
-const pathname = missing ? '/' : Astro.url.pathname;
+const pathname = missing ? withBase('/') : Astro.url.pathname;
 const absolute = (path: string) => new URL(path, Astro.site).href;
 ---
 
@@ -30,7 +31,7 @@ const absolute = (path: string) => new URL(path, Astro.site).href;
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#05080A" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
     {
       missing ? (
         <meta name="robots" content="noindex" />
@@ -49,7 +50,7 @@ const absolute = (path: string) => new URL(path, Astro.site).href;
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={absolute(pathname)} />
-    <meta property="og:image" content={absolute('/og.png')} />
+    <meta property="og:image" content={absolute(withBase('/og.png'))} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />

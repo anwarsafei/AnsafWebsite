@@ -135,15 +135,12 @@ The finished site is the `dist` folder. Any host for static files can serve it.
 
 ### GitHub Pages
 
-Do not push this repository to a public one: its documents and history hold private notes and links. Send only the finished site instead.
+Every push to `main` builds the site and puts it online with `.github/workflows/pages.yml`. This needs one setting in the repository: Settings, Pages, Source: **GitHub Actions**. With "Deploy from a branch", GitHub tries to build the source with Jekyll and fails.
 
-1. On GitHub, make an empty public repository called `NAME.github.io`, where `NAME` is the name of the account or organisation. Another name does not work, because the site needs the root of its address.
-2. Run this. It builds the site for that address and sends it. The first time, Git asks you to sign in to GitHub.
+The build takes the address from that Settings page, so a folder (`NAME.github.io/REPOSITORY/`) and a custom domain both work. After you change the domain, run the workflow again: Actions, Deploy to GitHub Pages, Run workflow.
 
-   ```
-   npm run release -- https://github.com/NAME/NAME.github.io.git
-   ```
+A public repository shows its documents and history to everyone. To keep them private, send only the finished site to an empty public repository called `NAME.github.io`:
 
-3. In that repository, open Settings, then Pages, and check that the source is "Deploy from a branch", with `main` and `/ (root)`.
-
-Run the same command again after every change. After you set your own domain in Settings, Pages, the next release uses it by itself.
+```
+npm run release -- https://github.com/NAME/NAME.github.io.git
+```

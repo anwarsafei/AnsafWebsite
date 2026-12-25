@@ -1,14 +1,17 @@
+import { withBase, withoutBase } from '../lib/base';
+
 export const LOCALES = ['en', 'id'] as const;
 export type Locale = (typeof LOCALES)[number];
 
 /** Address of a page in a language: English has no prefix, Indonesian starts with /id. */
 export function localePath(locale: Locale, path: string): string {
-  return locale === 'en' ? path : `/id${path}`;
+  return withBase(locale === 'en' ? path : `/id${path}`);
 }
 
 /** The same page in another language. */
 export function switchLocalePath(pathname: string, to: Locale): string {
-  const path = pathname.startsWith('/id/') ? pathname.slice('/id'.length) : pathname;
+  const inside = withoutBase(pathname);
+  const path = inside.startsWith('/id/') ? inside.slice('/id'.length) : inside;
   return localePath(to, path);
 }
 

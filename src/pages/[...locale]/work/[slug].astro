@@ -5,6 +5,7 @@ import { localePath, localeStaticPaths, type Locale } from '../../../i18n/routes
 import { t, techLabel } from '../../../i18n/ui';
 import Base from '../../../layouts/Base.astro';
 import { sortForWork, visibleClient } from '../../../lib/projects';
+import { withBase } from '../../../lib/base';
 import { whatsappUrl } from '../../../lib/whatsapp';
 import { EXHIBITS } from '../../../stage/exhibits';
 
@@ -41,8 +42,8 @@ const exhibit = EXHIBITS.find(({ slug }) => slug === project.id);
       {
         media.clip ? (
           <video
-            src={media.clip}
-            poster={media.poster}
+            src={withBase(media.clip)}
+            poster={media.poster && withBase(media.poster)}
             aria-label={posterAlt[locale]}
             controls
             muted
@@ -52,7 +53,7 @@ const exhibit = EXHIBITS.find(({ slug }) => slug === project.id);
             height="720"
           />
         ) : media.poster ? (
-          <img src={media.poster} alt={posterAlt[locale]} width="1280" height="720" />
+          <img src={withBase(media.poster)} alt={posterAlt[locale]} width="1280" height="720" />
         ) : (
           <div class="still">
             <ProjectStill kind={placeholder} order={order} locale={locale} first />
@@ -93,7 +94,7 @@ const exhibit = EXHIBITS.find(({ slug }) => slug === project.id);
         <ul class="stills">
           {media.stills.map(({ src, alt }) => (
             <li>
-              <img src={src} alt={alt[locale]} loading="lazy" decoding="async" width="1280" height="720" />
+              <img src={withBase(src)} alt={alt[locale]} loading="lazy" decoding="async" width="1280" height="720" />
             </li>
           ))}
         </ul>

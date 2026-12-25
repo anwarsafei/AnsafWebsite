@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import { localePath, type Locale } from '../../i18n/routes';
 import { t } from '../../i18n/ui';
+import { withBase } from '../../lib/base';
 import { whatsappUrl } from '../../lib/whatsapp';
 import { EXHIBITS } from '../../stage/exhibits';
 import ExhibitPanel from './ExhibitPanel.astro';
@@ -48,13 +49,13 @@ const exhibits = EXHIBITS.map(({ id, slug, name, slider, parts }) => {
       {
         STILLS.map(({ name, media, width, height }) => (
           <>
-            <source media={media} srcset={`/stills/stage-${name}.avif`} type="image/avif" width={width} height={height} />
-            <source media={media} srcset={`/stills/stage-${name}.jpg`} width={width} height={height} />
+            <source media={media} srcset={withBase(`/stills/stage-${name}.avif`)} type="image/avif" width={width} height={height} />
+            <source media={media} srcset={withBase(`/stills/stage-${name}.jpg`)} width={width} height={height} />
           </>
         ))
       }
-      <source srcset="/stills/stage-wide.avif" type="image/avif" width="1920" height="1080" />
-      <img src="/stills/stage-wide.jpg" alt={t(locale, 'still.stage')} width="1920" height="1080" fetchpriority="high" />
+      <source srcset={withBase('/stills/stage-wide.avif')} type="image/avif" width="1920" height="1080" />
+      <img src={withBase('/stills/stage-wide.jpg')} alt={t(locale, 'still.stage')} width="1920" height="1080" fetchpriority="high" />
     </picture>
   </div>
   <span class="marker" data-loto-marker aria-hidden="true" hidden></span>

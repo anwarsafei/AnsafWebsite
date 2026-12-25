@@ -1,3 +1,5 @@
+import { withBase } from './base';
+
 export const CATEGORIES = ['education', 'training', 'heritage', 'property-retail', 'campaigns'] as const;
 export type Category = (typeof CATEGORIES)[number];
 
@@ -8,7 +10,7 @@ export type PlaceholderKind = (typeof PLACEHOLDERS)[number];
 /** The picture for an object. The headset and the phone have two, so that neighbours look different. */
 export function stillFor(kind: PlaceholderKind, order: number): string {
   const several = kind === 'headset' || kind === 'phone';
-  return `/stills/${several ? `${kind}-${order % 2 ? 1 : 2}` : kind}.jpg`;
+  return withBase(`/stills/${several ? `${kind}-${order % 2 ? 1 : 2}` : kind}.jpg`);
 }
 
 type Ordered = { data: { order: number; featuredOrder?: number | undefined } };

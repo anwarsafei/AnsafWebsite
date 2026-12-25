@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import { withBase } from '../lib/base';
 
 const clients = (await getCollection('clients'))
   .filter((client) => client.data.show)
@@ -9,7 +10,7 @@ const clients = (await getCollection('clients'))
 <ul>
   {
     clients.map(({ data }) => (
-      <li>{data.logo ? <img src={data.logo} alt={data.name} height="40" loading="lazy" /> : data.name}</li>
+      <li>{data.logo ? <img src={withBase(data.logo)} alt={data.name} height="40" loading="lazy" /> : data.name}</li>
     ))
   }
 </ul>
