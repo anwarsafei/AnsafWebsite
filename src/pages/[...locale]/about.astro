@@ -10,7 +10,11 @@ export const getStaticPaths = () => localeStaticPaths();
 const { locale } = Astro.props as { locale: Locale };
 ---
 
-<Base locale={locale} title={`${t(locale, 'nav.about')} | Ansaf Studio`} description={t(locale, 'about.description')}>
+<Base
+  locale={locale}
+  title={`${t(locale, 'nav.about')} | Ansaf Studio — Augmented Reality Jogja`}
+  description={t(locale, 'about.description')}
+>
   <div class="wrap page">
     <h1>{t(locale, 'about.title')}</h1>
     <div class="picture">
