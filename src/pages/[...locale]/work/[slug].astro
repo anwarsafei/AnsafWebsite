@@ -4,8 +4,9 @@ import ProjectStill from '../../../components/ProjectStill.astro';
 import { localePath, localeStaticPaths, type Locale } from '../../../i18n/routes';
 import { t, techLabel } from '../../../i18n/ui';
 import Base from '../../../layouts/Base.astro';
-import { sortForWork, visibleClient } from '../../../lib/projects';
+import { sortForWork, stillFor, visibleClient } from '../../../lib/projects';
 import { withBase } from '../../../lib/base';
+import { projectSchemaGraph } from '../../../lib/seo';
 import { whatsappUrl } from '../../../lib/whatsapp';
 import { EXHIBITS } from '../../../stage/exhibits';
 
@@ -25,13 +26,27 @@ interface Props {
   next: CollectionEntry<'projects'>;
 }
 const { locale, project, next } = Astro.props;
-const { summary, body, tech, media, placeholder, posterAlt, order, year } = project.data;
+const { summary, body, tech, category, media, placeholder, posterAlt, order, year } = project.data;
 const title = project.data.title[locale];
 const client = visibleClient(project);
 const exhibit = EXHIBITS.find(({ slug }) => slug === project.id);
+const imagePath = media.poster ? withBase(media.poster) : stillFor(placeholder, order);
+const jsonLd = Astro.site
+  ? projectSchemaGraph({
+      site: Astro.site,
+      locale,
+      pageUrl: new URL(Astro.url.pathname, Astro.site).href,
+      title,
+      description: summary[locale],
+      imageUrl: new URL(imagePath, Astro.site).href,
+      category: t(locale, `category.${category}`),
+      tech,
+      year,
+    })
+  : [];
 ---
 
-<Base locale={locale} title={`${title} | Ansaf Studio`} description={summary[locale]} projectTitle={title}>
+<Base locale={locale} title={`${title} | Ansaf Studio`} description={summary[locale]} projectTitle={title} jsonLd={jsonLd}>
   <article class="wrap">
     <header>
       <h1>{title}</h1>

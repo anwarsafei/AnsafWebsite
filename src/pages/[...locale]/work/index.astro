@@ -12,7 +12,11 @@ const projects = sortForWork(await getCollection('projects'));
 const filters = ['all', ...CATEGORIES] as const;
 ---
 
-<Base locale={locale} title={`${t(locale, 'work.title')} | Ansaf Studio`} description={t(locale, 'work.description')}>
+<Base
+  locale={locale}
+  title={`${t(locale, 'work.title')} | Ansaf Studio — Augmented Reality Jogja`}
+  description={t(locale, 'work.description')}
+>
   <div class="wrap page">
     <h1>{t(locale, 'work.title')}</h1>
     <p class="lead">{t(locale, 'work.lead')}</p>

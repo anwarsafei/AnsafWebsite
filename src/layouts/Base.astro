@@ -7,6 +7,7 @@ import Header from '../components/Header.astro';
 import { LOCALES, switchLocalePath, type Locale } from '../i18n/routes';
 import { t } from '../i18n/ui';
 import { withBase } from '../lib/base';
+import { baseSchemaGraph, serializeJsonLd } from '../lib/seo';
 import { whatsappUrl } from '../lib/whatsapp';
 
 interface Props {
@@ -17,10 +18,13 @@ interface Props {
   projectTitle?: string;
   /** For the page-not-found page, which has no address of its own in either language. */
   missing?: boolean;
+  /** Extra JSON-LD nodes appended to the page's schema.org @graph. */
+  jsonLd?: Record<string, unknown>[];
 }
-const { locale, title, description, projectTitle, missing = false } = Astro.props;
+const { locale, title, description, projectTitle, missing = false, jsonLd = [] } = Astro.props;
 const pathname = missing ? withBase('/') : Astro.url.pathname;
 const absolute = (path: string) => new URL(path, Astro.site).href;
+const schemaGraph = !missing && Astro.site ? [...baseSchemaGraph(Astro.site, locale), ...jsonLd] : [];
 ---
 
 <!doctype html>
@@ -55,6 +59,7 @@ const absolute = (path: string) => new URL(path, Astro.site).href;
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta property="og:locale" content={locale === 'en' ? 'en_US' : 'id_ID'} />
+    {schemaGraph.length > 0 && <script is:inline type="application/ld+json" set:html={serializeJsonLd(schemaGraph)} />}
     <link rel="preload" href={soraLatin} as="font" type="font/woff2" crossorigin />
   </head>
   <body>
